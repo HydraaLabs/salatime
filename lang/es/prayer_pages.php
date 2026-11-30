@@ -36,6 +36,8 @@ return [
     'faq_3_a' => 'Una mezquita puede aplicar ajustes locales o un calendario oficial, por lo que puede haber una diferencia de algunos minutos.',
     'app_heading' => 'Lleva tus horarios de oración contigo',
     'app_text' => 'SalaTime reúne horarios, recordatorios del Adhan, Qibla y Corán en una aplicación gratuita para Android e iOS.',
+    'cta_city_title' => 'Recibe el Adhan de :city en tu móvil',
+    'cta_city_text' => 'App gratuita y sin anuncios: avisos de oración, widget con la cuenta atrás, Qibla y Corán.',
     'open_google_play' => 'Disponible en Google Play',
     'open_app_store' => 'Descargar en el App Store',
     'cities_count' => ':count ciudades disponibles',

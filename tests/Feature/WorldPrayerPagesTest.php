@@ -58,6 +58,24 @@ class WorldPrayerPagesTest extends TestCase
         }
     }
 
+    public function test_city_pages_offer_the_app_with_tracked_store_links(): void
+    {
+        $catalog = app(PrayerPageCatalog::class);
+        foreach (array_keys(config('prayer_pages.locales')) as $locale) {
+            app()->setLocale($locale);
+            $city = app(PrayerPageCatalog::class)->cities('FR')['paris-2988507']['names'][$locale];
+            $html = $this->get($catalog->url($locale, 'FR', 'paris-2988507'))->assertOk()->getContent();
+            $this->assertStringContainsString(e(__('prayer_pages.cta_city_title', ['city' => $city], $locale)), $html, $locale);
+            foreach (['city_top', 'city_bottom', 'header'] as $placement) {
+                $referrer = rawurlencode('utm_source=salatime.net&utm_medium='.$placement.'&utm_campaign=web-'.$locale);
+                $this->assertStringContainsString(e(config('seo.play_store_url').'&referrer='.$referrer), $html, $locale.' '.$placement);
+            }
+            $this->assertStringContainsString('data-store-click="app_store"', $html);
+            $this->assertStringContainsString("'store_click'", $html);
+            $this->assertSame(3, substr_count($html, 'data-store-click="google_play"'), $locale);
+        }
+    }
+
     public function test_world_catalog_has_valid_coordinates_timezones_methods_and_unique_country_slugs(): void
     {
         $catalog = app(PrayerPageCatalog::class);

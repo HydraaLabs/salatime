@@ -36,6 +36,8 @@ return [
     'faq_3_a' => 'Une mosquée peut appliquer des ajustements locaux ou un calendrier officiel. Une différence de quelques minutes est donc possible.',
     'app_heading' => 'Gardez vos horaires de prière avec vous',
     'app_text' => 'SalaTime réunit les horaires, les rappels d’Adhan, la Qibla et le Coran dans une application gratuite pour Android et iOS.',
+    'cta_city_title' => 'Recevez l’adhan de :city sur votre téléphone',
+    'cta_city_text' => 'Application gratuite et sans pub : alertes de prière, widget avec le compte à rebours, Qibla et Coran.',
     'open_google_play' => 'Disponible sur Google Play',
     'open_app_store' => 'Télécharger sur l’App Store',
     'cities_count' => ':count villes disponibles',

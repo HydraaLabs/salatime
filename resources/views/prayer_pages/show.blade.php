@@ -125,6 +125,11 @@
         @endforeach
     </div>
 
+    <div class="container app-strip">
+        <p><strong>{{ __('prayer_pages.cta_city_title', ['city' => $cityName]) }}</strong> <span>{{ __('prayer_pages.cta_city_text') }}</span></p>
+        @include('prayer_pages.store-links', ['medium' => 'city_top', 'labeled' => true])
+    </div>
+
     <section class="section">
         <div class="container">
             <h2 class="section-title">{{ __('prayer_pages.weekly_heading', ['city' => $cityName]) }}</h2>
@@ -204,7 +209,7 @@
     <section class="section" style="padding-top: 0">
         <div class="container surface app-cta">
             <div><h2>{{ __('prayer_pages.app_heading') }}</h2><p>{{ __('prayer_pages.app_text') }}</p></div>
-            @include('prayer_pages.store-links')
+            @include('prayer_pages.store-links', ['medium' => 'city_bottom', 'labeled' => true])
         </div>
     </section>
 @endsection

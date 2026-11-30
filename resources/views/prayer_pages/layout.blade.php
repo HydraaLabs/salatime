@@ -151,6 +151,10 @@
         .app-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 30px; padding: 34px; color: white; background: linear-gradient(135deg, var(--green-950), var(--green-700)); }
         .app-store-links { display: flex; flex-wrap: wrap; gap: 12px; }
         .store-button { width: 48px; height: 48px; min-height: 48px; padding: 0; flex: 0 0 auto; }
+        .store-button--labeled { width: auto; padding: 0 18px 0 14px; }
+        .app-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 18px; padding: 16px 20px; border-radius: 18px; background: {{ config('brand.soft') }}; }
+        .app-strip p { margin: 0; max-width: 640px; }
+        .app-strip strong { display: block; color: var(--green-800); }
         .store-button svg { width: 26px; height: 26px; }
         .store-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
         .app-cta h2 { margin: 0 0 7px; }
@@ -192,7 +196,7 @@
             </a>
             <div class="nav-actions">
                 @include('shared.language-picker', ['clientSide' => false])
-                @include('prayer_pages.store-links')
+                @include('prayer_pages.store-links', ['medium' => 'header'])
             </div>
         </div>
     </header>
@@ -209,5 +213,17 @@
         <div class="container">@include('shared.source-links')</div>
     </footer>
 @include('shared.language-picker-script')
+<script>
+// Count store clicks in GA4 (no personal data: store, button position, page language).
+document.addEventListener('click', function (event) {
+    var link = event.target.closest('[data-store-click]');
+    if (!link || typeof window.gtag !== 'function') return;
+    window.gtag('event', 'store_click', {
+        store: link.getAttribute('data-store-click'),
+        placement: link.getAttribute('data-store-medium'),
+        page_language: document.documentElement.lang
+    });
+});
+</script>
 </body>
 </html>

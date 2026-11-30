@@ -36,6 +36,8 @@ return [
     'faq_3_a' => 'A mosque may use local adjustments or an official calendar, so a difference of a few minutes is possible.',
     'app_heading' => 'Keep your prayer times with you',
     'app_text' => 'SalaTime brings prayer times, Adhan reminders, Qibla and Quran together in one free app for Android and iOS.',
+    'cta_city_title' => 'Get the Adhan for :city on your phone',
+    'cta_city_text' => 'Free app with no ads: prayer alerts, a widget with the countdown to the next prayer, Qibla and Quran.',
     'open_google_play' => 'Get it on Google Play',
     'open_app_store' => 'Download on the App Store',
     'cities_count' => ':count cities available',
