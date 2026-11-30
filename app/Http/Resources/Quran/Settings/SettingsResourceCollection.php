@@ -15,8 +15,6 @@ class SettingsResourceCollection extends ResourceCollection
             'mosque_address' => $this->resource['address'],
             'app_logo' => url($this->resource['app_logo']),
             'donation_banner' => url($this->resource['donation_banner']),
-            'google_map_key' => $this->safeDecrypt($this->resource['google_map_key']),
-            'islamic_name_api_key' => $this->safeDecrypt($this->resource['islamic_name_api_key']),
             'zakat_nisab' => floatval($this->resource['zakat_nisab']),
             'show_donation_banner' => $this->resource['show_donation_banner'] == 1,
             'show_donation_icon' => $this->resource['show_donation_icon'] == 1,

@@ -34,9 +34,11 @@ class SettingsController extends Controller
             ]);
 
         } catch (\Exception $exception) {
+            report($exception);
+
             return response()->json([
                 'status' => false,
-                'message' => $exception->getMessage(),
+                'message' => 'Settings are temporarily unavailable.',
                 'data' => [],
             ], 500);
         }

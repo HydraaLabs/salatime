@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Str;
 use Symfony\Component\Mailer\Exception\TransportException;
 
 class ForgotPasswordController extends Controller
@@ -32,7 +33,13 @@ class ForgotPasswordController extends Controller
         }
 
         $request->validate([
-            'email' => 'required|email|exists:users,email'
+            'email' => 'required|email'
+        ]);
+
+        // Same answer whether or not the address belongs to an account.
+        $sent = response()->json([
+            'status' => true,
+            'message' => 'If this email belongs to an account, a password reset link has been sent.'
         ]);
 
         try {
@@ -41,10 +48,8 @@ class ForgotPasswordController extends Controller
             $user = User::query()->where('email', $request->email)->first();
 
             if (!$user) {
-                return response()->json([
-                    'status' => false,
-                    'message' => 'Selected email is not valid'
-                ], 404);
+                DB::rollBack();
+                return $sent;
             }
 
             $existingToken = DB::table('password_reset_tokens')
@@ -55,23 +60,21 @@ class ForgotPasswordController extends Controller
                 $createdAt = Carbon::parse($existingToken->created_at);
                 $currentTime = Carbon::now();
 
-                $secondsRemaining = $createdAt->addMinutes(15)->diffInSeconds($currentTime);
+                $createdAt->addMinutes(15);
 
                 if ($currentTime->lessThan($createdAt)) {
-                    $minutesRemaining = ceil($secondsRemaining / 60); // Convert seconds to minutes
-                    return response()->json([
-                        'status' => false,
-                        'message' => "Password reset email has already been sent. Please try after {$minutesRemaining} minutes."
-                    ]);
+                    DB::rollBack();
+                    return $sent;
                 }
             }
 
-            $createToken = base64_encode(microtime(true));
+            // Random token mailed to the user; only its hash is stored.
+            $createToken = Str::random(64);
 
             DB::table('password_reset_tokens')->updateOrInsert(
-                ['email' => $request->get('email')],
+                ['email' => $user->email],
                 [
-                    'token' => $createToken,
+                    'token' => hash('sha256', $createToken),
                     'created_at' => Carbon::now()
                 ]
             );
@@ -85,10 +88,7 @@ class ForgotPasswordController extends Controller
 
             DB::commit();
 
-            return response()->json([
-                'status' => true,
-                'message' => 'Password link sent to your mail successfully'
-            ]);
+            return $sent;
 
         } catch (TransportException $exception) {
             DB::rollBack();

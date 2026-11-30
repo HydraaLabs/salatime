@@ -48,7 +48,7 @@ class InitialSetupController extends Controller
             return redirect()->route('dashboard')->with('success', 'Successfully Quran Surah Imported !!');
         } catch (Exception $exception) {
             DB::rollBack();
-            dd($exception);
+            report($exception);
             return redirect()->route('dashboard')->with('error', $exception->getMessage());
         }
     }

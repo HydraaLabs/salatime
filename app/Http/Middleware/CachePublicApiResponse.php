@@ -12,6 +12,8 @@ use Symfony\Component\HttpFoundation\StreamedResponse;
 
 class CachePublicApiResponse
 {
+    private const CACHEABLE_QUERY_KEYS = ['translator_id', 'page', 'per_page', 'limit', 'search', 'type', 'category', 'category_id', 'lang', 'locale', 'format', 'city', 'date'];
+
     public function handle(
         Request $request,
         Closure $next,
@@ -65,6 +67,14 @@ class CachePublicApiResponse
         }
 
         if ($request->headers->has('Authorization')) {
+            return false;
+        }
+
+        // Unknown or oversized query strings are answered without caching, so
+        // random parameters cannot fill the cache store.
+        $query = $request->query();
+        if (count($query) > 5 || strlen((string) $request->getQueryString()) > 200
+            || array_diff(array_keys($query), self::CACHEABLE_QUERY_KEYS) !== []) {
             return false;
         }
 

@@ -15,7 +15,7 @@ class UserInvitationMail extends Mailable implements ShouldQueue
     use Queueable, SerializesModels;
 
 
-    public function __construct(protected User $user)
+    public function __construct(protected User $user, protected string $token)
     {
 
     }
@@ -39,7 +39,7 @@ class UserInvitationMail extends Mailable implements ShouldQueue
             view: 'mail.user-invitation',
             with: [
                 'user' => $this->user,
-                'invitationLink' => url('join/user') . '?email=' . $this->user->email . '&invitation_token=' . $this->user->invitation_token,
+                'invitationLink' => url('join/user') . '?email=' . $this->user->email . '&invitation_token=' . $this->token,
             ]
         );
     }

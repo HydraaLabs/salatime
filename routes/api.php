@@ -1,22 +1,13 @@
 <?php
 
-use App\Http\Controllers\Dashboard\DashboardController;
-use App\Http\Controllers\Quran\AI\AIChatController;
 use App\Http\Controllers\Quran\API\Category\CategoryController;
 use App\Http\Controllers\Quran\API\Chapter\ChapterController;
 use App\Http\Controllers\Quran\API\Dhikr\DhikrController;
-use App\Http\Controllers\Quran\API\Donation\DonationController;
-use App\Http\Controllers\Quran\API\Donation\PaypalDonationController;
-use App\Http\Controllers\Quran\API\Donation\PaystackDonationController;
-use App\Http\Controllers\Quran\API\Donation\RazorpayDonationController;
-use App\Http\Controllers\Quran\API\Donation\SslCommerzDonationController;
-use App\Http\Controllers\Quran\API\Donation\StripeDonationController;
 use App\Http\Controllers\Quran\API\Dua\DuaController;
 use App\Http\Controllers\Quran\API\HaramCode\HaramCodeController;
 use App\Http\Controllers\Quran\API\HomeLayout\HomeLayoutController;
 use App\Http\Controllers\Quran\API\Juze\JuzesController;
 use App\Http\Controllers\Quran\API\Mosque\NearbyMosqueController;
-use App\Http\Controllers\Quran\API\PaymentMethod\PaymentMethodController;
 use App\Http\Controllers\Quran\API\PrayerTime\PrayerTimeController;
 use App\Http\Controllers\Quran\API\Reciter\ReciterController;
 use App\Http\Controllers\Quran\API\Settings\SettingsController;
@@ -45,9 +36,6 @@ Route::middleware('auth:sanctum')->get('/user', function (Request $request) {
     return $request->user();
 });
 
-Route::get('dashboard', [DashboardController::class, 'getDashboardInformation']);
-Route::get('get-region-info', [DashboardController::class, 'getOsInfo']);
-Route::get('get-country-info', [DashboardController::class, 'getCountryInfo']);
 
 // Static public content is cached inside Laravel (file store today, Memcached
 // compatible later). Route parameters and canonicalized query strings are part
@@ -81,33 +69,8 @@ Route::middleware('public.api.cache:settings,600')->group(function () {
     Route::get('home-layout', [HomeLayoutController::class, 'index']);
 });
 Route::get('donation-categories', [CategoryController::class, 'index']);
-Route::post('donation-store', [DonationController::class, 'store']);
-Route::get('donation-list', [DonationController::class, 'index']);
-// Stripe
-Route::post('donation/stripe/checkout', [StripeDonationController::class, 'createCheckout']);
-Route::post('donation/stripe/verify', [StripeDonationController::class, 'verifySession']);
-// PayPal
-Route::get('donation/paypal/client-id', [PaypalDonationController::class, 'clientId']);
-Route::post('donation/paypal/create-order', [PaypalDonationController::class, 'createOrder']);
-Route::post('donation/paypal/capture-order', [PaypalDonationController::class, 'captureOrder']);
-// Razorpay
-Route::post('donation/razorpay/create-order', [RazorpayDonationController::class, 'createOrder']);
-Route::post('donation/razorpay/verify', [RazorpayDonationController::class, 'verifyPayment']);
-// Paystack
-Route::get('donation/paystack/public-key', [PaystackDonationController::class, 'publicKey']);
-Route::post('donation/paystack/initialize', [PaystackDonationController::class, 'initialize']);
-Route::post('donation/paystack/verify', [PaystackDonationController::class, 'verify']);
-// SSLCommerz
-Route::post('donation/sslcommerz/initiate', [SslCommerzDonationController::class, 'initiate']);
-Route::post('donation/sslcommerz/success', [SslCommerzDonationController::class, 'success']);
-Route::post('donation/sslcommerz/fail', [SslCommerzDonationController::class, 'fail']);
-Route::post('donation/sslcommerz/cancel', [SslCommerzDonationController::class, 'cancel']);
-Route::post('donation/sslcommerz/ipn', [SslCommerzDonationController::class, 'ipn']);
-Route::get('payment-methods', [PaymentMethodController::class, 'customerPaymentMethod']);
-Route::middleware('throttle:15,1')->group(function () {
-    Route::post('ai/chat', [AIChatController::class, 'chat']);
-    Route::post('ai/generate-names', [AIChatController::class, 'generateNames']);
-});
+// Donations, payment methods and the AI chat are disabled in the app (since
+// 1.0.3 and 1.0.22): their public endpoints are removed.
 
 // Mobile accounts are isolated from administrator users and sessions.
 require __DIR__.'/mobile.php';

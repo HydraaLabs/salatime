@@ -135,7 +135,7 @@
 
     <div class="content-wrap">
         <div class="policy-card">
-            {!! config('settings.application.terms_and_conditions') !!}
+            {!! \App\Support\SafeHtml::clean(config('settings.application.terms_and_conditions')) !!}
         </div>
     </div>
 

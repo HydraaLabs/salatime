@@ -19,14 +19,12 @@ class ResetPasswordController extends Controller
             'email' => 'required|email'
         ]);
 
-        ['user' => $user, 'token' => $token] = $this->getUserAndToken($request->get('email'), $request->get('token'));
+        ['user' => $user, 'token' => $reset] = $this->getUserAndToken($request->get('email'), $request->get('token'));
 
-        throw_if(!($token && $user), new GeneralException('Invalid token'));
+        throw_if(!($reset && $user), new GeneralException('Invalid or expired token'));
 
-        if (Carbon::parse($token->created_at)->diffInMinutes(Carbon::now()) >= 20) {
-            throw_if(!($token && $user), new GeneralException('Token has been expired'));
-        }
-
+        // The form posts back the token from the link, never the stored hash.
+        $token = ['email' => $user->email, 'token' => (string) $request->get('token')];
 
         return view('auth.reset-password', compact('token'));
 
@@ -47,11 +45,7 @@ class ResetPasswordController extends Controller
 
         ['user' => $user, 'token' => $token] = $this->getUserAndToken($request->get('email'), $request->get('token'));
 
-        throw_if(!($token && $user), new GeneralException('Invalid email or token'));
-
-        if (Carbon::parse($token->created_at)->diffInMinutes(Carbon::now()) >= 20) {
-            throw_if(!($token && $user), new GeneralException('Token has been expired'));
-        }
+        throw_if(!($token && $user), new GeneralException('Invalid or expired token'));
 
         $user->update([
             'password' => $request->get('password')
@@ -77,11 +71,17 @@ class ResetPasswordController extends Controller
 
         $reset = null;
 
-        if ($token) {
+        if ($user && is_string($token) && $token !== '') {
             $reset = DB::table('password_reset_tokens')
-                ->where('token', $token)
-                ->where('email', $email)
+                ->where('email', $user->email)
                 ->first();
+
+            // Tokens are stored hashed and expire after 20 minutes.
+            if (! $reset
+                || ! hash_equals((string) $reset->token, hash('sha256', $token))
+                || Carbon::parse($reset->created_at)->addMinutes(20)->isPast()) {
+                $reset = null;
+            }
         }
 
         return ['user' => $user, 'token' => $reset];

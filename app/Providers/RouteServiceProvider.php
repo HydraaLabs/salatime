@@ -44,6 +44,24 @@ class RouteServiceProvider extends ServiceProvider
             Limit::perMinute(10)->by('mobile-code-ip:'.$request->ip()),
             Limit::perMinute(5)->by('mobile-code-email:'.hash('sha256', mb_strtolower((string) ($request->user()?->email ?? $request->input('email', ''))))),
         ]);
+        // Administrator login, password reset and invitation forms.
+        RateLimiter::for('admin-login', function (Request $request) {
+            $limits = [Limit::perMinute(10)->by('admin-login-ip:'.$request->ip())];
+            if ($request->filled('email')) {
+                $limits[] = Limit::perMinute(5)->by('admin-login-email:'.hash('sha256', mb_strtolower((string) $request->input('email'))));
+                $limits[] = Limit::perHour(30)->by('admin-login-email-hour:'.hash('sha256', mb_strtolower((string) $request->input('email'))));
+            }
+
+            return $limits;
+        });
+        RateLimiter::for('admin-password-mail', fn (Request $request) => [
+            Limit::perMinute(3)->by('admin-reset-mail-ip:'.$request->ip()),
+            Limit::perHour(5)->by('admin-reset-mail-email:'.hash('sha256', mb_strtolower((string) $request->input('email', '')))),
+        ]);
+        RateLimiter::for('admin-token', fn (Request $request) => [
+            Limit::perMinute(10)->by('admin-token-ip:'.$request->ip()),
+            Limit::perHour(50)->by('admin-token-ip-hour:'.$request->ip()),
+        ]);
         RateLimiter::for('mobile-preferences', fn (Request $request) => Limit::perMinute(30)->by('mobile-prefs:'.$request->user()->id));
 
         $this->routes(function () {

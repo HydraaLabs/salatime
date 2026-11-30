@@ -15,26 +15,17 @@ class UserJoinController extends Controller
     {
         $request->validate([
             'email' => 'required|email',
-            'invitation_token' => 'required|exists:users,invitation_token',
-        ], [
-            'email.exists' => 'Invalid email address.',
-            'invitation_token.exists' => 'Invalid invitation token.',
+            'invitation_token' => 'required|string|max:200',
         ]);
 
-        $user = User::query()
-            ->where([
-                'email' => $request->email,
-                'invitation_token' => $request->invitation_token
-            ])
-            ->first();
+        $user = $this->invitedUser($request->email, $request->invitation_token);
 
         if (!$user) {
             return abort(403, 'Unauthorized action.');
         }
 
-        if (Carbon::parse($user->created_at)->diffInMinutes(Carbon::now()) >= 20) {
-            return abort(403, 'Unauthorized action.');
-        }
+        // The form posts back the token from the link, never the stored hash.
+        $user = ['email' => $user->email, 'first_name' => $user->first_name, 'last_name' => $user->last_name, 'invitation_token' => (string) $request->invitation_token];
 
         return view('auth.join-user', compact('user'));
     }
@@ -44,7 +35,7 @@ class UserJoinController extends Controller
     {
         $request->validate([
             'email' => 'required|max:50|email',
-            'invitation_token' => 'required|exists:users,invitation_token',
+            'invitation_token' => 'required|string|max:200',
             'password' => ['required', Password::min(8)
                 ->letters()
                 ->mixedCase()
@@ -55,10 +46,7 @@ class UserJoinController extends Controller
             'confirm_password' => 'required_with:password|same:password'
         ]);
 
-        // Validation passed, proceed to create the user
-        $user = User::where('email', $request->input('email'))
-            ->where('invitation_token', $request->input('invitation_token'))
-            ->first();
+        $user = $this->invitedUser($request->input('email'), $request->input('invitation_token'));
 
         if ($user) {
             // Update user information
@@ -73,8 +61,29 @@ class UserJoinController extends Controller
         } else {
             return response()->json([
                 'status' => false,
-                'message' => 'Invalid email or invitation token.',
+                'message' => 'Invalid or expired invitation.',
             ], 401);
         }
+    }
+
+    /**
+     * Invitations are stored hashed and expire 7 days after they were sent.
+     */
+    private function invitedUser(?string $email, ?string $token): ?User
+    {
+        if (! is_string($email) || ! is_string($token) || $token === '') {
+            return null;
+        }
+
+        $user = User::query()
+            ->where('email', $email)
+            ->where('invitation_token', hash('sha256', $token))
+            ->first();
+
+        if (! $user || Carbon::parse($user->created_at)->addDays(7)->isPast()) {
+            return null;
+        }
+
+        return $user;
     }
 }

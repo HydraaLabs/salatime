@@ -155,7 +155,7 @@
     @endif
 
     <div class="post-content">
-        {!! $post->content !!}
+        {!! \App\Support\SafeHtml::clean($post->content) !!}
     </div>
 
     @if($related->count())

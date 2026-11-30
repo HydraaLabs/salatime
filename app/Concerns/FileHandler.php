@@ -19,7 +19,9 @@ trait FileHandler
      */
     public function storeFile(UploadedFile $file, string $folder = 'avatar'): string
     {
-        $name = Str::random(40) . "." . $file->getClientOriginalExtension();
+        $extension = strtolower((string) ($file->guessExtension() ?: $file->getClientOriginalExtension()));
+        abort_if(in_array($extension, ['php', 'phtml', 'phar', 'html', 'htm', 'xhtml', 'js', 'shtml', 'htaccess'], true), 422, 'Unsupported file type');
+        $name = Str::random(40) . "." . $extension;
         $file->storeAs("{$this->storage_prefix}/{$folder}", $name);
         return Storage::url($folder . '/' . $name);
     }
@@ -31,7 +33,13 @@ trait FileHandler
             Storage::put($this->storage_prefix . '/' . $file_path, $this->makeImage($file, $height)->__toString(), 'public');
             return (object)["success" => true, "message" => "File has been uploaded successfully", "path" => $file_path];
         } catch (Exception $exception) {
-            $file_name = uniqid() . '.' . $file->getClientOriginalExtension();
+            // Not a raster image: keep it only when it really is an allowed file
+            // type, with an extension derived from its content.
+            $extension = strtolower((string) $file->guessExtension());
+            if (! in_array($extension, ['jpg', 'jpeg', 'png', 'gif', 'webp', 'ico', 'svg', 'mp3', 'mp4', 'json'], true)) {
+                return (object)["success" => false, "message" => "Unsupported file type", "path" => null];
+            }
+            $file_name = uniqid() . '.' . $extension;
             $file->storeAs($this->storage_prefix . '/' . $subdirectory, $file_name);
             return (object)["success" => true, "message" => "File has been uploaded successfully", "path" => $subdirectory . '/' . $file_name];
         }

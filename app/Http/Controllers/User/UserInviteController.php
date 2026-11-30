@@ -25,8 +25,14 @@ class UserInviteController extends Controller
             'first_name' => 'required',
             'last_name' => 'required',
             'email' => 'required|email|unique:users,email',
-            'role' => 'required',
+            'role' => 'required|integer|exists:roles,id',
         ]);
+
+        // Only an administrator may invite someone with an administrator role.
+        $role = \App\Models\Quran\Role\Role::query()->find($request->integer('role'));
+        if ($role && $role->is_admin && ! auth()->user()?->isAdmin()) {
+            throw new GeneralException('Only an administrator can invite an administrator.');
+        }
 
         try {
             DB::transaction(function () use ($request) {
@@ -47,7 +53,7 @@ class UserInviteController extends Controller
         } catch (\Exception $exception) {
             DB::rollBack();
             if (app()->environment('local')) {
-                throw new GeneralException($exception->getMessage);
+                throw new GeneralException($exception->getMessage());
             }
             throw new GeneralException('User Invitation has been failed');
         }

@@ -131,13 +131,15 @@ Route::get('/admin', function () {
 
 Route::middleware(['guest', 'install'])->group(function () {
     Route::get('login', [LoginController::class, 'showLoginForm'])->name('login');
-    Route::post('login', [LoginController::class, 'login'])->name('login.request');
+    Route::post('login', [LoginController::class, 'login'])->middleware('throttle:admin-login')->name('login.request');
     Route::get('forget-password', [ForgotPasswordController::class, 'index'])->name('forget.password');
-    Route::post('forget-password', [ForgotPasswordController::class, 'store'])->name('reset.password.send');
-    Route::get('password/reset', [ResetPasswordController::class, 'index'])->name('reset.password.link');
-    Route::post('password/reset', [ResetPasswordController::class, 'update'])->name('password.reset');
-    Route::get('join/user', [UserJoinController::class, 'index'])->name('user.join.link');
-    Route::post('join/user', [UserJoinController::class, 'store'])->name('user.join.confirm');
+    Route::post('forget-password', [ForgotPasswordController::class, 'store'])->middleware('throttle:admin-password-mail')->name('reset.password.send');
+    Route::middleware('throttle:admin-token')->group(function () {
+        Route::get('password/reset', [ResetPasswordController::class, 'index'])->name('reset.password.link');
+        Route::post('password/reset', [ResetPasswordController::class, 'update'])->name('password.reset');
+        Route::get('join/user', [UserJoinController::class, 'index'])->name('user.join.link');
+        Route::post('join/user', [UserJoinController::class, 'store'])->name('user.join.confirm');
+    });
 
 });
 
@@ -253,6 +255,10 @@ Route::middleware(['auth', 'authorize', 'install'])->controller(ViewController::
 
 Route::middleware(['admin', 'install'])->group(callback: function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+    // Dashboard statistics: administrators only (formerly public under /api).
+    Route::get('api/dashboard', [DashboardController::class, 'getDashboardInformation']);
+    Route::get('api/get-region-info', [DashboardController::class, 'getOsInfo']);
+    Route::get('api/get-country-info', [DashboardController::class, 'getCountryInfo']);
     Route::get('settings', [SettingsController::class, 'index'])->name('setting.index');
     Route::post('settings', [SettingsController::class, 'update'])->name('setting.update');
     Route::get('theme-presets', [SettingsController::class, 'themePresets'])->name('setting.theme-presets');
@@ -354,7 +360,10 @@ Route::withoutMiddleware($statelessPublicMiddleware)->get('storage/{path}', func
         404
     );
 
+    // Uploaded files are never allowed to run scripts on the site's origin.
     return response()->file($full, [
         'Cache-Control' => 'public, max-age=2592000',
+        'X-Content-Type-Options' => 'nosniff',
+        'Content-Security-Policy' => "default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'unsafe-inline'; sandbox",
     ]);
 })->where('path', '.*');
