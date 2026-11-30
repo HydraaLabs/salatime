@@ -8,6 +8,7 @@ use App\Http\Controllers\Installer\InitialSetupController;
 use App\Http\Controllers\Installer\InstallerController;
 use App\Http\Controllers\Installer\PurchaseKeyController;
 use App\Http\Controllers\PrayerPageController;
+use App\Http\Controllers\HijriPageController;
 use App\Http\Controllers\Profile\ProfileController;
 use App\Http\Controllers\Quran\Auth\ForgotPasswordController;
 use App\Http\Controllers\Quran\Auth\ResetPasswordController;
@@ -105,6 +106,15 @@ Route::withoutMiddleware($statelessPublicMiddleware)->group(function () {
         Route::get($prefix.'/{country}/{city}', [PrayerPageController::class, 'show'])
             ->where(['country' => '[a-z0-9-]+', 'city' => '[a-z0-9-]+'])
             ->defaults('locale', $locale)->name("prayer-pages.$locale.city");
+    }
+
+    foreach (config('hijri_pages.slugs') as $locale => $slug) {
+        Route::get($slug, [HijriPageController::class, 'index'])
+            ->defaults('locale', $locale)->name("hijri-pages.$locale.index");
+        Route::get($slug.'/{year}', [HijriPageController::class, 'year'])
+            ->where('year', '[0-9]{4}')->defaults('locale', $locale)->name("hijri-pages.$locale.year");
+        Route::get($slug.'/{year}/{month}', [HijriPageController::class, 'month'])
+            ->where(['year' => '[0-9]{4}', 'month' => '[a-z-]+'])->defaults('locale', $locale)->name("hijri-pages.$locale.month");
     }
 
     Route::get('blog', [BlogPublicController::class, 'index'])->name('blog.index');

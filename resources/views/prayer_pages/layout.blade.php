@@ -128,6 +128,8 @@
         .surface { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); }
         .table-wrap { overflow-x: auto; }
         table { width: 100%; min-width: 760px; border-collapse: collapse; }
+        .table-wrap.is-compact table { min-width: 0; }
+        .table-wrap.is-compact th, .table-wrap.is-compact td { white-space: normal; padding: 12px 10px; }
         th, td { padding: 15px 17px; border-bottom: 1px solid var(--line); text-align: center; white-space: nowrap; }
         th { background: {{ config('brand.soft') }}; color: var(--green-800); font-size: .8rem; text-transform: uppercase; letter-spacing: .04em; }
         th:first-child, td:first-child { text-align: start; font-weight: 750; }
@@ -208,7 +210,7 @@
     <footer>
         <div class="container footer-row">
             <span>© {{ date('Y') }} SalaTime · {{ __('prayer_pages.source') }} : <a href="https://www.geonames.org/">GeoNames</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>)</span>
-            <span><a href="{{ $worldUrl }}">{{ __('prayer_pages.world_heading') }}</a> · <a href="{{ url('privacy-policy') }}">{{ __('prayer_pages.privacy') }}</a></span>
+            <span><a href="{{ $worldUrl }}">{{ __('prayer_pages.world_heading') }}</a> · <a href="{{ \App\Http\Controllers\HijriPageController::url($locale) }}">{{ __('hijri_pages.hub') }}</a> · <a href="{{ url('privacy-policy') }}">{{ __('prayer_pages.privacy') }}</a></span>
         </div>
         <div class="container">@include('shared.source-links')</div>
     </footer>

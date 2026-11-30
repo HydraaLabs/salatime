@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Controllers\HijriPageController;
 use App\Models\BlogPost;
 use App\Services\Prayer\PrayerPageCatalog;
 use Carbon\CarbonImmutable;
@@ -29,7 +30,7 @@ class SitemapController extends Controller
         $blogSignature = $posts->map(
             fn ($post) => $post->slug.':'.optional($post->updated_at ?? $post->published_at)->timestamp
         )->implode('|');
-        $cacheKey = 'sitemap:v2:'.hash('sha256', implode('|', [
+        $cacheKey = 'sitemap:v3:'.hash('sha256', implode('|', [
             config('seo.site_url'),
             CarbonImmutable::now('UTC')->format('Y-m-d-H'),
             $blogSignature,
@@ -64,6 +65,20 @@ class SitemapController extends Controller
                             'lastmod' => $dateByTimezone[$tz],
                         ];
                     }
+                }
+            }
+
+            foreach (array_keys(config('hijri_pages.slugs')) as $locale) {
+                $prayerPages[] = ['loc' => HijriPageController::url($locale), 'changefreq' => 'daily', 'priority' => '0.8',
+                    'lastmod' => CarbonImmutable::now('UTC')->startOfDay()->toAtomString()];
+                foreach (range(config('hijri_pages.first_year'), config('hijri_pages.last_year')) as $year) {
+                    $prayerPages[] = ['loc' => HijriPageController::url($locale, $year), 'changefreq' => 'monthly', 'priority' => '0.7', 'lastmod' => null];
+                    foreach (range(1, 12) as $month) {
+                        $prayerPages[] = ['loc' => HijriPageController::url($locale, $year, $month), 'changefreq' => 'monthly', 'priority' => '0.6', 'lastmod' => null];
+                    }
+                }
+                foreach (range(config('hijri_pages.first_gregorian_year'), config('hijri_pages.last_gregorian_year')) as $year) {
+                    $prayerPages[] = ['loc' => HijriPageController::url($locale, $year), 'changefreq' => 'monthly', 'priority' => '0.7', 'lastmod' => null];
                 }
             }
 
