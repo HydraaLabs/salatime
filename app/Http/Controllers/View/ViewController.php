@@ -251,12 +251,12 @@ class ViewController extends Controller
         // Retire SEO values shipped by the former template while preserving
         // genuinely customized admin values.
         $legacySeoValues = [
-            'seo_title' => 'SalaTime — Complete Islamic Companion App | Quran, Prayer & AI',
+            'seo_title' => 'SalaTime — Complete Islamic Companion App | Quran, Prayer & Qibla',
             'seo_description' => 'SalaTime is your complete Islamic companion app. Read Quran, get accurate prayer times, AI Islamic guidance, Qibla finder, Zakat calculator, and more. Free on iOS & Android.',
             'seo_og_title' => 'SalaTime — Complete Islamic Companion App',
-            'seo_og_description' => 'Read Quran, get prayer times, AI Islamic guidance, Qibla finder, and Zakat calculator. Download SalaTime free on iOS & Android.',
+            'seo_og_description' => 'Read Quran, get prayer times, Qibla finder, and Zakat calculator. Download SalaTime free on iOS & Android.',
             'seo_twitter_title' => 'SalaTime — Complete Islamic Companion App',
-            'seo_twitter_description' => 'Read Quran, get prayer times, AI Islamic guidance, Qibla finder, and more. Download SalaTime free on iOS & Android.',
+            'seo_twitter_description' => 'Read Quran, get prayer times, Qibla finder, and more. Download SalaTime free on iOS & Android.',
         ];
 
         foreach ($legacySeoValues as $key => $legacyValue) {
@@ -283,6 +283,16 @@ class ViewController extends Controller
             } catch (\Throwable $e) {
                 // fall through to empty array
             }
+        }
+
+        // The AI chat and name generator are disabled in the app: never advertise
+        // them, even when saved landing settings still mention them.
+        $mentionsAi = fn (string $text) => (bool) preg_match('/\b(AI|IA)\b|artificial intelligence|intelligence artificielle/i', $text);
+        $s['features'] = array_values(array_filter($s['features'],
+            fn ($feature) => ! $mentionsAi(($feature['title'] ?? '').' '.($feature['description'] ?? '').' '.($feature['bullets'] ?? ''))));
+        if (! empty($s['seo_keywords'])) {
+            $s['seo_keywords'] = implode(', ', array_filter(array_map('trim', explode(',', $s['seo_keywords'])),
+                fn ($keyword) => $keyword !== '' && ! $mentionsAi($keyword)));
         }
 
         // Repeatable card lists stored as JSON, each with a hardcoded fallback

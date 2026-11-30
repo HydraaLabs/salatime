@@ -432,11 +432,6 @@
             to   { opacity: 1; transform: translateY(0); }
         }
 
-        /* ── AI Chat scrollbar ── */
-        #ai-chat-messages::-webkit-scrollbar { width: 4px; }
-        #ai-chat-messages::-webkit-scrollbar-track { background: transparent; }
-        #ai-chat-messages::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.08); border-radius: 2px; }
-
         /* ── RTL overrides ── */
         [dir="rtl"] body { font-family: 'Cairo', sans-serif; }
         [dir="rtl"] .section-divider.ltr-left { margin-right: 0; margin-left: auto; }
@@ -907,7 +902,6 @@
                 <a href="#quran-audio" class="nav-link-modern transition-colors" data-i18n="nav.listen">Listen</a>
                 <a href="#prayer" class="nav-link-modern transition-colors" data-i18n="nav.prayer">Prayer</a>
                 <a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="nav-link-modern transition-colors">Prayer times around the world</a>
-                <a href="#ai" class="nav-link-modern transition-colors" data-i18n="nav.ai">AI</a>
                 <a href="#download" class="nav-link-modern transition-colors" data-i18n="nav.download">Download</a>
             </div>
 
@@ -940,7 +934,6 @@
             <a href="#quran-audio" class="block py-2 px-4 text-white/80 hover:text-white" onclick="toggleMenu()" data-i18n="nav.listen">Listen</a>
             <a href="#prayer" class="block py-2 px-4 text-white/80 hover:text-white" onclick="toggleMenu()" data-i18n="nav.prayer">Prayer</a>
             <a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="block py-2 px-4 text-white/80 hover:text-white">Prayer times around the world</a>
-            <a href="#ai" class="block py-2 px-4 text-white/80 hover:text-white" onclick="toggleMenu()" data-i18n="nav.ai">AI</a>
             <a href="#download" class="block py-2 px-4 text-white/80 hover:text-white" onclick="toggleMenu()" data-i18n="nav.download">Download</a>
             <div class="px-4 py-3">
                 @include('shared.language-picker', ['locale' => 'en', 'clientSide' => true])
@@ -1143,7 +1136,6 @@
                 $defaultFeatures = [
                     ['icon'=>'📖','title'=>'Quran & Islamic Content','description'=>'Complete Al-Quran reading experience with multi-language translations, audio recitation, transliteration, and ayah sharing.','bullets'=>"4 Language Translations\nAudio Quran Support\nTransliteration Feature\nHadith & Dua Collections\nAllah's 99 Names"],
                     ['icon'=>'🕌','title'=>'Prayer & Worship','description'=>'Accurate prayer times, customizable schedules, Adhan notifications with multiple reciters, and Qibla finder with compass.','bullets'=>"Accurate Prayer Times\nAdhan Notifications\nQibla Finder & Compass\nRamadan Schedule\nMultiple Adhan Reciters"],
-                    ['icon'=>'🤖','title'=>'AI-Powered Features','description'=>'Get answers to Islamic questions instantly with our AI Islamic Chat and generate beautiful Islamic names for your family.','bullets'=>"AI Islamic Q&A Chat\nIslamic Name Generator\nSmart Recommendations\nInstant Responses\n24/7 Availability"],
                     ['icon'=>'📍','title'=>'Mosque & Location','description'=>'Find nearby mosques using GPS, get navigation assistance, and manage location permissions easily.','bullets'=>"Nearby Mosque Finder\nGPS Navigation\nReal-time Location\nCity-based Prayer Times"],
                     ['icon'=>'💰','title'=>'Islamic Finance & Charity','description'=>'Calculate your Zakat accurately with customizable Nisab settings and support charitable causes through the donation module.','bullets'=>"Zakat Calculator\nCustomizable Nisab\nDonation Module\nMultiple Currencies"],
                     ['icon'=>'🎨','title'=>'Personalization','description'=>'Make the app yours with dark mode, RTL support, dynamic wallpapers, custom dhikr, dua, and 40+ language options.','bullets'=>"Dark Mode Support\nRTL Language Support\nDynamic Wallpapers\nCustom Dhikr & Dua"],
@@ -1535,256 +1527,6 @@
         </div>
     </section>
 
-    <!-- ===================== AI FEATURES ===================== -->
-    <section id="ai" class="py-24 overflow-hidden" style="background: linear-gradient(135deg, var(--green-dark), var(--green-mid));">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-16 reveal">
-                <div class="section-divider"></div>
-                <h2 class="text-4xl font-black text-white mb-4" data-i18n="ai.title" data-i18n-en="{{ $s['ai_title'] }}">{{ $s['ai_title'] }}</h2>
-                <p class="text-white/60 text-lg max-w-2xl mx-auto" data-i18n="ai.description" data-i18n-en="{{ $s['ai_description'] }}">
-                    {{ $s['ai_description'] }}
-                </p>
-            </div>
-
-            <div class="grid md:grid-cols-2 gap-8">
-                <!-- AI Chat -->
-                <div class="rounded-3xl p-8 reveal" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1);">
-                    <div class="feature-icon" style="background: rgba(var(--theme-accent-rgb),0.2);">💬</div>
-                    <h3 class="text-2xl font-bold text-white mb-4" data-i18n="ai.chat_title" data-i18n-en="{{ $s['ai_chat_card_title'] }}">{{ $s['ai_chat_card_title'] }}</h3>
-                    <p class="text-white/60 leading-relaxed mb-6" data-i18n="ai.chat_desc" data-i18n-en="{{ $s['ai_chat_card_description'] }}">
-                        {{ $s['ai_chat_card_description'] }}
-                    </p>
-
-                    <!-- Chat mockup -->
-                    <div class="rounded-2xl p-4 space-y-3" style="background: rgba(0,0,0,0.2);">
-                        <div class="flex gap-3">
-                            <div class="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-xs" style="background: rgba(var(--theme-accent-rgb),0.3);">👤</div>
-                            <div class="rounded-xl rounded-tl-none px-3 py-2 text-sm text-white/80" style="background: rgba(255,255,255,0.1);">
-                                <span data-i18n="ai.chat_q">What is the dua before eating?</span>
-                            </div>
-                        </div>
-                        <div class="flex gap-3 justify-end">
-                            <div class="rounded-xl rounded-tr-none px-3 py-2 text-sm text-gray-900 max-w-xs" style="background: linear-gradient(135deg, var(--gold), var(--gold-light));">
-                                <div class="font-arabic text-base mb-1">بِسْمِ اللَّهِ</div>
-                                <span data-i18n="ai.chat_a">"Bismillah" — In the name of Allah. (Bukhari & Muslim)</span>
-                            </div>
-                            <div class="w-7 h-7 rounded-full flex-shrink-0 flex items-center justify-center text-xs" style="background: linear-gradient(135deg, var(--gold), var(--gold-light));">🤖</div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- AI Name Generator -->
-                <div class="rounded-3xl p-8 reveal" style="background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.1); transition-delay: 0.2s;">
-                    <div class="feature-icon" style="background: rgba(var(--theme-accent-rgb),0.2);">✨</div>
-                    <h3 class="text-2xl font-bold text-white mb-4" data-i18n="ai.name_title" data-i18n-en="{{ $s['ai_name_card_title'] }}">{{ $s['ai_name_card_title'] }}</h3>
-                    <p class="text-white/60 leading-relaxed mb-6" data-i18n="ai.name_desc" data-i18n-en="{{ $s['ai_name_card_description'] }}">
-                        {{ $s['ai_name_card_description'] }}
-                    </p>
-
-                    <!-- Name generator mockup -->
-                    <div class="rounded-2xl p-4" style="background: rgba(0,0,0,0.2);">
-                        <div class="mb-3">
-                            <p class="text-white/40 text-xs mb-2" data-i18n="ai.name_label">Generated Names for Boys</p>
-                        </div>
-                        @foreach([
-                            ['عبد الله', 'Abdullah', 'Servant of Allah'],
-                            ['يوسف', 'Yusuf', 'To increase, God increases'],
-                            ['إبراهيم', 'Ibrahim', 'Father of nations'],
-                        ] as $name)
-                        <div class="flex items-center justify-between py-2 border-b border-white/5 last:border-0">
-                            <div>
-                                <span class="font-arabic text-white text-lg">{{ $name[0] }}</span>
-                                <span class="text-white/60 text-sm ml-2">{{ $name[1] }}</span>
-                            </div>
-                            <span class="text-white/40 text-xs">{{ $name[2] }}</span>
-                        </div>
-                        @endforeach
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== AI CHAT (LIVE) ===================== -->
-    <section id="ai-chat" class="py-24" style="background: #040d06;">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="grid lg:grid-cols-2 gap-16 items-start">
-
-                <!-- Left: Description -->
-                <div class="reveal">
-                    <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full text-xs font-semibold mb-6" style="background: rgba(var(--theme-accent-rgb),0.1); color: var(--gold); border: 1px solid rgba(var(--theme-accent-rgb),0.2);">
-                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse inline-block"></span>
-                        <span data-i18n="ai_chat.badge" data-i18n-en="{{ $s['ai_chat_badge'] }}">{{ $s['ai_chat_badge'] }}</span>
-                    </div>
-                    <h2 class="text-4xl font-black text-white mb-6 leading-tight">
-                        <span data-i18n="ai_chat.title_line1" data-i18n-en="{{ $s['ai_chat_title_line1'] }}">{{ $s['ai_chat_title_line1'] }}</span><br>
-                        <span style="background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;" data-i18n="ai_chat.title_line2" data-i18n-en="{{ $s['ai_chat_title_line2'] }}">{{ $s['ai_chat_title_line2'] }}</span>
-                    </h2>
-                    <p class="text-white/50 text-lg leading-relaxed mb-8" data-i18n="ai_chat.desc" data-i18n-en="{{ $s['ai_chat_description'] }}">
-                        {{ $s['ai_chat_description'] }}
-                    </p>
-
-                    <div class="space-y-4 mb-8">
-                        @foreach($s['ai_chat_features'] as $i => $feat)
-                        <div class="flex items-start gap-3">
-                            <div class="w-8 h-8 rounded-lg flex items-center justify-center flex-shrink-0 text-sm mt-0.5" style="background: rgba(var(--theme-accent-rgb),0.12);">{{ $feat['icon'] ?? '' }}</div>
-                            <div>
-                                <p class="text-white font-semibold text-sm" data-i18n="ai_chat.feature.{{ $i }}.title" data-i18n-en="{{ $feat['title'] ?? '' }}">{{ $feat['title'] ?? '' }}</p>
-                                <p class="text-white/40 text-xs mt-0.5" data-i18n="ai_chat.feature.{{ $i }}.desc" data-i18n-en="{{ $feat['description'] ?? '' }}">{{ $feat['description'] ?? '' }}</p>
-                            </div>
-                        </div>
-                        @endforeach
-                    </div>
-
-                    <p class="text-white/30 text-xs uppercase tracking-wider mb-3" data-i18n="ai_chat.try_asking" data-i18n-en="{{ $s['ai_chat_try_label'] }}">{{ $s['ai_chat_try_label'] }}</p>
-                    <div class="flex flex-wrap gap-2">
-                        @foreach($s['ai_chat_suggestions'] as $sugg)
-                        <button type="button" onclick="sendQuickChatQuestion(this.dataset.question)" data-question="{{ $sugg['question'] ?? '' }}" class="ai-quick-pill px-3 py-1.5 rounded-full text-xs border transition-all hover:border-yellow-500/50 hover:text-white/90" style="border-color: rgba(255,255,255,0.1); color: rgba(255,255,255,0.55);">{{ $sugg['label'] ?? '' }}</button>
-                        @endforeach
-                    </div>
-                </div>
-
-                <!-- Right: Chat Terminal -->
-                <div class="reveal" style="transition-delay: 0.2s;">
-                    <div class="rounded-2xl overflow-hidden" style="background: #0d1f14; border: 1px solid rgba(255,255,255,0.07);">
-                        <!-- Window chrome -->
-                        <div class="px-5 py-3.5 flex items-center gap-3" style="border-bottom: 1px solid rgba(255,255,255,0.06); background: rgba(255,255,255,0.02);">
-                            <div class="flex items-center gap-1.5">
-                                <div class="w-3 h-3 rounded-full bg-red-500/70"></div>
-                                <div class="w-3 h-3 rounded-full bg-yellow-500/70"></div>
-                                <div class="w-3 h-3 rounded-full bg-green-500/70"></div>
-                            </div>
-                            <div class="flex items-center gap-2 ml-2">
-                                <div class="w-6 h-6 rounded-lg flex items-center justify-center text-xs" style="background: linear-gradient(135deg, var(--gold), var(--gold-light));">🤖</div>
-                                <span class="text-white/70 text-sm font-medium">SalaTime AI</span>
-                            </div>
-                            <div class="ml-auto flex items-center gap-1.5">
-                                <span class="w-1.5 h-1.5 rounded-full bg-green-400 animate-pulse inline-block"></span>
-                                <span class="text-green-400 text-xs">Online</span>
-                            </div>
-                        </div>
-
-                        <!-- Messages area -->
-                        <div id="ai-chat-messages" class="p-5 space-y-4 overflow-y-auto" style="height: 360px; scrollbar-width: thin; scrollbar-color: rgba(255,255,255,0.08) transparent;">
-                            <div class="flex gap-2.5">
-                                <div class="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center text-xs mt-0.5" style="background: linear-gradient(135deg, var(--gold), var(--gold-light));">🤖</div>
-                                <div class="rounded-xl rounded-tl-none px-4 py-3 text-sm max-w-xs leading-relaxed" style="background: rgba(255,255,255,0.06); color: rgba(255,255,255,0.80);">
-                                    <span class="font-arabic text-base block mb-1" style="color:var(--gold);">السلام عليكم ورحمة الله</span>
-                                    I'm SalaTime AI. Ask me anything about Islam — Quran, Hadith, prayer, fiqh, duas, or Islamic lifestyle!
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Input bar -->
-                        <div class="p-4" style="border-top: 1px solid rgba(255,255,255,0.06);">
-                            <div class="flex gap-2 items-end">
-                                <textarea id="ai-chat-input" rows="1"
-                                    placeholder="Ask an Islamic question…"
-                                    class="flex-1 rounded-xl px-4 py-3 text-sm resize-none outline-none"
-                                    style="background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.09); color: rgba(255,255,255,0.9); max-height: 100px; scrollbar-width: none;"
-                                    onkeydown="handleAIChatKeydown(event)"
-                                    oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,100)+'px'"></textarea>
-                                <button id="ai-chat-send" onclick="sendAIChatMessage()"
-                                    class="flex-shrink-0 w-10 h-10 rounded-xl flex items-center justify-center transition-all hover:scale-105 hover:shadow-lg"
-                                    style="background: linear-gradient(135deg, var(--gold), var(--gold-light));">
-                                    <svg class="w-4 h-4 text-gray-900" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5"><path stroke-linecap="round" stroke-linejoin="round" d="M6 12L3.269 3.126A59.768 59.768 0 0121.485 12 59.77 59.77 0 013.27 20.876L5.999 12zm0 0h7.5"/></svg>
-                                </button>
-                            </div>
-                        </div>
-                    </div>
-                    <p class="text-center text-white/20 text-xs mt-3">Responses are AI-generated for reference only • Always verify with a qualified scholar</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== ISLAMIC NAME GENERATOR ===================== -->
-    <section id="name-generator" class="py-24 bg-gray-50 lp-theme">
-        <div class="max-w-7xl mx-auto px-6">
-            <div class="text-center mb-12 reveal">
-                <div class="section-divider"></div>
-                <h2 class="text-4xl font-black text-gray-900 mb-4">
-                    <span data-i18n="name_gen.title" data-i18n-en="{{ $s['name_gen_title'] }} ">{{ $s['name_gen_title'] }} </span><span style="color: var(--lp-accent);" data-i18n="name_gen.highlight" data-i18n-en="{{ $s['name_gen_title_highlight'] }}">{{ $s['name_gen_title_highlight'] }}</span>
-                </h2>
-                <p class="text-gray-500 text-lg max-w-2xl mx-auto" data-i18n="name_gen.desc" data-i18n-en="{{ $s['name_gen_description'] }}">
-                    {{ $s['name_gen_description'] }}
-                </p>
-            </div>
-
-            <!-- Generator form -->
-            <div class="max-w-lg mx-auto mb-10 reveal">
-                <div class="bg-white rounded-2xl p-6 shadow-lg" style="border: 1px solid var(--lp-border);">
-                    <div class="mb-5">
-                        <label class="block text-sm font-semibold text-gray-700 mb-3" data-i18n="name_gen.label">Generate names for a</label>
-                        <div class="grid grid-cols-2 gap-2">
-                            <button type="button" onclick="selectNameGender('boy')" id="ng-btn-boy"
-                                class="py-3 px-4 rounded-xl font-semibold text-sm transition-all border-2"
-                                style="border-color: var(--green-mid); background: var(--green-mid); color: white;">
-                                👦 Boy
-                            </button>
-                            <button type="button" onclick="selectNameGender('girl')" id="ng-btn-girl"
-                                class="py-3 px-4 rounded-xl font-semibold text-sm transition-all border-2"
-                                style="border-color: var(--lp-border); background: var(--lp-surface); color: var(--lp-text-soft);">
-                                👧 Girl
-                            </button>
-                        </div>
-                    </div>
-                    <div class="mb-5">
-                        <label class="block text-sm font-semibold text-gray-700 mb-2">
-                            <span data-i18n="name_gen.theme">Meaning Theme</span>
-                            <span class="font-normal text-gray-400 ml-1" data-i18n="name_gen.optional">(optional)</span>
-                        </label>
-                        <input id="ng-theme" type="text"
-                            placeholder="e.g. light, strength, wisdom, beauty…"
-                            class="w-full px-4 py-3 rounded-xl text-sm outline-none transition-all"
-                            style="border: 1.5px solid var(--lp-border); background: var(--lp-input-bg); color: var(--lp-text-soft);"
-                            onfocus="this.style.borderColor='var(--lp-accent)';this.style.background='var(--lp-surface)'"
-                            onblur="this.style.borderColor='var(--lp-border)';this.style.background='var(--lp-input-bg)'"
-                            onkeydown="if(event.key==='Enter')generateIslamicNames()">
-                    </div>
-                    <button onclick="generateIslamicNames()" id="ng-generate-btn"
-                        class="w-full py-3.5 rounded-xl font-bold text-sm transition-all flex items-center justify-center gap-2 hover:opacity-90 hover:shadow-lg"
-                        style="background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); color: white;">
-                        <span id="ng-btn-text" data-i18n="name_gen.btn">✨ Generate Names</span>
-                        <span id="ng-btn-loader" class="hidden">
-                            <svg class="w-4 h-4 animate-spin" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-                        </span>
-                    </button>
-                    <div id="ng-error" class="hidden mt-3 px-4 py-2.5 rounded-xl text-xs font-medium text-center" style="background: #fee2e2; color: #991b1b;"></div>
-                </div>
-            </div>
-
-            <!-- Results -->
-            <div id="ng-results-wrap" class="hidden reveal">
-                <p class="text-center text-gray-400 text-sm mb-6" id="ng-results-label"></p>
-                <div id="ng-names-grid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto"></div>
-            </div>
-
-            <!-- Static placeholder cards (shown before first generation) -->
-            <div id="ng-placeholder" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto reveal" style="transition-delay: 0.15s;">
-                @foreach([
-                    ['عبد الله','Abdullah','Servant of Allah','Arabic','boy'],
-                    ['يوسف','Yusuf','God increases','Arabic','boy'],
-                    ['إبراهيم','Ibrahim','Father of nations','Arabic','boy'],
-                    ['فاطمة','Fatima','One who abstains','Arabic','girl'],
-                    ['مريم','Maryam','Beloved, wished-for child','Arabic','girl'],
-                    ['زينب','Zaynab','Fragrant flower','Arabic','girl'],
-                ] as $pn)
-                <div class="bg-white rounded-2xl p-5 card-hover" style="border: 1px solid var(--lp-border);">
-                    <div class="flex items-start justify-between mb-3">
-                        <span class="font-arabic text-2xl leading-none" style="color: var(--lp-accent);">{{ $pn[0] }}</span>
-                        <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background: {{ $pn[4]==='boy' ? '#dbeafe' : '#fce7f3' }}; color: {{ $pn[4]==='boy' ? '#1d4ed8' : '#be185d' }};">{{ ucfirst($pn[4]) }}</span>
-                    </div>
-                    <p class="font-bold text-gray-900 text-base mb-1">{{ $pn[1] }}</p>
-                    <p class="text-gray-500 text-sm leading-relaxed mb-2">{{ $pn[2] }}</p>
-                    <p class="text-gray-400 text-xs">Origin: {{ $pn[3] }}</p>
-                </div>
-                @endforeach
-            </div>
-        </div>
-    </section>
-
-    <!-- ===================== DHIKR & DUA ===================== -->
     <section id="dhikr" class="py-24 bg-white lp-theme">
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16 reveal">
@@ -1912,7 +1654,6 @@
                         <li><a href="#quran" class="hover:text-white transition-colors" data-i18n="footer.holy_quran">Holy Quran</a></li>
                         <li><a href="#prayer" class="hover:text-white transition-colors" data-i18n="footer.prayer_times">Prayer Times</a></li>
                         <li><a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="hover:text-white transition-colors">Prayer Times by City</a></li>
-                        <li><a href="#ai" class="hover:text-white transition-colors" data-i18n="footer.ai_chat">AI Chat</a></li>
                         <li><a href="#features" class="hover:text-white transition-colors" data-i18n="footer.qibla">Qibla Finder</a></li>
                         <li><a href="#features" class="hover:text-white transition-colors" data-i18n="footer.zakat">Zakat Calculator</a></li>
                         <li><a href="#features" class="hover:text-white transition-colors" data-i18n="footer.mosque">Mosque Finder</a></li>
@@ -1980,7 +1721,7 @@
         // ════════════════════════════════════════════════════════
         const TRANSLATIONS = {
             en: {
-                'nav.features':'Features','nav.quran':'Quran','nav.prayer':'Prayer','nav.ai':'AI','nav.download':'Download','nav.admin':'Admin Login','nav.buy_btn':'Buy Now','nav.download_btn':'Download Free',
+                'nav.features':'Features','nav.quran':'Quran','nav.prayer':'Prayer','nav.download':'Download','nav.admin':'Admin Login','nav.buy_btn':'Buy Now','nav.download_btn':'Download Free',
                 'hero.app_store':'App Store','hero.play_store':'Google Play','hero.rating_label':'Rating','hero.downloads_label':'Downloads','hero.languages_label':'Languages',
                 'stats.surahs':'Surahs of Quran','stats.languages':'Languages','stats.rating':'App Rating','stats.downloads':'Downloads',
                 'quran.verse_trans':'"And We have certainly made the Quran easy for remembrance, so is there any who will remember?" — Al-Qamar 54:17',
@@ -1992,9 +1733,6 @@
                 'prayer.ramadan_title':'Ramadan Mode','prayer.ramadan_desc':'Iftar & Sehri times for your city',
                 'prayer.custom_title':'Customizable','prayer.custom_desc':'Manual adjustments & AM/PM format',
                 'prayer.card_label':"Today's Prayer Times",'prayer.near_you_title':'Prayer times near you','prayer.use_location':'Use my location','prayer.full_calendar':'View full monthly calendar →','prayer.popular_cities':"Today's prayer times by city",
-                'ai.chat_title':'AI Islamic Chat','ai.chat_desc':'Ask any Islamic question and receive knowledgeable, accurate answers instantly. From fiqh rulings to daily duas, our AI assistant is always ready to guide you.',
-                'ai.chat_q':'What is the dua before eating?','ai.chat_a':'"Bismillah" — In the name of Allah. (Bukhari & Muslim)',
-                'ai.name_title':'Islamic Name Generator','ai.name_desc':'Find the perfect Islamic name for your child. Our AI generates beautiful, meaningful names with their Arabic origin, meaning, and pronunciation.','ai.name_label':'Generated Names for Boys',
                 'dhikr.tasbih':'Tasbih Counter','dhikr.tasbih_desc':'Digital dhikr counter with customizable phrases and haptic feedback.',
                 'dhikr.dua':'Dua Collection','dhikr.dua_desc':'Comprehensive duas for morning, evening, travel, eating, and special occasions.',
                 'dhikr.names':'99 Names of Allah','dhikr.names_desc':'All Asma ul Husna with meanings, transliteration, and virtues.',
@@ -2006,17 +1744,15 @@
                 'tech.privacy':'Privacy First','tech.privacy_desc':'Your data stays private with minimal permissions required',
                 'download.app_store_top':'Download on the','download.app_store':'App Store','download.play_top':'Get it on','download.play':'Google Play',
                 'download.codecanyon':'Want to resell or customize?','download.codecanyon_link':'Get the source code on CodeCanyon →',
-                'footer.features':'Features','footer.links':'Links','footer.holy_quran':'Holy Quran','footer.prayer_times':'Prayer Times','footer.ai_chat':'AI Chat',
-                'footer.qibla':'Qibla Finder','footer.zakat':'Zakat Calculator','footer.mosque':'Mosque Finder',
+                'footer.features':'Features','footer.links':'Links','footer.holy_quran':'Holy Quran','footer.prayer_times':'Prayer Times','footer.qibla':'Qibla Finder','footer.zakat':'Zakat Calculator','footer.mosque':'Mosque Finder',
                 'footer.privacy':'Privacy Policy','footer.terms':'Terms & Conditions','footer.support':'Support','footer.admin':'Admin Panel',
                 'footer.copyright':'Islamic App. All rights reserved.','footer.built':'Built with Flutter • Laravel • Love ❤️',
                 // Default dynamic content (DB values override these in English via data-i18n-en)
                 'hero.badge':'Available on iOS & Android','hero.title':'Your Complete','hero.subtitle':'Islamic Companion',
-                'hero.description':'SalaTime brings you the full Quran, prayer times, hadith, dua, Qibla, Zakat calculator, AI Islamic chat, and 40+ languages — everything you need for your daily Islamic life in one beautiful app.',
+                'hero.description':'SalaTime brings you accurate daily prayer times, the full Quran, hadith, dua, Qibla compass, nearby mosques, Zakat calculator and 10 languages — free on Android and iOS.',
                 'features.title':'Everything You Need','features.desc':'A complete Islamic lifestyle companion packed with features that help you stay connected to your faith every day.',
                 'quran.title':'Full Quran Reading','quran.highlight':'Experience','quran.description':'Read, listen, and understand the Holy Quran with multi-language translations, phonetic transliteration, and beautiful Arabic typography.',
                 'prayer.title':'Never Miss','prayer.highlight':'A Prayer','prayer.description':'Get accurate prayer times for your location with beautiful Adhan notifications. Find the Qibla direction with an improved compass.',
-                'ai.title':'Powered by Artificial Intelligence','ai.description':'Get intelligent Islamic guidance at your fingertips — anytime, anywhere.',
                 'dhikr.title':'Dhikr, Dua & Remembrance','dhikr.description':'Stay connected to Allah with our comprehensive collection of duas and dhikr for every occasion.',
                 'download.title':'Start Your Islamic','download.highlight':'Journey Today','download.description':'Join hundreds of thousands of Muslims worldwide who use SalaTime for their daily Islamic needs. Download for free today.',
                 'footer.description':'Your complete Islamic companion app. Bringing the beauty of Islam to your fingertips with modern technology.',
@@ -2036,30 +1772,20 @@
                 'donate.name_label':'Your Name','donate.privacy_note':'🔒 Secure & encrypted. We never store card details.',
                 'feature.0.title':'Quran & Islamic Content','feature.0.desc':'Complete Al-Quran reading experience with multi-language translations, audio recitation, transliteration, and ayah sharing.',
                 'feature.1.title':'Prayer & Worship','feature.1.desc':'Accurate prayer times, customizable schedules, Adhan notifications with multiple reciters, and Qibla finder with compass.',
-                'feature.2.title':'AI-Powered Features','feature.2.desc':'Get answers to Islamic questions instantly with our AI Islamic Chat and generate beautiful Islamic names for your family.',
-                'feature.3.title':'Mosque & Location','feature.3.desc':'Find nearby mosques using GPS, get navigation assistance, and manage location permissions easily.',
-                'feature.4.title':'Islamic Finance & Charity','feature.4.desc':'Calculate your Zakat accurately with customizable Nisab settings and support charitable causes through the donation module.',
-                'feature.5.title':'Personalization','feature.5.desc':'Make the app yours with dark mode, RTL support, dynamic wallpapers, custom dhikr, dua, and 40+ language options.',
+                'feature.2.title':'Mosque & Location','feature.2.desc':'Find nearby mosques using GPS, get navigation assistance, and manage location permissions easily.',
+                'feature.3.title':'Islamic Finance & Charity','feature.3.desc':'Calculate your Zakat accurately with customizable Nisab settings and support charitable causes through the donation module.',
+                'feature.4.title':'Personalization','feature.4.desc':'Make the app yours with dark mode, RTL support, dynamic wallpapers, custom dhikr, dua, and 40+ language options.',
                 'feature.0.bullets':"4 Language Translations\nAudio Quran Support\nTransliteration Feature\nHadith & Dua Collections\nAllah's 99 Names",
                 'feature.1.bullets':'Accurate Prayer Times\nAdhan Notifications\nQibla Finder & Compass\nRamadan Schedule\nMultiple Adhan Reciters',
-                'feature.2.bullets':'AI Islamic Q&A Chat\nIslamic Name Generator\nSmart Recommendations\nInstant Responses\n24/7 Availability',
-                'feature.3.bullets':'Nearby Mosque Finder\nGPS Navigation\nReal-time Location\nCity-based Prayer Times',
-                'feature.4.bullets':'Zakat Calculator\nCustomizable Nisab\nDonation Module\nMultiple Currencies',
-                'feature.5.bullets':'Dark Mode Support\nRTL Language Support\nDynamic Wallpapers\nCustom Dhikr & Dua',
+                'feature.2.bullets':'Nearby Mosque Finder\nGPS Navigation\nReal-time Location\nCity-based Prayer Times',
+                'feature.3.bullets':'Zakat Calculator\nCustomizable Nisab\nDonation Module\nMultiple Currencies',
+                'feature.4.bullets':'Dark Mode Support\nRTL Language Support\nDynamic Wallpapers\nCustom Dhikr & Dua',
                 'nav.listen':'Listen',
                 'donate.form_title':'Make a Donation','donate.form_subtitle':'Every contribution makes a difference',
                 'quran_audio.title':'Read & Listen ','quran_audio.highlight':'Together','quran_audio.desc':'Follow along with Arabic text while listening to world-renowned reciters — verse by verse.',
-                'ai_chat.badge':'Live Demo • Powered by Groq','ai_chat.title_line1':'Ask Any','ai_chat.title_line2':'Islamic Question',
-                'ai_chat.desc':'Get instant, knowledgeable answers about Islam — from Quran & Hadith to prayer, fiqh, and daily Muslim life. Lightning-fast AI, right here on the page.',
-                'ai_chat.sub_title':'Sub-second Responses','ai_chat.sub_desc':'Groq LPU technology delivers answers in milliseconds',
-                'ai_chat.hadith_title':'Quran & Hadith Referenced','ai_chat.hadith_desc':'Answers include Arabic text and authentic source citations',
-                'ai_chat.app_title':'Full Experience in the App','ai_chat.app_desc':'Chat history, offline access, and more inside SalaTime',
-                'ai_chat.try_asking':'Try asking:',
-                'name_gen.title':'Islamic Name ','name_gen.highlight':'Generator','name_gen.desc':'Discover beautiful, meaningful Islamic names with Arabic script, English transliteration, and origins — powered by AI.',
-                'name_gen.label':'Generate names for a','name_gen.theme':'Meaning Theme','name_gen.optional':'(optional)','name_gen.btn':'✨ Generate Names',
-            },
+                },
             ar: {
-                'nav.features':'الميزات','nav.quran':'القرآن','nav.prayer':'الصلاة','nav.ai':'الذكاء الاصطناعي','nav.download':'تحميل','nav.admin':'تسجيل دخول الإدارة','nav.buy_btn':'اشتري الآن','nav.download_btn':'تحميل مجاناً',
+                'nav.features':'الميزات','nav.quran':'القرآن','nav.prayer':'الصلاة','nav.download':'تحميل','nav.admin':'تسجيل دخول الإدارة','nav.buy_btn':'اشتري الآن','nav.download_btn':'تحميل مجاناً',
                 'hero.app_store':'آب ستور','hero.play_store':'جوجل بلاي','hero.rating_label':'التقييم','hero.downloads_label':'التحميلات','hero.languages_label':'لغة',
                 'stats.surahs':'سورة قرآنية','stats.languages':'لغة','stats.rating':'تقييم التطبيق','stats.downloads':'تحميل',
                 'quran.verse_trans':'"وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ" — سورة القمر ٥٤:١٧',
@@ -2071,9 +1797,6 @@
                 'prayer.ramadan_title':'وضع رمضان','prayer.ramadan_desc':'أوقات الإفطار والسحور لمدينتك',
                 'prayer.custom_title':'قابل للتخصيص','prayer.custom_desc':'تعديلات يدوية وتنسيق ١٢/٢٤ ساعة',
                 'prayer.card_label':'مواقيت الصلاة اليوم','prayer.near_you_title':'مواقيت الصلاة بالقرب منك','prayer.use_location':'استخدام موقعي','prayer.full_calendar':'عرض الجدول الشهري الكامل ←','prayer.popular_cities':'مواقيت الصلاة اليوم حسب المدينة',
-                'ai.chat_title':'محادثة إسلامية ذكية','ai.chat_desc':'اطرح أي سؤال إسلامي واحصل على إجابات دقيقة وموثوقة فوراً. من أحكام الفقه إلى الأدعية اليومية.',
-                'ai.chat_q':'ما هو الدعاء قبل الأكل؟','ai.chat_a':'"بِسْمِ اللَّهِ" — باسم الله. (البخاري ومسلم)',
-                'ai.name_title':'مولد الأسماء الإسلامية','ai.name_desc':'اعثر على الاسم الإسلامي المثالي لطفلك. يقترح الذكاء الاصطناعي أسماء جميلة وذات معنى مع أصلها العربي.','ai.name_label':'أسماء مقترحة للأولاد',
                 'dhikr.tasbih':'عداد التسبيح','dhikr.tasbih_desc':'عداد ذكر رقمي مع صيغ قابلة للتخصيص وتغذية راجعة.',
                 'dhikr.dua':'مجموعة الأدعية','dhikr.dua_desc':'أدعية شاملة للصباح والمساء والسفر والطعام والمناسبات.',
                 'dhikr.names':'أسماء الله الحسنى','dhikr.names_desc':'جميع الأسماء الحسنى مع معانيها وفضائلها.',
@@ -2085,21 +1808,19 @@
                 'tech.privacy':'الخصوصية أولاً','tech.privacy_desc':'بياناتك تبقى خاصة مع الحد الأدنى من الأذونات',
                 'download.app_store_top':'حمّل من','download.app_store':'آب ستور','download.play_top':'احصل عليه من','download.play':'جوجل بلاي',
                 'download.codecanyon':'تريد إعادة البيع أو التخصيص؟','download.codecanyon_link':'احصل على كود المصدر من CodeCanyon ←',
-                'footer.features':'الميزات','footer.links':'روابط','footer.holy_quran':'القرآن الكريم','footer.prayer_times':'مواقيت الصلاة','footer.ai_chat':'محادثة ذكية',
-                'footer.qibla':'اتجاه القبلة','footer.zakat':'حاسبة الزكاة','footer.mosque':'البحث عن مسجد',
+                'footer.features':'الميزات','footer.links':'روابط','footer.holy_quran':'القرآن الكريم','footer.prayer_times':'مواقيت الصلاة','footer.qibla':'اتجاه القبلة','footer.zakat':'حاسبة الزكاة','footer.mosque':'البحث عن مسجد',
                 'footer.privacy':'سياسة الخصوصية','footer.terms':'الشروط والأحكام','footer.support':'الدعم','footer.admin':'لوحة الإدارة',
                 'footer.copyright':'تطبيق إسلامي. جميع الحقوق محفوظة.','footer.built':'مبني بـ Flutter • Laravel • محبة ❤️',
                 'hero.badge':'متاح على iOS و Android','hero.title':'رفيقك الإسلامي','hero.subtitle':'الشامل',
-                'hero.description':'زابي يقدم لك القرآن الكريم كاملاً، مواقيت الصلاة، الأحاديث، الأدعية، القبلة، حاسبة الزكاة، المحادثة الإسلامية الذكية، وأكثر من ٤٠ لغة — كل ما تحتاجه في حياتك الإسلامية اليومية في تطبيق واحد جميل.',
+                'hero.description':'يقدّم لك SalaTime مواقيت صلاة دقيقة يوميًا، والقرآن الكريم كاملًا، والأحاديث والأدعية، وبوصلة القبلة، والمساجد القريبة، وحاسبة الزكاة، و10 لغات — مجانًا على أندرويد وiOS.',
                 'features.title':'كل ما تحتاجه','features.desc':'رفيق شامل للحياة الإسلامية مليء بالميزات التي تساعدك على البقاء متصلاً بدينك كل يوم.',
                 'quran.title':'قراءة القرآن الكريم','quran.highlight':'الكاملة','quran.description':'اقرأ واستمع وافهم القرآن الكريم مع ترجمات متعددة اللغات والتلاوة الصوتية والخط العربي الجميل.',
                 'prayer.title':'لا تفوت','prayer.highlight':'صلاة','prayer.description':'احصل على مواقيت الصلاة الدقيقة مع إشعارات أذان جميلة. اعثر على اتجاه القبلة بالبوصلة المحسّنة.',
-                'ai.title':'مدعوم بالذكاء الاصطناعي','ai.description':'احصل على إرشاد إسلامي ذكي في متناول يدك — في أي وقت وأي مكان.',
                 'dhikr.title':'الذكر، الدعاء والتذكر','dhikr.description':'ابقَ متصلاً بالله تعالى بمجموعتنا الشاملة من الأدعية والأذكار لكل مناسبة.',
                 'download.title':'ابدأ رحلتك الإسلامية','download.highlight':'اليوم','download.description':'انضم إلى مئات الآلاف من المسلمين حول العالم. حمّله مجاناً اليوم.',
                 'footer.description':'رفيقك الإسلامي الشامل. نجلب لك جمال الإسلام بين يديك بالتكنولوجيا الحديثة.',
                 'nav.donate':'تبرع',
-                'donate.title':'ادعم مهمتنا','donate.desc':'كرمك يبقي زابي مجانياً لملايين المسلمين حول العالم. كل مساهمة تساعدنا على الصيانة والتطوير.',
+                'donate.title':'ادعم مهمتنا','donate.desc':'كرمك يبقي SalaTime مجانياً لملايين المسلمين حول العالم. كل مساهمة تساعدنا على الصيانة والتطوير.',
                 'donate.verse_trans':'"مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ" — البقرة 2:261',
                 'donate.why1_title':'التطبيق مجاناً دائماً','donate.why1_desc':'يبقي التطبيق مجانياً لملايين المسلمين.',
                 'donate.why2_title':'البنية التحتية العالمية','donate.why2_desc':'يموّل الخوادم والشبكة والتوفر المستمر.',
@@ -2114,30 +1835,20 @@
                 'donate.name_label':'اسمك','donate.privacy_note':'🔒 آمن ومشفر. نحن لا نخزن تفاصيل البطاقة.',
                 'feature.0.title':'القرآن والمحتوى الإسلامي','feature.0.desc':'تجربة قراءة كاملة للقرآن الكريم مع ترجمات متعددة اللغات والتلاوة الصوتية.',
                 'feature.1.title':'الصلاة والعبادة','feature.1.desc':'مواقيت صلاة دقيقة وجداول قابلة للتخصيص وإشعارات الأذان وإيجاد اتجاه القبلة.',
-                'feature.2.title':'ميزات الذكاء الاصطناعي','feature.2.desc':'احصل على إجابات فورية للأسئلة الإسلامية وولّد أسماء إسلامية جميلة لعائلتك.',
-                'feature.3.title':'المسجد والموقع','feature.3.desc':'اعثر على المساجد القريبة باستخدام GPS واحصل على المساعدة في التنقل.',
-                'feature.4.title':'المالية الإسلامية والخير','feature.4.desc':'احسب زكاتك بدقة مع إعدادات النصاب القابلة للتخصيص.',
-                'feature.5.title':'التخصيص','feature.5.desc':'اجعل التطبيق مناسباً لك مع الوضع الليلي ودعم RTL وخلفيات ديناميكية.',
+                'feature.2.title':'المسجد والموقع','feature.2.desc':'اعثر على المساجد القريبة باستخدام GPS واحصل على المساعدة في التنقل.',
+                'feature.3.title':'المالية الإسلامية والخير','feature.3.desc':'احسب زكاتك بدقة مع إعدادات النصاب القابلة للتخصيص.',
+                'feature.4.title':'التخصيص','feature.4.desc':'اجعل التطبيق مناسباً لك مع الوضع الليلي ودعم RTL وخلفيات ديناميكية.',
                 'feature.0.bullets':'ترجمات بـ٤ لغات\nدعم القرآن الصوتي\nميزة التحويل الصوتي\nمجموعات الحديث والأدعية\nأسماء الله الحسنى التسعة والتسعون',
                 'feature.1.bullets':'أوقات صلاة دقيقة\nإشعارات الأذان\nإيجاد القبلة والبوصلة\nجدول رمضان\nمقرئون متعددون',
-                'feature.2.bullets':'محادثة إسلامية ذكية\nمولد الأسماء الإسلامية\nتوصيات ذكية\nردود فورية\nمتاح ٢٤/٧',
-                'feature.3.bullets':'البحث عن المساجد القريبة\nالملاحة GPS\nالموقع في الوقت الفعلي\nأوقات الصلاة حسب المدينة',
-                'feature.4.bullets':'حاسبة الزكاة\nإعدادات النصاب القابلة للتخصيص\nوحدة التبرع\nعملات متعددة',
-                'feature.5.bullets':'دعم الوضع الليلي\nدعم اللغة من اليمين لليسار\nخلفيات ديناميكية\nتخصيص الذكر والأدعية',
+                'feature.2.bullets':'البحث عن المساجد القريبة\nالملاحة GPS\nالموقع في الوقت الفعلي\nأوقات الصلاة حسب المدينة',
+                'feature.3.bullets':'حاسبة الزكاة\nإعدادات النصاب القابلة للتخصيص\nوحدة التبرع\nعملات متعددة',
+                'feature.4.bullets':'دعم الوضع الليلي\nدعم اللغة من اليمين لليسار\nخلفيات ديناميكية\nتخصيص الذكر والأدعية',
                 'nav.listen':'استمع',
                 'donate.form_title':'قدّم تبرعاً','donate.form_subtitle':'كل مساهمة تُحدث فرقاً',
                 'quran_audio.title':'اقرأ واستمع ','quran_audio.highlight':'معاً','quran_audio.desc':'تابع النص العربي بينما تستمع إلى قراء عالميين — آية بآية.',
-                'ai_chat.badge':'عرض تجريبي حي • مدعوم بـ Groq','ai_chat.title_line1':'اسأل أي','ai_chat.title_line2':'سؤال إسلامي',
-                'ai_chat.desc':'احصل على إجابات فورية وموثوقة حول الإسلام — من القرآن والحديث إلى الصلاة والفقه والحياة اليومية للمسلم. ذكاء اصطناعي فائق السرعة هنا على الصفحة.',
-                'ai_chat.sub_title':'ردود أقل من ثانية','ai_chat.sub_desc':'تقنية Groq LPU تقدم إجابات في أجزاء من الثانية',
-                'ai_chat.hadith_title':'القرآن والحديث مرجعاً','ai_chat.hadith_desc':'تتضمن الإجابات النص العربي ومصادر موثقة',
-                'ai_chat.app_title':'التجربة الكاملة في التطبيق','ai_chat.app_desc':'سجل المحادثات والوصول دون إنترنت والمزيد داخل زابي',
-                'ai_chat.try_asking':'جرب السؤال:',
-                'name_gen.title':'مولد الأسماء ','name_gen.highlight':'الإسلامية','name_gen.desc':'اكتشف أسماء إسلامية جميلة وذات معنى مع الكتابة العربية والتحويل الصوتي والأصول — بدعم الذكاء الاصطناعي.',
-                'name_gen.label':'إنشاء أسماء لـ','name_gen.theme':'موضوع المعنى','name_gen.optional':'(اختياري)','name_gen.btn':'✨ إنشاء أسماء',
-            },
+                },
             bn: {
-                'nav.features':'বৈশিষ্ট্যসমূহ','nav.quran':'কুরআন','nav.prayer':'নামাজ','nav.ai':'AI','nav.download':'ডাউনলোড','nav.admin':'অ্যাডমিন লগইন','nav.buy_btn':'এখনই কিনুন','nav.download_btn':'বিনামূল্যে ডাউনলোড',
+                'nav.features':'বৈশিষ্ট্যসমূহ','nav.quran':'কুরআন','nav.prayer':'নামাজ','nav.download':'ডাউনলোড','nav.admin':'অ্যাডমিন লগইন','nav.buy_btn':'এখনই কিনুন','nav.download_btn':'বিনামূল্যে ডাউনলোড',
                 'hero.app_store':'অ্যাপ স্টোর','hero.play_store':'গুগল প্লে','hero.rating_label':'রেটিং','hero.downloads_label':'ডাউনলোড','hero.languages_label':'ভাষা',
                 'stats.surahs':'কুরআনের সূরা','stats.languages':'ভাষাসমূহ','stats.rating':'অ্যাপ রেটিং','stats.downloads':'ডাউনলোড',
                 'quran.verse_trans':'"আমি কুরআনকে স্মরণের জন্য সহজ করে দিয়েছি, অতএব কোনো স্মরণকারী আছে কি?" — সূরা আল-কামার ৫৪:১৭',
@@ -2149,9 +1860,6 @@
                 'prayer.ramadan_title':'রমজান মোড','prayer.ramadan_desc':'আপনার শহরের ইফতার ও সেহরির সময়',
                 'prayer.custom_title':'কাস্টমাইজযোগ্য','prayer.custom_desc':'ম্যানুয়াল সমন্বয় এবং AM/PM ফরম্যাট',
                 'prayer.card_label':'আজকের নামাজের সময়','prayer.near_you_title':'আপনার কাছাকাছি নামাজের সময়','prayer.use_location':'আমার অবস্থান ব্যবহার করুন','prayer.full_calendar':'সম্পূর্ণ মাসিক ক্যালেন্ডার দেখুন →','prayer.popular_cities':'শহর অনুযায়ী আজকের নামাজের সময়',
-                'ai.chat_title':'AI ইসলামিক চ্যাট','ai.chat_desc':'যেকোনো ইসলামিক প্রশ্ন করুন এবং তাৎক্ষণিক সঠিক উত্তর পান। ফিকহ থেকে দৈনন্দিন দোয়া পর্যন্ত।',
-                'ai.chat_q':'খাওয়ার আগে দোয়া কী?','ai.chat_a':'"বিসমিল্লাহ" — আল্লাহর নামে। (বুখারি ও মুসলিম)',
-                'ai.name_title':'ইসলামিক নাম জেনারেটর','ai.name_desc':'আপনার সন্তানের জন্য নিখুঁত ইসলামিক নাম খুঁজুন। AI আরবি উৎস ও উচ্চারণ সহ সুন্দর নাম তৈরি করে।','ai.name_label':'ছেলেদের জন্য প্রস্তাবিত নাম',
                 'dhikr.tasbih':'তাসবিহ কাউন্টার','dhikr.tasbih_desc':'কাস্টমাইজযোগ্য বাক্যাংশ সহ ডিজিটাল জিকির কাউন্টার।',
                 'dhikr.dua':'দোয়ার সংগ্রহ','dhikr.dua_desc':'সকাল, সন্ধ্যা, সফর, খাওয়া ও বিশেষ উপলক্ষের দোয়া।',
                 'dhikr.names':'আল্লাহর ৯৯ নাম','dhikr.names_desc':'অর্থ, উচ্চারণ ও ফজিলত সহ সকল আসমাউল হুসনা।',
@@ -2163,21 +1871,19 @@
                 'tech.privacy':'গোপনীয়তা প্রথম','tech.privacy_desc':'ন্যূনতম অনুমতি সহ আপনার ডেটা ব্যক্তিগত থাকে',
                 'download.app_store_top':'ডাউনলোড করুন','download.app_store':'অ্যাপ স্টোর','download.play_top':'পাওয়া যাচ্ছে','download.play':'গুগল প্লে',
                 'download.codecanyon':'পুনরায় বিক্রি বা কাস্টমাইজ করতে চান?','download.codecanyon_link':'CodeCanyon থেকে সোর্স কোড পান →',
-                'footer.features':'বৈশিষ্ট্যসমূহ','footer.links':'লিংকসমূহ','footer.holy_quran':'পবিত্র কুরআন','footer.prayer_times':'নামাজের সময়','footer.ai_chat':'AI চ্যাট',
-                'footer.qibla':'কিবলা নির্দেশক','footer.zakat':'যাকাত ক্যালকুলেটর','footer.mosque':'মসজিদ খোঁজুন',
+                'footer.features':'বৈশিষ্ট্যসমূহ','footer.links':'লিংকসমূহ','footer.holy_quran':'পবিত্র কুরআন','footer.prayer_times':'নামাজের সময়','footer.qibla':'কিবলা নির্দেশক','footer.zakat':'যাকাত ক্যালকুলেটর','footer.mosque':'মসজিদ খোঁজুন',
                 'footer.privacy':'গোপনীয়তা নীতি','footer.terms':'শর্তাবলী','footer.support':'সহায়তা','footer.admin':'অ্যাডমিন প্যানেল',
                 'footer.copyright':'ইসলামিক অ্যাপ। সর্বস্বত্ব সংরক্ষিত।','footer.built':'Flutter • Laravel • ভালোবাসা দিয়ে তৈরি ❤️',
                 'hero.badge':'iOS ও Android-এ পাওয়া যাচ্ছে','hero.title':'আপনার সম্পূর্ণ','hero.subtitle':'ইসলামিক সঙ্গী',
-                'hero.description':'জাবি আপনার কাছে নিয়ে আসে সম্পূর্ণ কুরআন, নামাজের সময়, হাদিস, দোয়া, কিবলা, যাকাত ক্যালকুলেটর, AI ইসলামিক চ্যাট এবং ৪০+ ভাষা — আপনার দৈনন্দিন ইসলামিক জীবনের সবকিছু একটি সুন্দর অ্যাপে।',
+                'hero.description':'SalaTime আপনাকে দেয় সঠিক দৈনিক নামাজের সময়, সম্পূর্ণ কুরআন, হাদিস, দোয়া, কিবলা কম্পাস, কাছের মসজিদ, যাকাত ক্যালকুলেটর এবং ১০টি ভাষা — অ্যান্ড্রয়েড ও iOS-এ ফ্রি।',
                 'features.title':'আপনার যা দরকার সব','features.desc':'একটি সম্পূর্ণ ইসলামিক জীবনধারার সঙ্গী যা আপনাকে প্রতিদিন আপনার দ্বীনের সাথে সংযুক্ত রাখে।',
                 'quran.title':'সম্পূর্ণ কুরআন পাঠের','quran.highlight':'অভিজ্ঞতা','quran.description':'বহুভাষিক অনুবাদ ও অডিও তেলাওয়াত সহ পবিত্র কুরআন পড়ুন, শুনুন ও বুঝুন।',
                 'prayer.title':'কোনো নামাজ','prayer.highlight':'মিস করবেন না','prayer.description':'সুন্দর আজানের নোটিফিকেশন সহ নামাজের সঠিক সময় পান। উন্নত কম্পাস দিয়ে কিবলার দিক খুঁজুন।',
-                'ai.title':'কৃত্রিম বুদ্ধিমত্তা দ্বারা চালিত','ai.description':'আপনার আঙুলের ডগায় বুদ্ধিমান ইসলামিক গাইডেন্স — যেকোনো সময়, যেকোনো জায়গায়।',
                 'dhikr.title':'জিকির, দোয়া ও স্মরণ','dhikr.description':'প্রতিটি উপলক্ষের দোয়া ও জিকিরের বিস্তৃত সংগ্রহ নিয়ে আল্লাহর সাথে সংযুক্ত থাকুন।',
                 'download.title':'আপনার ইসলামিক যাত্রা','download.highlight':'আজই শুরু করুন','download.description':'বিশ্বজুড়ে লক্ষ লক্ষ মুসলিমের সাথে যোগ দিন। আজই বিনামূল্যে ডাউনলোড করুন।',
                 'footer.description':'আপনার সম্পূর্ণ ইসলামিক সঙ্গী অ্যাপ। আধুনিক প্রযুক্তি দিয়ে ইসলামের সৌন্দর্য আপনার কাছে নিয়ে আসছি।',
                 'nav.donate':'দান করুন',
-                'donate.title':'আমাদের মিশন সমর্থন করুন','donate.desc':'আপনার উদারতা বিশ্বজুড়ে লক্ষ লক্ষ মুসলিমের জন্য জাবিকে বিনামূল্যে রাখে।',
+                'donate.title':'আমাদের মিশন সমর্থন করুন','donate.desc':'আপনার উদারতা বিশ্বজুড়ে লক্ষ লক্ষ মুসলিমের জন্য SalaTime-কে বিনামূল্যে রাখে।',
                 'donate.verse_trans':'"যারা আল্লাহর পথে তাদের সম্পদ ব্যয় করে তাদের উদাহরণ একটি শস্যদানার মতো যা থেকে সাতটি শীষ জন্মায়" — আল-বাকারা ২:২৬১',
                 'donate.why1_title':'সর্বদা বিনামূল্যে অ্যাপ','donate.why1_desc':'বিশ্বব্যাপী লক্ষ লক্ষ মুসলিমের জন্য অ্যাপটি বিনামূল্যে রাখে।',
                 'donate.why2_title':'বৈশ্বিক অবকাঠামো','donate.why2_desc':'সার্ভার, CDN এবং ২৪/৭ আপটাইম অর্থায়ন করে।',
@@ -2192,30 +1898,20 @@
                 'donate.name_label':'আপনার নাম','donate.privacy_note':'🔒 সুরক্ষিত ও এনক্রিপ্টেড। আমরা কার্ডের বিবরণ সংরক্ষণ করি না।',
                 'feature.0.title':'কুরআন ও ইসলামিক কন্টেন্ট','feature.0.desc':'বহুভাষিক অনুবাদ ও অডিও তেলাওয়াত সহ সম্পূর্ণ কুরআন পাঠের অভিজ্ঞতা।',
                 'feature.1.title':'নামাজ ও ইবাদত','feature.1.desc':'সঠিক নামাজের সময়, আজান নোটিফিকেশন এবং কিবলা নির্দেশক কম্পাস।',
-                'feature.2.title':'AI-চালিত বৈশিষ্ট্যসমূহ','feature.2.desc':'ইসলামিক প্রশ্নের তাৎক্ষণিক উত্তর পান এবং পরিবারের জন্য ইসলামিক নাম তৈরি করুন।',
-                'feature.3.title':'মসজিদ ও অবস্থান','feature.3.desc':'GPS ব্যবহার করে কাছের মসজিদ খুঁজুন এবং নেভিগেশন সহায়তা পান।',
-                'feature.4.title':'ইসলামিক অর্থনীতি ও দান','feature.4.desc':'কাস্টমাইজযোগ্য নিসাব সেটিং সহ সঠিকভাবে যাকাত গণনা করুন।',
-                'feature.5.title':'ব্যক্তিগতকরণ','feature.5.desc':'ডার্ক মোড, RTL সাপোর্ট, ডায়নামিক ওয়ালপেপার এবং ৪০+ ভাষার বিকল্প।',
+                'feature.2.title':'মসজিদ ও অবস্থান','feature.2.desc':'GPS ব্যবহার করে কাছের মসজিদ খুঁজুন এবং নেভিগেশন সহায়তা পান।',
+                'feature.3.title':'ইসলামিক অর্থনীতি ও দান','feature.3.desc':'কাস্টমাইজযোগ্য নিসাব সেটিং সহ সঠিকভাবে যাকাত গণনা করুন।',
+                'feature.4.title':'ব্যক্তিগতকরণ','feature.4.desc':'ডার্ক মোড, RTL সাপোর্ট, ডায়নামিক ওয়ালপেপার এবং ৪০+ ভাষার বিকল্প।',
                 'feature.0.bullets':'৪টি ভাষা অনুবাদ\nঅডিও কুরআন সাপোর্ট\nট্রান্সলিটারেশন ফিচার\nহাদিস ও দোয়া সংগ্রহ\nআল্লাহর ৯৯ নাম',
                 'feature.1.bullets':'সঠিক নামাজের সময়\nআজানের নোটিফিকেশন\nকিবলা ফাইন্ডার ও কম্পাস\nরমজান সময়সূচি\nএকাধিক কারী',
-                'feature.2.bullets':'AI ইসলামিক Q&A চ্যাট\nইসলামিক নাম জেনারেটর\nস্মার্ট রেকমেন্ডেশন\nতাৎক্ষণিক উত্তর\n২৪/৭ উপলব্ধ',
-                'feature.3.bullets':'কাছের মসজিদ খোঁজক\nGPS নেভিগেশন\nরিয়েল-টাইম অবস্থান\nশহরভিত্তিক নামাজের সময়',
-                'feature.4.bullets':'যাকাত ক্যালকুলেটর\nকাস্টমাইজযোগ্য নিসাব\nদান মডিউল\nএকাধিক মুদ্রা',
-                'feature.5.bullets':'ডার্ক মোড সাপোর্ট\nRTL ভাষা সাপোর্ট\nডায়নামিক ওয়ালপেপার\nকাস্টম জিকির ও দোয়া',
+                'feature.2.bullets':'কাছের মসজিদ খোঁজক\nGPS নেভিগেশন\nরিয়েল-টাইম অবস্থান\nশহরভিত্তিক নামাজের সময়',
+                'feature.3.bullets':'যাকাত ক্যালকুলেটর\nকাস্টমাইজযোগ্য নিসাব\nদান মডিউল\nএকাধিক মুদ্রা',
+                'feature.4.bullets':'ডার্ক মোড সাপোর্ট\nRTL ভাষা সাপোর্ট\nডায়নামিক ওয়ালপেপার\nকাস্টম জিকির ও দোয়া',
                 'nav.listen':'শুনুন',
                 'donate.form_title':'একটি দান করুন','donate.form_subtitle':'প্রতিটি অবদান একটি পার্থক্য তৈরি করে',
                 'quran_audio.title':'পড়ুন ও শুনুন ','quran_audio.highlight':'একসাথে','quran_audio.desc':'বিশ্বখ্যাত কারীদের কণ্ঠ শুনতে শুনতে আরবি পাঠ অনুসরণ করুন — আয়াত বাই আয়াত।',
-                'ai_chat.badge':'লাইভ ডেমো • Groq দ্বারা চালিত','ai_chat.title_line1':'যেকোনো','ai_chat.title_line2':'ইসলামিক প্রশ্ন করুন',
-                'ai_chat.desc':'ইসলাম সম্পর্কে তাৎক্ষণিক উত্তর পান — কুরআন ও হাদিস থেকে নামাজ, ফিকহ এবং দৈনন্দিন মুসলিম জীবন পর্যন্ত। এই পেজেই দ্রুততম AI।',
-                'ai_chat.sub_title':'মিলিসেকেন্ডে উত্তর','ai_chat.sub_desc':'Groq LPU প্রযুক্তি মিলিসেকেন্ডে উত্তর দেয়',
-                'ai_chat.hadith_title':'কুরআন ও হাদিস রেফারেন্স','ai_chat.hadith_desc':'উত্তরে আরবি পাঠ্য ও প্রামাণিক উৎস অন্তর্ভুক্ত',
-                'ai_chat.app_title':'অ্যাপে সম্পূর্ণ অভিজ্ঞতা','ai_chat.app_desc':'চ্যাট হিস্ট্রি, অফলাইন অ্যাক্সেস এবং আরও অনেক কিছু SalaTime অ্যাপে',
-                'ai_chat.try_asking':'জিজ্ঞেস করে দেখুন:',
-                'name_gen.title':'ইসলামিক নাম ','name_gen.highlight':'জেনারেটর','name_gen.desc':'আরবি লিপি, ইংরেজি উচ্চারণ এবং উৎস সহ সুন্দর ও অর্থবহ ইসলামিক নাম আবিষ্কার করুন — AI দ্বারা চালিত।',
-                'name_gen.label':'নাম তৈরি করুন','name_gen.theme':'অর্থের থিম','name_gen.optional':'(ঐচ্ছিক)','name_gen.btn':'✨ নাম তৈরি করুন',
-            },
+                },
             hi: {
-                'nav.features':'विशेषताएं','nav.quran':'कुरान','nav.prayer':'नमाज़','nav.ai':'AI','nav.download':'डाउनलोड','nav.admin':'एडमिन लॉगिन','nav.buy_btn':'अभी खरीदें','nav.download_btn':'मुफ्त डाउनलोड',
+                'nav.features':'विशेषताएं','nav.quran':'कुरान','nav.prayer':'नमाज़','nav.download':'डाउनलोड','nav.admin':'एडमिन लॉगिन','nav.buy_btn':'अभी खरीदें','nav.download_btn':'मुफ्त डाउनलोड',
                 'hero.app_store':'ऐप स्टोर','hero.play_store':'गूगल प्ले','hero.rating_label':'रेटिंग','hero.downloads_label':'डाउनलोड','hero.languages_label':'भाषाएं',
                 'stats.surahs':'कुरान की सूरतें','stats.languages':'भाषाएं','stats.rating':'ऐप रेटिंग','stats.downloads':'डाउनलोड',
                 'quran.verse_trans':'"हमने कुरान को याद करने के लिए आसान बना दिया है, तो क्या कोई याद करने वाला है?" — सूरह अल-कमर 54:17',
@@ -2227,9 +1923,6 @@
                 'prayer.ramadan_title':'रमज़ान मोड','prayer.ramadan_desc':'आपके शहर के इफ्तार और सहरी का समय',
                 'prayer.custom_title':'अनुकूलनीय','prayer.custom_desc':'मैनुअल समायोजन और AM/PM प्रारूप',
                 'prayer.card_label':'आज का नमाज़ का समय','prayer.near_you_title':'आपके पास नमाज़ का समय','prayer.use_location':'मेरा स्थान उपयोग करें','prayer.full_calendar':'पूरा मासिक कैलेंडर देखें →','prayer.popular_cities':'शहर के अनुसार आज की नमाज़ का समय',
-                'ai.chat_title':'AI इस्लामिक चैट','ai.chat_desc':'कोई भी इस्लामिक प्रश्न पूछें और तुरंत सटीक उत्तर पाएं। फिकह से लेकर रोज़ाना की दुआओं तक।',
-                'ai.chat_q':'खाने से पहले की दुआ क्या है?','ai.chat_a':'"बिस्मिल्लाह" — अल्लाह के नाम से। (बुखारी और मुस्लिम)',
-                'ai.name_title':'इस्लामिक नाम जनरेटर','ai.name_desc':'अपने बच्चे के लिए सही इस्लामिक नाम खोजें। AI अरबी मूल और उच्चारण के साथ सुंदर नाम बनाता है।','ai.name_label':'लड़कों के लिए सुझाए गए नाम',
                 'dhikr.tasbih':'तस्बीह काउंटर','dhikr.tasbih_desc':'कस्टमाइज़ेबल वाक्यांशों के साथ डिजिटल ज़िक्र काउंटर।',
                 'dhikr.dua':'दुआ संग्रह','dhikr.dua_desc':'सुबह, शाम, यात्रा, खाने और विशेष अवसरों की दुआएं।',
                 'dhikr.names':'अल्लाह के 99 नाम','dhikr.names_desc':'अर्थ, उच्चारण और फ़ज़ीलत के साथ सभी अस्माउल हुस्ना।',
@@ -2241,21 +1934,19 @@
                 'tech.privacy':'गोपनीयता पहले','tech.privacy_desc':'न्यूनतम अनुमतियों के साथ आपका डेटा निजी रहता है',
                 'download.app_store_top':'डाउनलोड करें','download.app_store':'ऐप स्टोर','download.play_top':'प्राप्त करें','download.play':'गूगल प्ले',
                 'download.codecanyon':'पुनः बेचना या कस्टमाइज़ करना चाहते हैं?','download.codecanyon_link':'CodeCanyon पर सोर्स कोड पाएं →',
-                'footer.features':'विशेषताएं','footer.links':'लिंक','footer.holy_quran':'पवित्र कुरान','footer.prayer_times':'नमाज़ का समय','footer.ai_chat':'AI चैट',
-                'footer.qibla':'क़िबला दिशा','footer.zakat':'ज़कात कैलकुलेटर','footer.mosque':'मस्जिद खोजें',
+                'footer.features':'विशेषताएं','footer.links':'लिंक','footer.holy_quran':'पवित्र कुरान','footer.prayer_times':'नमाज़ का समय','footer.qibla':'क़िबला दिशा','footer.zakat':'ज़कात कैलकुलेटर','footer.mosque':'मस्जिद खोजें',
                 'footer.privacy':'गोपनीयता नीति','footer.terms':'नियम और शर्तें','footer.support':'सहायता','footer.admin':'एडमिन पैनल',
                 'footer.copyright':'इस्लामिक ऐप। सर्वाधिकार सुरक्षित।','footer.built':'Flutter • Laravel • प्यार से बनाया ❤️',
                 'hero.badge':'iOS और Android पर उपलब्ध','hero.title':'आपका संपूर्ण','hero.subtitle':'इस्लामिक साथी',
-                'hero.description':'ज़ाबी आपके लिए लाता है पूरा कुरान, नमाज़ का समय, हदीस, दुआएं, क़िबला, ज़कात कैलकुलेटर, AI इस्लामिक चैट, और 40+ भाषाएं — आपके दैनिक इस्लामिक जीवन के लिए सब कुछ एक सुंदर ऐप में।',
+                'hero.description':'SalaTime आपको देता है रोज़ाना नमाज़ का सही समय, पूरा क़ुरआन, हदीस, दुआएं, क़िबला कम्पास, पास की मस्जिदें, ज़कात कैलकुलेटर और 10 भाषाएं — Android और iOS पर मुफ़्त।',
                 'features.title':'वो सब कुछ जो आपको चाहिए','features.desc':'एक संपूर्ण इस्लामिक जीवनशैली साथी जो आपको हर दिन अपने दीन से जोड़े रखता है।',
                 'quran.title':'पूर्ण कुरान पठन','quran.highlight':'अनुभव','quran.description':'बहुभाषी अनुवाद और ऑडियो तिलावत के साथ पवित्र कुरान पढ़ें, सुनें और समझें।',
                 'prayer.title':'कोई नमाज़','prayer.highlight':'न चूकें','prayer.description':'सुंदर अज़ान सूचनाओं के साथ सटीक नमाज़ का समय पाएं। बेहतर कम्पास से क़िबला दिशा खोजें।',
-                'ai.title':'आर्टिफिशियल इंटेलिजेंस द्वारा संचालित','ai.description':'अपनी उंगलियों पर बुद्धिमान इस्लामिक मार्गदर्शन — कहीं भी, कभी भी।',
                 'dhikr.title':'ज़िक्र, दुआ और याद','dhikr.description':'हर अवसर के लिए दुआओं और ज़िक्र के व्यापक संग्रह के साथ अल्लाह से जुड़े रहें।',
                 'download.title':'अपनी इस्लामिक यात्रा','download.highlight':'आज शुरू करें','download.description':'दुनिया भर के लाखों मुसलमानों के साथ जुड़ें। आज मुफ्त में डाउनलोड करें।',
                 'footer.description':'आपका संपूर्ण इस्लामिक साथी ऐप। आधुनिक तकनीक के साथ इस्लाम की सुंदरता आपकी उंगलियों तक।',
                 'nav.donate':'दान करें',
-                'donate.title':'हमारे मिशन का समर्थन करें','donate.desc':'आपकी उदारता दुनिया भर के लाखों मुसलमानों के लिए ज़ाबी को मुफ्त रखती है।',
+                'donate.title':'हमारे मिशन का समर्थन करें','donate.desc':'आपकी उदारता दुनिया भर के लाखों मुसलमानों के लिए SalaTime को मुफ्त रखती है।',
                 'donate.verse_trans':'"जो लोग अल्लाह के रास्ते में अपना माल खर्च करते हैं उनकी मिसाल उस दाने जैसी है जिससे सात बालियाँ निकलें" — अल-बकरह 2:261',
                 'donate.why1_title':'हमेशा मुफ्त ऐप','donate.why1_desc':'दुनिया भर के लाखों मुसलमानों के लिए ऐप को मुफ्त रखता है।',
                 'donate.why2_title':'वैश्विक अवसंरचना','donate.why2_desc':'सर्वर, CDN और 24/7 अपटाइम को फंड करता है।',
@@ -2270,30 +1961,20 @@
                 'donate.name_label':'आपका नाम','donate.privacy_note':'🔒 सुरक्षित और एन्क्रिप्टेड। हम कार्ड विवरण संग्रहीत नहीं करते।',
                 'feature.0.title':'कुरान और इस्लामिक सामग्री','feature.0.desc':'बहुभाषी अनुवाद और ऑडियो तिलावत के साथ पूरा अल-कुरान पढ़ने का अनुभव।',
                 'feature.1.title':'नमाज़ और इबादत','feature.1.desc':'सटीक नमाज़ का समय, अज़ान नोटिफिकेशन और क़िबला फाइंडर।',
-                'feature.2.title':'AI-संचालित विशेषताएं','feature.2.desc':'इस्लामिक सवालों के तुरंत जवाब और परिवार के लिए इस्लामिक नाम।',
-                'feature.3.title':'मस्जिद और स्थान','feature.3.desc':'GPS से नज़दीकी मस्जिद खोजें और नेविगेशन सहायता पाएं।',
-                'feature.4.title':'इस्लामिक वित्त और दान','feature.4.desc':'कस्टमाइज़ेबल निसाब सेटिंग के साथ सटीक ज़कात की गणना करें।',
-                'feature.5.title':'व्यक्तिगतकरण','feature.5.desc':'डार्क मोड, RTL सपोर्ट, डायनामिक वॉलपेपर और 40+ भाषाओं के विकल्प।',
+                'feature.2.title':'मस्जिद और स्थान','feature.2.desc':'GPS से नज़दीकी मस्जिद खोजें और नेविगेशन सहायता पाएं।',
+                'feature.3.title':'इस्लामिक वित्त और दान','feature.3.desc':'कस्टमाइज़ेबल निसाब सेटिंग के साथ सटीक ज़कात की गणना करें।',
+                'feature.4.title':'व्यक्तिगतकरण','feature.4.desc':'डार्क मोड, RTL सपोर्ट, डायनामिक वॉलपेपर और 40+ भाषाओं के विकल्प।',
                 'feature.0.bullets':'4 भाषा अनुवाद\nऑडियो कुरान सपोर्ट\nट्रांसलिटरेशन फीचर\nहदीस और दुआ संग्रह\nअल्लाह के 99 नाम',
                 'feature.1.bullets':'सटीक नमाज़ का समय\nअज़ान नोटिफिकेशन\nक़िबला फाइंडर और कम्पास\nरमज़ान शेड्यूल\nएकाधिक कारी',
-                'feature.2.bullets':'AI इस्लामिक Q&A चैट\nइस्लामिक नाम जनरेटर\nस्मार्ट रेकमेंडेशन\nतुरंत जवाब\n24/7 उपलब्धता',
-                'feature.3.bullets':'नज़दीकी मस्जिद खोजक\nGPS नेविगेशन\nरियल-टाइम लोकेशन\nशहर-आधारित नमाज़ का समय',
-                'feature.4.bullets':'ज़कात कैलकुलेटर\nकस्टमाइज़ेबल निसाब\nदान मॉड्यूल\nएकाधिक मुद्राएं',
-                'feature.5.bullets':'डार्क मोड सपोर्ट\nRTL भाषा सपोर्ट\nडायनामिक वॉलपेपर\nकस्टम ज़िक्र और दुआ',
+                'feature.2.bullets':'नज़दीकी मस्जिद खोजक\nGPS नेविगेशन\nरियल-टाइम लोकेशन\nशहर-आधारित नमाज़ का समय',
+                'feature.3.bullets':'ज़कात कैलकुलेटर\nकस्टमाइज़ेबल निसाब\nदान मॉड्यूल\nएकाधिक मुद्राएं',
+                'feature.4.bullets':'डार्क मोड सपोर्ट\nRTL भाषा सपोर्ट\nडायनामिक वॉलपेपर\nकस्टम ज़िक्र और दुआ',
                 'nav.listen':'सुनें',
                 'donate.form_title':'दान करें','donate.form_subtitle':'हर योगदान एक फर्क डालता है',
                 'quran_audio.title':'पढ़ें और सुनें ','quran_audio.highlight':'एक साथ','quran_audio.desc':'विश्वप्रसिद्ध कारियों को सुनते हुए अरबी पाठ का अनुसरण करें — आयत दर आयत।',
-                'ai_chat.badge':'लाइव डेमो • Groq द्वारा संचालित','ai_chat.title_line1':'कोई भी','ai_chat.title_line2':'इस्लामिक सवाल पूछें',
-                'ai_chat.desc':'इस्लाम के बारे में तुरंत जानकारीपूर्ण उत्तर पाएं — कुरान और हदीस से नमाज़, फिकह और मुस्लिम दैनिक जीवन तक। अल्ट्राफास्ट AI, यहीं इस पेज पर।',
-                'ai_chat.sub_title':'एक सेकंड से कम उत्तर','ai_chat.sub_desc':'Groq LPU तकनीक मिलीसेकंड में उत्तर देती है',
-                'ai_chat.hadith_title':'कुरान और हदीस संदर्भित','ai_chat.hadith_desc':'उत्तरों में अरबी पाठ और प्रामाणिक स्रोत शामिल हैं',
-                'ai_chat.app_title':'ऐप में पूरा अनुभव','ai_chat.app_desc':'चैट इतिहास, ऑफ़लाइन पहुंच और ज़ाबी ऐप में और बहुत कुछ',
-                'ai_chat.try_asking':'पूछकर देखें:',
-                'name_gen.title':'इस्लामिक नाम ','name_gen.highlight':'जनरेटर','name_gen.desc':'अरबी लिपि, अंग्रेज़ी लिप्यंतरण और मूल के साथ सुंदर इस्लामिक नाम खोजें — AI द्वारा संचालित।',
-                'name_gen.label':'नाम उत्पन्न करें','name_gen.theme':'अर्थ थीम','name_gen.optional':'(वैकल्पिक)','name_gen.btn':'✨ नाम उत्पन्न करें',
-            },
+                },
             es: {
-                'nav.features':'Características','nav.quran':'Corán','nav.prayer':'Oración','nav.ai':'IA','nav.download':'Descargar','nav.admin':'Login Admin','nav.buy_btn':'Comprar Ahora','nav.download_btn':'Descargar Gratis',
+                'nav.features':'Características','nav.quran':'Corán','nav.prayer':'Oración','nav.download':'Descargar','nav.admin':'Login Admin','nav.buy_btn':'Comprar Ahora','nav.download_btn':'Descargar Gratis',
                 'hero.app_store':'App Store','hero.play_store':'Google Play','hero.rating_label':'Calificación','hero.downloads_label':'Descargas','hero.languages_label':'Idiomas',
                 'stats.surahs':'Suras del Corán','stats.languages':'Idiomas','stats.rating':'Calificación','stats.downloads':'Descargas',
                 'quran.verse_trans':'"Hemos facilitado el Corán para ser recordado, ¿habrá quien lo recuerde?" — Al-Qamar 54:17',
@@ -2305,9 +1986,6 @@
                 'prayer.ramadan_title':'Modo Ramadán','prayer.ramadan_desc':'Horarios de Iftar y Suhur para tu ciudad',
                 'prayer.custom_title':'Personalizable','prayer.custom_desc':'Ajustes manuales y formato AM/PM',
                 'prayer.card_label':'Horarios de Oración de Hoy','prayer.near_you_title':'Horarios de oración cerca de ti','prayer.use_location':'Usar mi ubicación','prayer.full_calendar':'Ver calendario mensual completo →','prayer.popular_cities':'Horarios de oración de hoy por ciudad',
-                'ai.chat_title':'Chat Islámico con IA','ai.chat_desc':'Haz cualquier pregunta islámica y recibe respuestas precisas al instante. Desde fallos de fiqh hasta du\'as diarias.',
-                'ai.chat_q':'¿Cuál es la du\'a antes de comer?','ai.chat_a':'"Bismillah" — En el nombre de Allah. (Bujari y Muslim)',
-                'ai.name_title':'Generador de Nombres Islámicos','ai.name_desc':'Encuentra el nombre islámico perfecto para tu hijo. La IA genera nombres bellos y significativos con su origen árabe.','ai.name_label':'Nombres Sugeridos para Niños',
                 'dhikr.tasbih':'Contador de Tasbih','dhikr.tasbih_desc':'Contador digital de dhikr con frases personalizables y retroalimentación háptica.',
                 'dhikr.dua':'Colección de Du\'as','dhikr.dua_desc':'Du\'as completas para mañana, tarde, viaje, comida y ocasiones especiales.',
                 'dhikr.names':'99 Nombres de Allah','dhikr.names_desc':'Todos los Asma ul Husna con significados, transliteración y virtudes.',
@@ -2319,16 +1997,14 @@
                 'tech.privacy':'Privacidad Primero','tech.privacy_desc':'Tus datos permanecen privados con permisos mínimos requeridos',
                 'download.app_store_top':'Descargar en','download.app_store':'App Store','download.play_top':'Disponible en','download.play':'Google Play',
                 'download.codecanyon':'¿Quieres revender o personalizar?','download.codecanyon_link':'Obtén el código fuente en CodeCanyon →',
-                'footer.features':'Características','footer.links':'Enlaces','footer.holy_quran':'Santo Corán','footer.prayer_times':'Horarios de Oración','footer.ai_chat':'Chat con IA',
-                'footer.qibla':'Buscador de Qibla','footer.zakat':'Calculadora de Zakat','footer.mosque':'Buscador de Mezquitas',
+                'footer.features':'Características','footer.links':'Enlaces','footer.holy_quran':'Santo Corán','footer.prayer_times':'Horarios de Oración','footer.qibla':'Buscador de Qibla','footer.zakat':'Calculadora de Zakat','footer.mosque':'Buscador de Mezquitas',
                 'footer.privacy':'Política de Privacidad','footer.terms':'Términos y Condiciones','footer.support':'Soporte','footer.admin':'Panel de Admin',
                 'footer.copyright':'Aplicación Islámica. Todos los derechos reservados.','footer.built':'Construido con Flutter • Laravel • Amor ❤️',
                 'hero.badge':'Disponible en iOS y Android','hero.title':'Tu Compañero Islámico','hero.subtitle':'Completo',
-                'hero.description':'SalaTime te trae el Corán completo, horarios de oración, hadices, du\'as, Qibla, calculadora de Zakat, chat islámico con IA y más de 40 idiomas — todo en una hermosa aplicación.',
+                'hero.description':'SalaTime te ofrece horarios de oración precisos, el Corán completo, hadices, duas, brújula Qibla, mezquitas cercanas, calculadora de Zakat y 10 idiomas — gratis en Android e iOS.',
                 'features.title':'Todo lo que Necesitas','features.desc':'Un compañero completo de estilo de vida islámico lleno de características que te ayudan a mantenerte conectado con tu fe cada día.',
                 'quran.title':'Experiencia Completa de','quran.highlight':'Lectura del Corán','quran.description':'Lee, escucha y comprende el Sagrado Corán con traducciones multilingües, recitación de audio y hermosa tipografía árabe.',
                 'prayer.title':'Nunca te Pierdas','prayer.highlight':'una Oración','prayer.description':'Obtén horarios de oración precisos con hermosas notificaciones de Adhan. Encuentra la dirección de la Qibla con una brújula mejorada.',
-                'ai.title':'Impulsado por Inteligencia Artificial','ai.description':'Obtén orientación islámica inteligente al alcance de tu mano — en cualquier momento y lugar.',
                 'dhikr.title':'Dhikr, Du\'a y Recuerdo','dhikr.description':'Mantente conectado con Allah con nuestra colección integral de du\'as y dhikr para cada ocasión.',
                 'download.title':'Comienza tu Viaje','download.highlight':'Islámico Hoy','download.description':'Únete a cientos de miles de musulmanes en todo el mundo. Descárgalo gratis hoy.',
                 'footer.description':'Tu aplicación compañera islámica completa. Llevando la belleza del Islam a tus manos con tecnología moderna.',
@@ -2348,30 +2024,20 @@
                 'donate.name_label':'Tu Nombre','donate.privacy_note':'🔒 Seguro y cifrado. Nunca almacenamos datos de tarjetas.',
                 'feature.0.title':'Corán y Contenido Islámico','feature.0.desc':'Experiencia completa de lectura del Corán con traducciones multilingües y recitación de audio.',
                 'feature.1.title':'Oración y Adoración','feature.1.desc':'Horarios de oración precisos, notificaciones de Adhan y buscador de Qibla con brújula.',
-                'feature.2.title':'Características con IA','feature.2.desc':'Obtén respuestas instantáneas a preguntas islámicas y genera nombres islámicos para tu familia.',
-                'feature.3.title':'Mezquita y Ubicación','feature.3.desc':'Encuentra mezquitas cercanas con GPS y obtén asistencia de navegación.',
-                'feature.4.title':'Finanzas Islámicas y Caridad','feature.4.desc':'Calcula tu Zakat con precisión con configuraciones personalizables de Nisab.',
-                'feature.5.title':'Personalización','feature.5.desc':'Modo oscuro, soporte RTL, fondos dinámicos y más de 40 opciones de idioma.',
+                'feature.2.title':'Mezquita y Ubicación','feature.2.desc':'Encuentra mezquitas cercanas con GPS y obtén asistencia de navegación.',
+                'feature.3.title':'Finanzas Islámicas y Caridad','feature.3.desc':'Calcula tu Zakat con precisión con configuraciones personalizables de Nisab.',
+                'feature.4.title':'Personalización','feature.4.desc':'Modo oscuro, soporte RTL, fondos dinámicos y más de 40 opciones de idioma.',
                 'feature.0.bullets':'4 Traducciones de Idiomas\nSoporte Audio Corán\nFunción de Transliteración\nColecciones de Hadith y Duʼa\n99 Nombres de Allah',
                 'feature.1.bullets':'Horarios de Oración Precisos\nNotificaciones de Adhan\nBuscador de Qibla y Brújula\nCalendario de Ramadán\nMúltiples Reciters',
-                'feature.2.bullets':'Chat IA de P&R Islámico\nGenerador de Nombres Islámicos\nRecomendaciones Inteligentes\nRespuestas Instantáneas\nDisponibilidad 24/7',
-                'feature.3.bullets':'Buscador de Mezquitas Cercanas\nNavegación GPS\nUbicación en Tiempo Real\nHorarios por Ciudad',
-                'feature.4.bullets':'Calculadora de Zakat\nNisab Personalizable\nMódulo de Donación\nMúltiples Monedas',
-                'feature.5.bullets':'Soporte Modo Oscuro\nSoporte RTL\nFondos Dinámicos\nDhikr y Duʼa Personalizados',
+                'feature.2.bullets':'Buscador de Mezquitas Cercanas\nNavegación GPS\nUbicación en Tiempo Real\nHorarios por Ciudad',
+                'feature.3.bullets':'Calculadora de Zakat\nNisab Personalizable\nMódulo de Donación\nMúltiples Monedas',
+                'feature.4.bullets':'Soporte Modo Oscuro\nSoporte RTL\nFondos Dinámicos\nDhikr y Duʼa Personalizados',
                 'nav.listen':'Escuchar',
                 'donate.form_title':'Haz una Donación','donate.form_subtitle':'Cada contribución marca la diferencia',
                 'quran_audio.title':'Lee y Escucha ','quran_audio.highlight':'Juntos','quran_audio.desc':'Sigue el texto árabe mientras escuchas a reciters de renombre mundial — versículo a versículo.',
-                'ai_chat.badge':'Demo en Vivo • Impulsado por Groq','ai_chat.title_line1':'Haz Cualquier','ai_chat.title_line2':'Pregunta Islámica',
-                'ai_chat.desc':'Obtén respuestas instantáneas y precisas sobre el Islam — del Corán y Hadith a la oración, el fiqh y la vida diaria musulmana. IA ultrarrápida, aquí mismo en la página.',
-                'ai_chat.sub_title':'Respuestas en Menos de un Segundo','ai_chat.sub_desc':'La tecnología Groq LPU entrega respuestas en milisegundos',
-                'ai_chat.hadith_title':'Corán y Hadith Referenciados','ai_chat.hadith_desc':'Las respuestas incluyen texto árabe y citas de fuentes auténticas',
-                'ai_chat.app_title':'Experiencia Completa en la App','ai_chat.app_desc':'Historial de chat, acceso sin conexión y más dentro de SalaTime',
-                'ai_chat.try_asking':'Intenta preguntar:',
-                'name_gen.title':'Nombres Islámicos ','name_gen.highlight':'Generador','name_gen.desc':'Descubre nombres islámicos hermosos y significativos con escritura árabe, transliteración inglesa y orígenes — impulsado por IA.',
-                'name_gen.label':'Generar nombres para un','name_gen.theme':'Tema de Significado','name_gen.optional':'(opcional)','name_gen.btn':'✨ Generar Nombres',
-            },
+                },
             fr: {
-                'nav.features':'Fonctionnalités','nav.quran':'Coran','nav.prayer':'Prière','nav.ai':'IA','nav.download':'Télécharger','nav.admin':'Connexion Admin','nav.buy_btn':'Acheter Maintenant','nav.download_btn':'Télécharger Gratuitement',
+                'nav.features':'Fonctionnalités','nav.quran':'Coran','nav.prayer':'Prière','nav.download':'Télécharger','nav.admin':'Connexion Admin','nav.buy_btn':'Acheter Maintenant','nav.download_btn':'Télécharger Gratuitement',
                 'hero.app_store':'App Store','hero.play_store':'Google Play','hero.rating_label':'Note','hero.downloads_label':'Téléchargements','hero.languages_label':'Langues',
                 'stats.surahs':'Sourates du Coran','stats.languages':'Langues','stats.rating':'Note de l\'App','stats.downloads':'Téléchargements',
                 'quran.verse_trans':'"Nous avons facilité le Coran pour la méditation, y a-t-il quelqu\'un pour méditer ?" — Al-Qamar 54:17',
@@ -2383,9 +2049,6 @@
                 'prayer.ramadan_title':'Mode Ramadan','prayer.ramadan_desc':'Horaires Iftar et Suhur pour votre ville',
                 'prayer.custom_title':'Personnalisable','prayer.custom_desc':'Ajustements manuels et format AM/PM',
                 'prayer.card_label':'Horaires de Prière d\'Aujourd\'hui','prayer.near_you_title':'Horaires de prière près de vous','prayer.use_location':'Utiliser ma position','prayer.full_calendar':'Voir le calendrier mensuel complet →','prayer.popular_cities':'Horaires de prière du jour par ville',
-                'ai.chat_title':'Chat Islamique IA','ai.chat_desc':'Posez n\'importe quelle question islamique et recevez des réponses précises instantanément.',
-                'ai.chat_q':'Quelle est la doua avant de manger ?','ai.chat_a':'"Bismillah" — Au nom d\'Allah. (Bukhari et Muslim)',
-                'ai.name_title':'Générateur de Prénoms Islamiques','ai.name_desc':'Trouvez le prénom islamique parfait pour votre enfant. L\'IA génère de beaux prénoms significatifs avec leur origine arabe.','ai.name_label':'Prénoms Suggérés pour Garçons',
                 'dhikr.tasbih':'Compteur Tasbih','dhikr.tasbih_desc':'Compteur dhikr numérique avec phrases personnalisables et retour haptique.',
                 'dhikr.dua':'Collection de Douas','dhikr.dua_desc':'Douas complètes pour le matin, soir, voyage, repas et occasions spéciales.',
                 'dhikr.names':'99 Noms d\'Allah','dhikr.names_desc':'Tous les Asma ul Husna avec significations, translittération et vertus.',
@@ -2397,16 +2060,14 @@
                 'tech.privacy':'Vie Privée d\'Abord','tech.privacy_desc':'Vos données restent privées avec des permissions minimales requises',
                 'download.app_store_top':'Télécharger sur','download.app_store':'App Store','download.play_top':'Disponible sur','download.play':'Google Play',
                 'download.codecanyon':'Vous voulez revendre ou personnaliser ?','download.codecanyon_link':'Obtenez le code source sur CodeCanyon →',
-                'footer.features':'Fonctionnalités','footer.links':'Liens','footer.holy_quran':'Saint Coran','footer.prayer_times':'Horaires de Prière','footer.ai_chat':'Chat IA',
-                'footer.qibla':'Trouver la Qibla','footer.zakat':'Calculateur Zakat','footer.mosque':'Trouver une Mosquée',
+                'footer.features':'Fonctionnalités','footer.links':'Liens','footer.holy_quran':'Saint Coran','footer.prayer_times':'Horaires de Prière','footer.qibla':'Trouver la Qibla','footer.zakat':'Calculateur Zakat','footer.mosque':'Trouver une Mosquée',
                 'footer.privacy':'Politique de Confidentialité','footer.terms':'Conditions d\'Utilisation','footer.support':'Support','footer.admin':'Panneau Admin',
                 'footer.copyright':'Application Islamique. Tous droits réservés.','footer.built':'Construit avec Flutter • Laravel • Amour ❤️',
                 'hero.badge':'Disponible sur iOS et Android','hero.title':'Votre Compagnon Islamique','hero.subtitle':'Complet',
-                'hero.description':'SalaTime vous apporte le Coran complet, les horaires de prière, les hadiths, les douas, la Qibla, le calculateur Zakat, le chat islamique IA et plus de 40 langues — tout dans une belle application.',
+                'hero.description':'SalaTime vous apporte des horaires de prière précis, le Coran complet, les hadiths, les douas, la boussole Qibla, les mosquées proches, le calculateur de Zakat et 10 langues — gratuit sur Android et iOS.',
                 'features.title':'Tout ce dont Vous Avez Besoin','features.desc':'Un compagnon de style de vie islamique complet rempli de fonctionnalités qui vous aident à rester connecté à votre foi chaque jour.',
                 'quran.title':'Expérience de Lecture','quran.highlight':'Complète du Coran','quran.description':'Lisez, écoutez et comprenez le Saint Coran avec des traductions multilingues, une récitation audio et une belle typographie arabe.',
                 'prayer.title':'Ne Manquez Jamais','prayer.highlight':'une Prière','prayer.description':'Obtenez des horaires de prière précis avec de belles notifications Adhan. Trouvez la direction Qibla avec une boussole améliorée.',
-                'ai.title':'Propulsé par l\'Intelligence Artificielle','ai.description':'Obtenez une guidance islamique intelligente à portée de main — n\'importe où, n\'importe quand.',
                 'dhikr.title':'Dhikr, Doua et Souvenir','dhikr.description':'Restez connecté à Allah avec notre collection complète de douas et dhikr pour chaque occasion.',
                 'download.title':'Commencez Votre Voyage','download.highlight':'Islamique Aujourd\'hui','download.description':'Rejoignez des centaines de milliers de musulmans à travers le monde. Téléchargez gratuitement aujourd\'hui.',
                 'footer.description':'Votre application compagnon islamique complète. Apportant la beauté de l\'Islam à vos mains avec la technologie moderne.',
@@ -2426,28 +2087,18 @@
                 'donate.name_label':'Votre Nom','donate.privacy_note':'🔒 Sécurisé et chiffré. Nous ne stockons jamais les détails de carte.',
                 'feature.0.title':'Coran et Contenu Islamique','feature.0.desc':'Expérience complète de lecture du Coran avec traductions multilingues et récitation audio.',
                 'feature.1.title':'Prière et Adoration','feature.1.desc':'Horaires de prière précis, notifications Adhan et buscador Qibla avec boussole.',
-                'feature.2.title':'Fonctionnalités IA','feature.2.desc':'Obtenez des réponses instantanées aux questions islamiques et générez des prénoms islamiques.',
-                'feature.3.title':'Mosquée et Localisation','feature.3.desc':'Trouvez les mosquées proches avec GPS et obtenez une assistance de navigation.',
-                'feature.4.title':'Finance Islamique et Charité','feature.4.desc':'Calculez votre Zakat précisément avec des paramètres Nisab personnalisables.',
-                'feature.5.title':'Personnalisation','feature.5.desc':'Mode sombre, support RTL, fonds d\'écran dynamiques et plus de 40 options de langue.',
+                'feature.2.title':'Mosquée et Localisation','feature.2.desc':'Trouvez les mosquées proches avec GPS et obtenez une assistance de navigation.',
+                'feature.3.title':'Finance Islamique et Charité','feature.3.desc':'Calculez votre Zakat précisément avec des paramètres Nisab personnalisables.',
+                'feature.4.title':'Personnalisation','feature.4.desc':'Mode sombre, support RTL, fonds d\'écran dynamiques et plus de 40 options de langue.',
                 'feature.0.bullets':'4 Traductions de Langues\nSupport Audio Coran\nFonction Translittération\nCollections Hadith et Doua\n99 Noms d\'Allah',
                 'feature.1.bullets':'Horaires de Prière Précis\nNotifications Adhan\nQibla et Boussole\nCalendrier Ramadan\nMultiples Récitateurs',
-                'feature.2.bullets':'Chat IA Q&R Islamique\nGénérateur de Prénoms Islamiques\nRecommandations Intelligentes\nRéponses Instantanées\nDisponibilité 24/7',
-                'feature.3.bullets':'Trouver Mosquées Proches\nNavigation GPS\nLocalisation en Temps Réel\nHoraires par Ville',
-                'feature.4.bullets':'Calculateur Zakat\nNisab Personnalisable\nModule de Don\nMultiples Devises',
-                'feature.5.bullets':'Support Mode Sombre\nSupport RTL\nFonds d\'Écran Dynamiques\nDhikr et Doua Personnalisés',
+                'feature.2.bullets':'Trouver Mosquées Proches\nNavigation GPS\nLocalisation en Temps Réel\nHoraires par Ville',
+                'feature.3.bullets':'Calculateur Zakat\nNisab Personnalisable\nModule de Don\nMultiples Devises',
+                'feature.4.bullets':'Support Mode Sombre\nSupport RTL\nFonds d\'Écran Dynamiques\nDhikr et Doua Personnalisés',
                 'nav.listen':'Écouter',
                 'donate.form_title':'Faire un Don','donate.form_subtitle':'Chaque contribution fait une différence',
                 'quran_audio.title':'Lisez et Écoutez ','quran_audio.highlight':'Ensemble','quran_audio.desc':'Suivez le texte arabe en écoutant des récitants de renommée mondiale — verset par verset.',
-                'ai_chat.badge':'Démo en Direct • Propulsé par Groq','ai_chat.title_line1':'Posez N\'importe Quelle','ai_chat.title_line2':'Question Islamique',
-                'ai_chat.desc':'Obtenez des réponses instantanées sur l\'Islam — du Coran et Hadith à la prière, le fiqh et la vie quotidienne musulmane. IA ultra-rapide, ici sur cette page.',
-                'ai_chat.sub_title':'Réponses en Moins d\'une Seconde','ai_chat.sub_desc':'La technologie Groq LPU fournit des réponses en millisecondes',
-                'ai_chat.hadith_title':'Coran et Hadith Référencés','ai_chat.hadith_desc':'Les réponses incluent le texte arabe et des citations de sources authentiques',
-                'ai_chat.app_title':'Expérience Complète dans l\'App','ai_chat.app_desc':'Historique de chat, accès hors ligne et plus encore dans SalaTime',
-                'ai_chat.try_asking':'Essayez de demander :',
-                'name_gen.title':'Prénom Islamique ','name_gen.highlight':'Générateur','name_gen.desc':'Découvrez de beaux prénoms islamiques significatifs avec écriture arabe, translittération anglaise et origines — propulsé par l\'IA.',
-                'name_gen.label':'Générer des prénoms pour un','name_gen.theme':'Thème de Signification','name_gen.optional':'(optionnel)','name_gen.btn':'✨ Générer des Prénoms',
-            },
+                },
         };
 
         // ── Prayer names per language ────────────────────────────
@@ -2668,216 +2319,10 @@
         updateThemeIcons(document.documentElement.classList.contains('dark'));
 
         // ════════════════════════════════════════════════════════
-        // AI CHAT MODULE
-        // ════════════════════════════════════════════════════════
-        let aiChatBusy = false;
-
         function escapeHtml(str) {
             return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
         }
 
-        function formatAIReply(text) {
-            // Bold **text**
-            text = text.replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>');
-            // Line breaks
-            text = text.replace(/\n/g, '<br>');
-            return text;
-        }
-
-        function appendChatBubble(role, html, isHtml) {
-            const container = document.getElementById('ai-chat-messages');
-            const div = document.createElement('div');
-
-            if (role === 'user') {
-                div.className = 'flex gap-2.5 justify-end';
-                div.innerHTML = `
-                    <div class="rounded-xl rounded-tr-none px-4 py-3 text-sm max-w-xs leading-relaxed" style="background: linear-gradient(135deg,var(--green-mid),var(--green-light)); color: rgba(255,255,255,0.92);">
-                        ${isHtml ? html : escapeHtml(html)}
-                    </div>
-                    <div class="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center text-xs mt-0.5" style="background:rgba(255,255,255,0.08); color:rgba(255,255,255,0.6);">👤</div>
-                `;
-            } else {
-                div.className = 'flex gap-2.5';
-                div.innerHTML = `
-                    <div class="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center text-xs mt-0.5" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));">🤖</div>
-                    <div class="rounded-xl rounded-tl-none px-4 py-3 text-sm max-w-sm leading-relaxed" style="background:rgba(255,255,255,0.06); color:rgba(255,255,255,0.82);">
-                        ${isHtml ? html : escapeHtml(html)}
-                    </div>
-                `;
-            }
-            container.appendChild(div);
-            container.scrollTop = container.scrollHeight;
-            return div;
-        }
-
-        function appendTypingIndicator() {
-            const container = document.getElementById('ai-chat-messages');
-            const div = document.createElement('div');
-            div.id = 'ai-typing';
-            div.className = 'flex gap-2.5';
-            div.innerHTML = `
-                <div class="w-6 h-6 rounded-lg flex-shrink-0 flex items-center justify-center text-xs mt-0.5" style="background:linear-gradient(135deg,var(--gold),var(--gold-light));">🤖</div>
-                <div class="rounded-xl rounded-tl-none px-4 py-3" style="background:rgba(255,255,255,0.06);">
-                    <div class="flex gap-1 items-center h-4">
-                        <span class="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce" style="animation-delay:0ms"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce" style="animation-delay:150ms"></span>
-                        <span class="w-1.5 h-1.5 rounded-full bg-white/40 animate-bounce" style="animation-delay:300ms"></span>
-                    </div>
-                </div>
-            `;
-            container.appendChild(div);
-            container.scrollTop = container.scrollHeight;
-        }
-
-        function removeTypingIndicator() {
-            document.getElementById('ai-typing')?.remove();
-        }
-
-        function sendAIChatMessage() {
-            if (aiChatBusy) return;
-            const input = document.getElementById('ai-chat-input');
-            const message = input.value.trim();
-            if (!message) return;
-
-            aiChatBusy = true;
-            input.value = '';
-            input.style.height = 'auto';
-            document.getElementById('ai-chat-send').style.opacity = '0.5';
-
-            appendChatBubble('user', message, false);
-            appendTypingIndicator();
-
-            fetch('/api/ai/chat', {
-                method:  'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body:    JSON.stringify({ message }),
-            })
-            .then(r => r.json())
-            .then(data => {
-                removeTypingIndicator();
-                if (data.success) {
-                    appendChatBubble('bot', formatAIReply(escapeHtml(data.reply)), true);
-                } else {
-                    appendChatBubble('bot', data.error || 'Sorry, an error occurred. Please try again.', false);
-                }
-            })
-            .catch(() => {
-                removeTypingIndicator();
-                appendChatBubble('bot', 'Network error. Please check your connection and try again.', false);
-            })
-            .finally(() => {
-                aiChatBusy = false;
-                document.getElementById('ai-chat-send').style.opacity = '1';
-            });
-        }
-
-        function handleAIChatKeydown(e) {
-            if (e.key === 'Enter' && !e.shiftKey) {
-                e.preventDefault();
-                sendAIChatMessage();
-            }
-        }
-
-        function sendQuickChatQuestion(q) {
-            document.getElementById('ai-chat-input').value = q;
-            document.getElementById('ai-chat').scrollIntoView({ behavior: 'smooth', block: 'center' });
-            setTimeout(sendAIChatMessage, 400);
-        }
-
-        // ════════════════════════════════════════════════════════
-        // ISLAMIC NAME GENERATOR MODULE
-        // ════════════════════════════════════════════════════════
-        let ngGender = 'boy';
-
-        function selectNameGender(gender) {
-            ngGender = gender;
-            const boyBtn  = document.getElementById('ng-btn-boy');
-            const girlBtn = document.getElementById('ng-btn-girl');
-            if (gender === 'boy') {
-                boyBtn.style.borderColor  = '{{ config('brand.secondary') }}';
-                boyBtn.style.background   = '{{ config('brand.secondary') }}';
-                boyBtn.style.color        = 'white';
-                girlBtn.style.borderColor = 'var(--lp-border)';
-                girlBtn.style.background  = 'var(--lp-surface)';
-                girlBtn.style.color       = 'var(--lp-text-soft)';
-            } else {
-                girlBtn.style.borderColor = '#be185d';
-                girlBtn.style.background  = '#be185d';
-                girlBtn.style.color       = 'white';
-                boyBtn.style.borderColor  = 'var(--lp-border)';
-                boyBtn.style.background   = 'var(--lp-surface)';
-                boyBtn.style.color        = 'var(--lp-text-soft)';
-            }
-        }
-
-        function generateIslamicNames() {
-            const btn    = document.getElementById('ng-generate-btn');
-            const btnTxt = document.getElementById('ng-btn-text');
-            const loader = document.getElementById('ng-btn-loader');
-            const errEl  = document.getElementById('ng-error');
-            const theme  = document.getElementById('ng-theme').value.trim();
-
-            btn.disabled  = true;
-            btnTxt.classList.add('hidden');
-            loader.classList.remove('hidden');
-            errEl.classList.add('hidden');
-
-            fetch('/api/ai/generate-names', {
-                method:  'POST',
-                headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-                body:    JSON.stringify({ gender: ngGender, theme }),
-            })
-            .then(r => r.json())
-            .then(data => {
-                if (data.success && Array.isArray(data.names) && data.names.length) {
-                    renderNameCards(data.names);
-                } else {
-                    showNgError(data.error || 'Could not generate names. Please try again.');
-                }
-            })
-            .catch(() => showNgError('Network error. Please check your connection.'))
-            .finally(() => {
-                btn.disabled = false;
-                btnTxt.classList.remove('hidden');
-                loader.classList.add('hidden');
-            });
-        }
-
-        function renderNameCards(names) {
-            const grid    = document.getElementById('ng-names-grid');
-            const wrap    = document.getElementById('ng-results-wrap');
-            const label   = document.getElementById('ng-results-label');
-            const placeholder = document.getElementById('ng-placeholder');
-
-            const genderLabel = ngGender === 'boy' ? 'Boys' : 'Girls';
-            label.textContent = `AI-generated Islamic names for ${genderLabel}`;
-
-            grid.innerHTML = names.map(n => `
-                <div class="bg-white rounded-2xl p-5 card-hover" style="border:1px solid var(--lp-border); animation: fadeInUp 0.4s ease both;">
-                    <div class="flex items-start justify-between mb-3">
-                        <span class="font-arabic text-2xl leading-none" style="color:var(--lp-accent);">${escapeHtml(n.arabic || '')}</span>
-                        <span class="text-xs px-2 py-0.5 rounded-full font-medium" style="background:${ngGender==='boy'?'#dbeafe':'#fce7f3'}; color:${ngGender==='boy'?'#1d4ed8':'#be185d'};">${ngGender==='boy'?'Boy':'Girl'}</span>
-                    </div>
-                    <p class="font-bold text-gray-900 text-base mb-1">${escapeHtml(n.english || n.name || '')}</p>
-                    <p class="text-gray-500 text-sm leading-relaxed mb-2">${escapeHtml(n.meaning || '')}</p>
-                    <p class="text-gray-400 text-xs">Origin: ${escapeHtml(n.origin || 'Arabic')}${n.quranicReference ? ' · ' + escapeHtml(n.quranicReference) : ''}</p>
-                </div>
-            `).join('');
-
-            placeholder.style.display = 'none';
-            wrap.classList.remove('hidden');
-            observer.observe(wrap);
-
-            document.getElementById('name-generator').scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        function showNgError(msg) {
-            const el = document.getElementById('ng-error');
-            el.textContent = msg;
-            el.classList.remove('hidden');
-        }
-
-        // ════════════════════════════════════════════════════════
         // QURAN AUDIO PLAYER MODULE
         // ════════════════════════════════════════════════════════
 

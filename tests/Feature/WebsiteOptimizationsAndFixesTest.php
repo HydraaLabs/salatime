@@ -47,7 +47,28 @@ class WebsiteOptimizationsAndFixesTest extends TestCase
         $response->assertSee('id="prayer-detect-btn"', false);
         $response->assertSee('/en/prayer-times/france/paris-2988507', false);
         $response->assertSee('/en/prayer-times/morocco/casablanca', false);
-        $response->assertSee('n.english || n.name', false);
+        // The AI chat and name generator are disabled in the app: none on the site.
+        foreach (['id="ai"', 'id="ai-chat"', 'id="name-generator"', '/api/ai/chat', '/api/ai/generate-names', 'AI-Powered Features', 'href="#ai"'] as $removed) {
+            $response->assertDontSee($removed, false);
+        }
+    }
+
+    public function test_saved_landing_settings_cannot_bring_back_ai_features(): void
+    {
+        $features = [
+            ['icon' => '🕌', 'title' => 'Prayer & Worship', 'description' => 'Accurate prayer times.', 'bullets' => "Adhan"],
+            ['icon' => '🤖', 'title' => 'AI-Powered Features', 'description' => 'Islamic answers with our AI chat.', 'bullets' => "AI Islamic Q&A"],
+            ['icon' => '📍', 'title' => 'Mosque Finder Saved', 'description' => 'Find nearby mosques.', 'bullets' => "GPS"],
+        ];
+        $landing = ['features_json' => json_encode($features), 'seo_keywords' => 'Islamic app, AI Islamic chat, Qibla finder'];
+        $this->mock(\App\Services\Setting\SettingService::class, fn ($mock) => $mock
+            ->shouldReceive('getCachedFormattedSettings')
+            ->andReturnUsing(fn ($context) => $context === 'landing' ? $landing : []));
+
+        $response = $this->get('/')->assertOk();
+        $response->assertDontSee('AI-Powered Features');
+        $response->assertSee('Mosque Finder Saved');
+        $response->assertSee('<meta name="keywords" content="Islamic app, Qibla finder">', false);
     }
 
     public function test_public_legal_and_sitemap_routes_do_not_issue_session_cookies(): void
