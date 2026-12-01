@@ -14,7 +14,7 @@ return [
 
     'ui' => [
         'en' => [
-            'nav_features' => 'Features', 'nav_quran' => 'Quran', 'nav_listen' => 'Listen', 'nav_prayer' => 'Prayer', 'nav_download' => 'Download', 'nav_download_btn' => 'Download Free', 'nav_menu' => 'Menu', 'nav_languages' => 'Languages',
+            'nav_features' => 'Features', 'nav_quran' => 'Quran', 'nav_listen' => 'Listen', 'nav_prayer' => 'Prayer', 'nav_download' => 'Download', 'nav_download_btn' => 'Download Free', 'nav_menu' => 'Menu', 'nav_languages' => 'Languages', 'store_apple_kicker' => 'Download on the', 'store_play_kicker' => 'GET IT ON',
             'blog' => 'Blog', 'home' => 'Home', 'back_home' => '← Back to Home', 'all_articles' => '← All Articles',
             'more_articles' => 'More Articles', 'prev' => '← Prev', 'next' => 'Next →',
             'index_title' => 'Islamic Prayer, Quran & Qibla Guides – SalaTime',
@@ -27,7 +27,7 @@ return [
             'categories' => [],
         ],
         'fr' => [
-            'nav_features' => 'Fonctionnalités', 'nav_quran' => 'Coran', 'nav_listen' => 'Écouter', 'nav_prayer' => 'Prière', 'nav_download' => 'Télécharger', 'nav_download_btn' => 'Télécharger gratuitement', 'nav_menu' => 'Menu', 'nav_languages' => 'Langues',
+            'nav_features' => 'Fonctionnalités', 'nav_quran' => 'Coran', 'nav_listen' => 'Écouter', 'nav_prayer' => 'Prière', 'nav_download' => 'Télécharger', 'nav_download_btn' => 'Télécharger gratuitement', 'nav_menu' => 'Menu', 'nav_languages' => 'Langues', 'store_apple_kicker' => 'Télécharger dans l’', 'store_play_kicker' => 'DISPONIBLE SUR',
             'blog' => 'Blog', 'home' => 'Accueil', 'back_home' => '← Retour à l’accueil', 'all_articles' => '← Tous les articles',
             'more_articles' => 'À lire aussi', 'prev' => '← Précédent', 'next' => 'Suivant →',
             'index_title' => 'Guides islamiques : prière, Coran et qibla – SalaTime',
@@ -40,7 +40,7 @@ return [
             'categories' => ['Prayer' => 'Prière', 'Worship' => 'Adoration', 'Duas & Dhikr' => 'Invocations et dhikr', 'Islamic Calendar' => 'Calendrier islamique'],
         ],
         'ar' => [
-            'nav_features' => 'الميزات', 'nav_quran' => 'القرآن', 'nav_listen' => 'استمع', 'nav_prayer' => 'الصلاة', 'nav_download' => 'تحميل', 'nav_download_btn' => 'تحميل مجاناً', 'nav_menu' => 'القائمة', 'nav_languages' => 'اللغات',
+            'nav_features' => 'الميزات', 'nav_quran' => 'القرآن', 'nav_listen' => 'استمع', 'nav_prayer' => 'الصلاة', 'nav_download' => 'تحميل', 'nav_download_btn' => 'تحميل مجاناً', 'nav_menu' => 'القائمة', 'nav_languages' => 'اللغات', 'store_apple_kicker' => 'حمّله من', 'store_play_kicker' => 'احصل عليه من',
             'blog' => 'المدونة', 'home' => 'الرئيسية', 'back_home' => '→ العودة إلى الرئيسية', 'all_articles' => '→ كل المقالات',
             'more_articles' => 'مقالات أخرى', 'prev' => '→ السابق', 'next' => 'التالي ←',
             'index_title' => 'أدلة إسلامية عن الصلاة والقرآن والقبلة – SalaTime',
@@ -53,7 +53,7 @@ return [
             'categories' => ['Prayer' => 'الصلاة', 'Worship' => 'العبادات', 'Duas & Dhikr' => 'الأدعية والأذكار', 'Islamic Calendar' => 'التقويم الهجري'],
         ],
         'es' => [
-            'nav_features' => 'Características', 'nav_quran' => 'Corán', 'nav_listen' => 'Escuchar', 'nav_prayer' => 'Oración', 'nav_download' => 'Descargar', 'nav_download_btn' => 'Descargar gratis', 'nav_menu' => 'Menú', 'nav_languages' => 'Idiomas',
+            'nav_features' => 'Características', 'nav_quran' => 'Corán', 'nav_listen' => 'Escuchar', 'nav_prayer' => 'Oración', 'nav_download' => 'Descargar', 'nav_download_btn' => 'Descargar gratis', 'nav_menu' => 'Menú', 'nav_languages' => 'Idiomas', 'store_apple_kicker' => 'Descárgalo en el', 'store_play_kicker' => 'DISPONIBLE EN',
             'blog' => 'Blog', 'home' => 'Inicio', 'back_home' => '← Volver al inicio', 'all_articles' => '← Todos los artículos',
             'more_articles' => 'Más artículos', 'prev' => '← Anterior', 'next' => 'Siguiente →',
             'index_title' => 'Guías islámicas: oración, Corán y qibla – SalaTime',
@@ -66,7 +66,7 @@ return [
             'categories' => ['Prayer' => 'Oración', 'Worship' => 'Adoración', 'Duas & Dhikr' => 'Súplicas y dhikr', 'Islamic Calendar' => 'Calendario islámico'],
         ],
         'bn' => [
-            'nav_features' => 'বৈশিষ্ট্যসমূহ', 'nav_quran' => 'কুরআন', 'nav_listen' => 'শুনুন', 'nav_prayer' => 'নামাজ', 'nav_download' => 'ডাউনলোড', 'nav_download_btn' => 'বিনামূল্যে ডাউনলোড', 'nav_menu' => 'মেনু', 'nav_languages' => 'ভাষা',
+            'nav_features' => 'বৈশিষ্ট্যসমূহ', 'nav_quran' => 'কুরআন', 'nav_listen' => 'শুনুন', 'nav_prayer' => 'নামাজ', 'nav_download' => 'ডাউনলোড', 'nav_download_btn' => 'বিনামূল্যে ডাউনলোড', 'nav_menu' => 'মেনু', 'nav_languages' => 'ভাষা', 'store_apple_kicker' => 'ডাউনলোড করুন', 'store_play_kicker' => 'এখান থেকে নিন',
             'blog' => 'ব্লগ', 'home' => 'হোম', 'back_home' => '← হোমে ফিরুন', 'all_articles' => '← সব লেখা',
             'more_articles' => 'আরও লেখা', 'prev' => '← আগের', 'next' => 'পরের →',
             'index_title' => 'নামাজ, কুরআন ও কিবলা বিষয়ক ইসলামিক গাইড – SalaTime',
@@ -79,7 +79,7 @@ return [
             'categories' => ['Prayer' => 'নামাজ', 'Worship' => 'ইবাদত', 'Duas & Dhikr' => 'দোয়া ও যিকির', 'Islamic Calendar' => 'হিজরি ক্যালেন্ডার'],
         ],
         'hi' => [
-            'nav_features' => 'विशेषताएं', 'nav_quran' => 'कुरान', 'nav_listen' => 'सुनें', 'nav_prayer' => 'नमाज़', 'nav_download' => 'डाउनलोड', 'nav_download_btn' => 'मुफ्त डाउनलोड', 'nav_menu' => 'मेनू', 'nav_languages' => 'भाषाएं',
+            'nav_features' => 'विशेषताएं', 'nav_quran' => 'कुरान', 'nav_listen' => 'सुनें', 'nav_prayer' => 'नमाज़', 'nav_download' => 'डाउनलोड', 'nav_download_btn' => 'मुफ्त डाउनलोड', 'nav_menu' => 'मेनू', 'nav_languages' => 'भाषाएं', 'store_apple_kicker' => 'डाउनलोड करें', 'store_play_kicker' => 'यहाँ से पाएं',
             'blog' => 'ब्लॉग', 'home' => 'होम', 'back_home' => '← होम पर वापस', 'all_articles' => '← सभी लेख',
             'more_articles' => 'और लेख', 'prev' => '← पिछला', 'next' => 'अगला →',
             'index_title' => 'नमाज़, क़ुरआन और क़िबला पर इस्लामी गाइड – SalaTime',

@@ -10,17 +10,16 @@
         [$homeUrl . '#prayer', $ui['nav_prayer']],
         [$worldUrl, __('prayer_pages.world_heading', [], $locale)],
         [$blogUrl, $ui['blog'], true],
-        [$homeUrl . '#download', $ui['nav_download']],
     ];
     $languages = config('prayer_pages.locales');
     $current = $languages[$locale] ?? ['flag' => '', 'name' => config("blog.locales.$locale.name")];
 @endphp
 <style>
     .site-nav { position: sticky; top: 0; z-index: 60; padding: 10px 16px; background: #f8faf9; }
-    .site-nav-shell { max-width: 1280px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 14px 10px 20px; border-radius: 18px; background: linear-gradient(135deg, #0a2e1e 0%, #1a5c38 100%); box-shadow: 0 6px 24px rgba(10,46,30,.28); border: 1px solid rgba(255,255,255,.08); }
+    .site-nav-shell { max-width: 1400px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 14px 10px 20px; border-radius: 18px; background: linear-gradient(135deg, #0a2e1e 0%, #1a5c38 100%); box-shadow: 0 6px 24px rgba(10,46,30,.28); border: 1px solid rgba(255,255,255,.08); }
     .site-nav-logo { display: flex; align-items: center; flex-shrink: 0; }
     .site-nav-logo img { height: 40px; width: auto; max-width: 160px; object-fit: contain; }
-    .site-nav-links { display: flex; align-items: center; gap: 26px; }
+    .site-nav-links { display: flex; align-items: center; gap: 22px; }
     .site-nav-links a { color: rgba(255,255,255,.75); font-size: .88rem; font-weight: 500; text-decoration: none; white-space: nowrap; transition: color .15s; }
     .site-nav-links a:hover, .site-nav-links a[aria-current] { color: #fff; }
     .site-nav-links a[aria-current] { font-weight: 700; }
@@ -33,8 +32,6 @@
     .site-nav-lang-list a { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border-radius: 10px; color: #1a1f2e; text-decoration: none; font-size: .9rem; }
     .site-nav-lang-list a:hover { background: #eef5f0; }
     .site-nav-lang-list a[aria-current] { font-weight: 700; color: #1a5c38; }
-    .site-nav-cta { padding: 10px 20px; border-radius: 999px; background: linear-gradient(135deg, #d4a843, #f0c060); color: #1a1f2e; font-size: .88rem; font-weight: 700; text-decoration: none; white-space: nowrap; transition: transform .15s; }
-    .site-nav-cta:hover { transform: translateY(-1px); }
     .site-nav-burger { display: none; }
     .site-nav-burger summary { list-style: none; cursor: pointer; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; color: #fff; border-radius: 10px; }
     .site-nav-burger summary::-webkit-details-marker { display: none; }
@@ -44,8 +41,17 @@
     .site-nav-mobile a:hover, .site-nav-mobile a[aria-current] { background: rgba(255,255,255,.08); color: #fff; }
     .site-nav-mobile-langs { display: flex; flex-wrap: wrap; gap: 6px; padding: 10px 8px 4px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.12); }
     .site-nav-mobile-langs a { padding: 6px 12px; font-size: .85rem; border: 1px solid rgba(255,255,255,.2); border-radius: 999px; }
-    .site-nav-mobile .site-nav-cta { margin-top: 10px; text-align: center; }
-    @media (max-width: 1180px) {
+    .store-badges { display: flex; gap: 8px; }
+    .store-badge { display: inline-flex; align-items: center; gap: 7px; height: 42px; padding: 0 12px 0 10px; border-radius: 9px; background: #000; border: 1px solid #a6a6a6; color: #fff; text-decoration: none; white-space: nowrap; transition: transform .15s, background .15s; }
+    .store-badge:hover { transform: translateY(-1px); background: #111; }
+    .store-badge-icon { width: 22px; height: 22px; flex-shrink: 0; }
+    .store-badge-text { display: flex; flex-direction: column; line-height: 1.05; text-align: start; }
+    .store-badge-text small { font-size: .6rem; font-weight: 500; letter-spacing: .01em; }
+    .store-badge-text strong { font-size: .98rem; font-weight: 600; letter-spacing: -.01em; }
+    .site-nav-mobile-stores { padding: 12px 8px 4px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.12); }
+    .site-nav-mobile-stores .store-badges { flex-wrap: wrap; }
+    .site-nav-mobile .store-badge { display: inline-flex; padding: 0 12px 0 10px; border-radius: 9px; background: #000; color: #fff; }
+    @media (max-width: 1360px) {
         .site-nav-links, .site-nav-actions { display: none; }
         .site-nav-burger { display: block; }
         .site-nav-shell { position: relative; }
@@ -75,7 +81,7 @@
                 </div>
             </details>
             @endif
-            <a href="{{ $homeUrl }}#download" class="site-nav-cta">{{ $ui['nav_download_btn'] }}</a>
+            @include('blog._store_badges', ['medium' => 'blog-nav'])
         </div>
 
         <details class="site-nav-burger">
@@ -91,7 +97,7 @@
                     @endforeach
                 </div>
                 @endif
-                <a href="{{ $homeUrl }}#download" class="site-nav-cta">{{ $ui['nav_download_btn'] }}</a>
+                <div class="site-nav-mobile-stores">@include('blog._store_badges', ['medium' => 'blog-nav-mobile'])</div>
             </div>
         </details>
     </nav>
