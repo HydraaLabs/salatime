@@ -152,13 +152,18 @@
         details p { margin: 12px 0 0; color: var(--muted); }
         .app-cta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 30px; padding: 34px; color: white; background: linear-gradient(135deg, var(--green-950), var(--green-700)); }
         .app-store-links { display: flex; flex-wrap: wrap; gap: 12px; }
-        .store-button { width: 48px; height: 48px; min-height: 48px; padding: 0; flex: 0 0 auto; }
-        .store-button--labeled { width: auto; padding: 0 18px 0 14px; }
+        .store-badge { display: inline-flex; align-items: center; gap: 9px; height: 50px; padding: 0 16px 0 13px; border-radius: 10px; background: #000; border: 1px solid #a6a6a6; color: #fff; text-decoration: none; white-space: nowrap; flex: 0 0 auto; transition: transform .15s, background .15s; }
+        .store-badge:hover { transform: translateY(-1px); background: #111; color: #fff; }
+        .store-badge:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
+        .store-badge svg { width: 26px; height: 26px; flex-shrink: 0; }
+        .store-badge--icon { width: 46px; height: 46px; padding: 0; justify-content: center; }
+        .store-badge--icon svg { width: 24px; height: 24px; }
+        .store-badge-text { display: flex; flex-direction: column; line-height: 1.05; text-align: start; }
+        .store-badge-text small { font-size: .66rem; font-weight: 500; }
+        .store-badge-text strong { font-size: 1.12rem; font-weight: 600; letter-spacing: -.01em; }
         .app-strip { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 24px; margin-top: 18px; padding: 16px 20px; border-radius: 18px; background: {{ config('brand.soft') }}; }
         .app-strip p { margin: 0; max-width: 640px; }
         .app-strip strong { display: block; color: var(--green-800); }
-        .store-button svg { width: 26px; height: 26px; }
-        .store-button:focus-visible { outline: 3px solid var(--gold); outline-offset: 4px; }
         .app-cta h2 { margin: 0 0 7px; }
         .app-cta p { margin: 0; color: #c8ddd5; max-width: 700px; }
         footer { margin-top: 70px; padding: 42px 0; color: #a9c5ba; background: var(--green-950); }
