@@ -151,19 +151,7 @@
 </head>
 <body>
 
-<header class="topbar">
-    <a href="{{ url('/') }}" class="topbar-brand">
-        @if(!empty($s['web_logo']))
-            <img src="{{ asset($s['web_logo']) }}?v=20260827" alt="{{ $s['app_name'] ?? 'SalaTime' }}" class="topbar-logo">
-        @else
-            <span class="topbar-name">{{ $s['app_name'] ?? 'SalaTime' }}</span>
-        @endif
-    </a>
-    <div class="topbar-links">
-        <a href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale) }}" class="topbar-link">{{ $ui['blog'] }}</a>
-        <a href="{{ url('/') }}" class="topbar-link">{{ $ui['home'] }}</a>
-    </div>
-</header>
+@include('blog._navbar', ['langLinks' => collect($locales)->mapWithKeys(fn ($l) => [$l => \App\Http\Controllers\Quran\Blog\BlogPublicController::url($l, $post->slug)])->all()])
 
 @if($post->thumbnail)
     <img src="{{ asset($post->thumbnail) }}" alt="{{ $post->title }}" class="post-hero" width="1600" height="900" fetchpriority="high">

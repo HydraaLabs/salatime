@@ -111,16 +111,7 @@
 </head>
 <body>
 
-<header class="topbar">
-    <a href="{{ url('/') }}" class="topbar-brand">
-        @if(!empty($s['web_logo']))
-            <img src="{{ asset($s['web_logo']) }}?v=20260827" alt="{{ $s['app_name'] ?? 'SalaTime' }}" class="topbar-logo">
-        @else
-            <span class="topbar-name">{{ $s['app_name'] ?? 'SalaTime' }}</span>
-        @endif
-    </a>
-    <a href="{{ url('/') }}" class="topbar-link">{{ $ui['back_home'] }}</a>
-</header>
+@include('blog._navbar', ['langLinks' => collect($locales)->mapWithKeys(fn ($l) => [$l => \App\Http\Controllers\Quran\Blog\BlogPublicController::url($l)])->all()])
 
 <div class="hero">
     <div class="hero-badge">✍️ {{ $ui['blog'] }}</div>
