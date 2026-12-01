@@ -45,6 +45,10 @@ class HijriPageController extends Controller
             'years' => range(config('hijri_pages.first_year'), config('hijri_pages.last_year')),
             'gregorianYears' => range(config('hijri_pages.first_gregorian_year'), config('hijri_pages.last_gregorian_year')),
             'todayDate' => $now->startOfDay(),
+            'calendar' => $this->calendarSettings($locale),
+            'yearStart' => $this->hijri->toGregorian($today['year'], 1, 1),
+            'yearEnd' => $this->hijri->toGregorian($today['year'] + 1, 1, 1)->subDay(),
+            'nextRamadan' => collect($events)->first(fn ($e) => $e['key'] === 'ramadan' && $e['date']->gte($now->startOfDay())),
         ], fn ($l) => self::url($l), max(60, min(3600, $now->diffInSeconds($now->addDay()->startOfDay()))));
     }
 
@@ -98,6 +102,45 @@ class HijriPageController extends Controller
             'nextName' => __("hijri_pages.months.$nextMonth").' '.$nextYear,
             'todayDate' => CarbonImmutable::now('UTC')->startOfDay(),
         ], fn ($l) => self::url($l, $year, $month));
+    }
+
+    /** Data for the interactive calendar: countries, usual offsets and labels. */
+    private function calendarSettings(string $locale): array
+    {
+        $countries = [];
+        $timezones = config('hijri_pages.timezone_aliases');
+        foreach ($this->catalog->countries() as $code => $country) {
+            $countries[$code] = $country['names'][$locale] ?? $country['names']['en'];
+            foreach ($country['cities'] as $city) {
+                $timezones[$city['timezone']] ??= $code;
+            }
+        }
+        $collator = class_exists(\Collator::class) ? new \Collator($locale) : null;
+        $collator ? $collator->asort($countries) : asort($countries);
+
+        $monthPages = [];
+        foreach (range(config('hijri_pages.first_year'), config('hijri_pages.last_year')) as $year) {
+            foreach (range(1, 12) as $month) {
+                $monthPages[$year.'-'.$month] = self::url($locale, $year, $month);
+            }
+        }
+
+        return [
+            'countries' => array_map(fn ($code, $name) => [$code, $name], array_keys($countries), $countries),
+            'timezones' => $timezones,
+            'offsets' => (object) config('hijri_pages.country_offsets'),
+            'months' => array_values(__('hijri_pages.months')),
+            'events' => array_map(fn ($key, $date) => ['name' => __("hijri_pages.events.$key"), 'month' => $date[0], 'day' => $date[1]],
+                array_keys(config('hijri_pages.events')), config('hijri_pages.events')),
+            'monthPages' => $monthPages,
+            'text' => [
+                'dateFormat' => __('hijri_pages.date_format'),
+                'today' => __('hijri_pages.today'),
+                'tomorrow' => __('hijri_pages.tomorrow'),
+                'inDays' => __('hijri_pages.in_days'),
+                'countryNote' => __('hijri_pages.country_note'),
+            ],
+        ];
     }
 
     /** "20 Jumada al-Akhirah 1448 AH" in the page language. */

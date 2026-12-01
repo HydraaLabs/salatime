@@ -37,7 +37,8 @@ class HijriPagesTest extends TestCase
             $this->assertStringContainsString($label, html_entity_decode($title[1], ENT_QUOTES), $locale);
             $this->assertStringContainsString('<link rel="canonical" href="'.HijriPageController::url($locale).'">', $html);
             $this->assertStringContainsString('hreflang="ar" href="'.HijriPageController::url('ar').'"', $html);
-            $this->assertStringContainsString('class="is-today"', $html);
+            $this->assertMatchesRegularExpression('~class="hc-day[^"]*\bis-today\b~', $html);
+            $this->assertStringContainsString('id="hijri-calendar-data"', $html);
             $this->assertStringContainsString('utm_medium%3Dhijri_today', $html);
         }
     }
