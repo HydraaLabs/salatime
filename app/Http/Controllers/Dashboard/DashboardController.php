@@ -10,7 +10,6 @@ use App\Models\Quran\DeviceInfo\DeviceInfo;
 use App\Models\Quran\Dhikr\Dhikr;
 use App\Models\Quran\Donation\Transaction;
 use App\Models\Quran\Dua\Dua;
-use App\Models\Quran\HaramCode\HaramCode;
 use App\Models\Quran\Payment\PaymentMethod;
 use App\Models\Quran\SifatName\SifatName;
 use App\Models\User;
@@ -30,7 +29,6 @@ class DashboardController extends Controller
         $dua = Dua::query()->count();
         $dhikr = Dhikr::query()->count();
         $sifatName = SifatName::query()->count();
-        $haramCodes = HaramCode::query()->count();
         $chapter = Chapter::query()->count();
         $users = User::query()->count();
         $paymentMethods = PaymentMethod::query()->count();
@@ -45,7 +43,6 @@ class DashboardController extends Controller
             'dua' => $dua,
             'dhikr' => $dhikr,
             'sifatName' => $sifatName,
-            'haramCode' => $haramCodes,
             'chapter' => $chapter,
             'users' => $users,
             'paymentMethods' => $paymentMethods,

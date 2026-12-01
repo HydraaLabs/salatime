@@ -66,23 +66,6 @@ class PermissionSeeder extends Seeder
                 'name' => 'delete_sifats',
                 'group_name' => 'sifats',
             ],
-            //haram code module
-            [
-                'name' => 'view_haram_codes',
-                'group_name' => 'haram_code',
-            ],
-            [
-                'name' => 'create_haram_codes',
-                'group_name' => 'haram_code',
-            ],
-            [
-                'name' => 'update_haram_codes',
-                'group_name' => 'haram_code',
-            ],
-            [
-                'name' => 'delete_haram_codes',
-                'group_name' => 'haram_code',
-            ],
             //prayer time module
             [
                 'name' => 'view_prayer_times',

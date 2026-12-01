@@ -151,18 +151,6 @@
 
             <div class="row g-3 mb-4">
                 <div class="col-6 col-sm-3">
-                    <div class="stat-card stat-coral">
-                        <div class="stat-card__bg-icon">🚫</div>
-                        <div class="stat-card__top">
-                            <div class="stat-card__icon-wrap">
-                                <img :src="urlGenerator('assets/img/icons/haram.svg')" alt="Haram Code">
-                            </div>
-                        </div>
-                        <div class="stat-card__value">{{ dataSetList.haramCode ?? 0 }}</div>
-                        <div class="stat-card__label">{{ $t('dashboard.stats.haram_codes') }}</div>
-                    </div>
-                </div>
-                <div class="col-6 col-sm-3">
                     <div class="stat-card stat-blue">
                         <div class="stat-card__bg-icon">👥</div>
                         <div class="stat-card__top">
@@ -510,7 +498,7 @@ const inputRef = ref(null);
 
 const SYSTEM_PROMPT = `You are Noor, a warm and knowledgeable Islamic AI assistant embedded in the SALATIME Quran admin dashboard.
 Your knowledge covers the Holy Quran, Duas, Dhikr, the 99 Names of Allah, Islamic concepts, Fiqh basics, and Seerah.
-SALATIME Dashboard modules: Dashboard, Prayer Times, Audio Quran, Dua, Dhikr, Wallpaper, Sifat Name, Haram Code, Donation, Settings.
+SALATIME Dashboard modules: Dashboard, Prayer Times, Audio Quran, Dua, Dhikr, Wallpaper, Sifat Name, Donation, Settings.
 Tone: Warm, knowledgeable, respectful. Use Islamic greetings. Keep answers concise with bullet points for multi-step guidance.`;
 
 const { t } = useI18n();

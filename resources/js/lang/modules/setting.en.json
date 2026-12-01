@@ -56,9 +56,7 @@
             "descriptions": {
                 "title": "Descriptions",
                 "zakat_description_label": "Zakat Description",
-                "zakat_description_placeholder": "Enter Zakat description",
-                "haram_description_label": "Haram Description",
-                "haram_description_placeholder": "Enter Haram description"
+                "zakat_description_placeholder": "Enter Zakat description"
             },
             "save_changes": "Save Changes"
         },

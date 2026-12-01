@@ -27,7 +27,6 @@ return [
     'prayer_times' => 'مواقيت الصلاة',
     'import_prayer_time' => 'استيراد مواقيت الصلاة',
     'landing_sections' => 'الصفحة الرئيسية — الأقسام',
-    'haram_code_list' => 'قائمة رموز الحرام',
     'reciter_list' => 'القارئ',
     'edit_prayer_time' => 'تعديل وقت الصلاة',
     'landing_seo' => 'الصفحة الرئيسية — تحسين محركات البحث',

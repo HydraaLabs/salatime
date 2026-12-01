@@ -220,12 +220,6 @@
                         <textarea class="field-input field-textarea" id="zakat_description" rows="6" v-model="formData.zakat_description" :placeholder="$t('setting.index.descriptions.zakat_description_placeholder')"></textarea>
                         <small class="field-error" v-if="errors.zakat_description">{{ errors.zakat_description[0] }}</small>
                     </div>
-
-                    <div class="field-group">
-                        <label class="field-label" for="haram_description">{{ $t('setting.index.descriptions.haram_description_label') }}</label>
-                        <textarea class="field-input field-textarea" id="haram_description" rows="6" v-model="formData.haram_description" :placeholder="$t('setting.index.descriptions.haram_description_placeholder')"></textarea>
-                        <small class="field-error" v-if="errors.haram_description">{{ errors.haram_description[0] }}</small>
-                    </div>
                 </div>
             </div>
 

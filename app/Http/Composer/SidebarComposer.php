@@ -110,12 +110,6 @@ class SidebarComposer
                 'permission' => auth()->user()->can('view_sifats'),
             ],
             [
-                'icon' => asset('assets/img/icons/haram.svg'),
-                'name' => __('menu.haram_code'),
-                'url' => route('haramcode-list.view'),
-                'permission' => auth()->user()->can('view_haram_codes'),
-            ],
-            [
                 'name' => __('menu.donation'),
                 'id' => 'donations',
                 'icon' => asset('assets/img/icons/donation.svg'),

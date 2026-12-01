@@ -23,7 +23,6 @@ class SettingsResourceCollection extends ResourceCollection
             'play_store_url' => $this->resource['play_store_url'] ?? null,
             'app_store_url' => $this->resource['app_store_url'] ?? null,
             'zakat_description' => $this->resource['zakat_description'],
-            'haram_description' => $this->resource['haram_description'],
             'app_theme' => $this->resource['app_theme'] ?? config('themes.default'),
             'home_layout' => $this->resource['home_layout'] ?? config('home_layouts.default'),
         ];

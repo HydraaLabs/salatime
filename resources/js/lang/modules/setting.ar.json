@@ -56,9 +56,7 @@
             "descriptions": {
                 "title": "الأوصاف",
                 "zakat_description_label": "وصف الزكاة",
-                "zakat_description_placeholder": "أدخل وصف الزكاة",
-                "haram_description_label": "وصف الحرام",
-                "haram_description_placeholder": "أدخل وصف الحرام"
+                "zakat_description_placeholder": "أدخل وصف الزكاة"
             },
             "save_changes": "حفظ التغييرات"
         },

@@ -19,7 +19,6 @@ use App\Http\Controllers\Quran\Category\CategoryController;
 use App\Http\Controllers\Quran\Dhikr\DhikrController;
 use App\Http\Controllers\Quran\Donation\DonationController;
 use App\Http\Controllers\Quran\Dua\DuaController;
-use App\Http\Controllers\Quran\HarmCode\HaramCodeController;
 use App\Http\Controllers\Quran\PaymentMethod\PaymentMethodController;
 use App\Http\Controllers\Quran\PrayerTime\PrayerTimeController;
 use App\Http\Controllers\Quran\PrayerTime\PrayerTimeImportController;
@@ -154,10 +153,6 @@ Route::middleware(['auth', 'authorize', 'install'])->controller(ViewController::
         ->name('role-list.view')
         ->middleware('can:view_roles');
 
-    $router->get('haramcode/list', 'haramcodeList')
-        ->name('haramcode-list.view')
-        ->middleware('can:view_haram_codes');
-
     $router->get('sifat/list', 'sifatList')
         ->name('sifat-list.view')
         ->middleware('can:view_sifats');
@@ -278,7 +273,6 @@ Route::middleware(['admin', 'install'])->group(callback: function () {
     Route::apiResource('wallpaper-category', WallpaperCategoryController::class)->middleware('invalidate.application-cache:content');
     Route::apiResource('wallpaper', WallpaperController::class)->middleware('invalidate.application-cache:content');
     Route::apiResource('sifats', SifatNameController::class)->middleware('invalidate.application-cache:content');
-    Route::apiResource('haram-codes', HaramCodeController::class)->middleware('invalidate.application-cache:content');
     Route::apiResource('prayer-times', PrayerTimeController::class)->middleware('invalidate.application-cache:content');
     Route::post('prayertime-import', [PrayerTimeImportController::class, 'import'])
         ->name('prayer-times.import')

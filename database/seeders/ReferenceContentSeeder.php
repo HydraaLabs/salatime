@@ -44,7 +44,6 @@ class ReferenceContentSeeder extends Seeder
             'dhikrs' => Quran\Dhikr\DhikrSeeder::class,
             'duas' => Quran\Dua\DuaSeeder::class,
             'sifat_names' => Quran\SifatName\SifatNameSeeder::class,
-            'haram_codes' => Quran\HaramCode\HaramCodeSeeder::class,
             'categories' => Quran\Category\CategorySeeder::class,
             'payment_methods' => Quran\PaymentMethod\PaymentMethodSeeder::class,
             'reciters' => Quran\Reciter\ReciterSeeder::class,

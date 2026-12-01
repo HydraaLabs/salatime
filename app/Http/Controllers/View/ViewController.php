@@ -34,11 +34,6 @@ class ViewController extends Controller
         return view('quran_import.index');
     }
 
-    public function haramcodeList(): View|Application|Factory|\Illuminate\Contracts\Foundation\Application
-    {
-        return view('haramcode.index');
-    }
-
     public function sifatList(): View|Application|Factory|\Illuminate\Contracts\Foundation\Application
     {
         return view('sifat.index');
