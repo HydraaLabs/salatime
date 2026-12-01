@@ -77,7 +77,8 @@
             color: white;
         }
         .nav { min-height: 74px; display: flex; align-items: center; justify-content: space-between; gap: 22px; }
-        .brand { display: flex; align-items: center; gap: 13px; }
+        .brand { display: flex; align-items: center; gap: 13px; flex-shrink: 0; }
+        .brand img { flex-shrink: 0; }
         .brand img { width: 170px; height: 46px; object-fit: contain; }
         .brand-tagline { max-width: 145px; color: #b9d6cb; font-weight: 500; font-size: .72rem; line-height: 1.25; }
         .nav-actions { display: flex; align-items: center; gap: 10px; }
@@ -95,6 +96,7 @@
         .nav-mobile-stores { padding: 12px 8px 4px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.12); }
         .nav-mobile-stores .app-store-links { display: flex; }
         .nav-mobile .store-badge { display: inline-flex; padding: 0 16px 0 13px; border-radius: 10px; background: #000; color: #fff; }
+        @media (max-width: 1320px) { .site-header .brand-tagline { display: none; } }
         @media (max-width: 1100px) {
             .site-header .nav-links { display: none; }
             .site-header .nav-burger { display: block; }
