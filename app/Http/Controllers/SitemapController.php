@@ -19,7 +19,8 @@ class SitemapController extends Controller
         try {
             if (Schema::hasTable('blog_posts')) {
                 $posts = BlogPost::published()
-                    ->select(['slug', 'updated_at', 'published_at'])
+                    ->select(['id', 'slug', 'updated_at', 'published_at'])
+                    ->with('translations:id,blog_post_id,locale,updated_at')
                     ->orderByDesc('published_at')
                     ->get();
             }
@@ -29,8 +30,9 @@ class SitemapController extends Controller
 
         $blogSignature = $posts->map(
             fn ($post) => $post->slug.':'.optional($post->updated_at ?? $post->published_at)->timestamp
+                .':'.$post->translations->map(fn ($t) => $t->locale.optional($t->updated_at)->timestamp)->implode(',')
         )->implode('|');
-        $cacheKey = 'sitemap:v3:'.hash('sha256', implode('|', [
+        $cacheKey = 'sitemap:v4:'.hash('sha256', implode('|', [
             config('seo.site_url'),
             CarbonImmutable::now('UTC')->format('Y-m-d-H'),
             $blogSignature,

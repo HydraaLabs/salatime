@@ -1,12 +1,12 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ $ui['tag'] }}" dir="{{ $ui['dir'] }}">
 <head>
     @include('shared.google-analytics')
     @php
-        $blogBaseUrl = config('seo.site_url') . '/blog';
+        $blogBaseUrl = \App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale);
         $blogCanonical = $posts->currentPage() > 1 ? $blogBaseUrl . '?page=' . $posts->currentPage() : $blogBaseUrl;
-        $blogTitle = 'Islamic Prayer, Quran & Qibla Guides – SalaTime';
-        $blogDescription = 'Practical Islamic guides about prayer times, Quran reading, Qibla direction, Adhan reminders, duas and dhikr from SalaTime.';
+        $blogTitle = $ui['index_title'];
+        $blogDescription = $ui['index_description'];
     @endphp
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -14,9 +14,16 @@
     <meta name="description" content="{{ $blogDescription }}">
     <meta name="robots" content="{{ $posts->isEmpty() ? 'noindex,follow' : 'index,follow,max-image-preview:large' }}">
     <link rel="canonical" href="{{ $blogCanonical }}">
+    @if($posts->currentPage() === 1 && count($locales) > 1)
+    @foreach($locales as $alt)
+    <link rel="alternate" hreflang="{{ config('blog.locales.'.$alt.'.tag') }}" href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($alt) }}">
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url('en') }}">
+    @endif
     @if($posts->previousPageUrl())<link rel="prev" href="{{ $posts->currentPage() === 2 ? $blogBaseUrl : $blogBaseUrl . '?page=' . ($posts->currentPage() - 1) }}">@endif
     @if($posts->hasMorePages())<link rel="next" href="{{ $blogBaseUrl . '?page=' . ($posts->currentPage() + 1) }}">@endif
     <meta property="og:type" content="website">
+    <meta property="og:locale" content="{{ $ui['og'] }}">
     <meta property="og:site_name" content="SalaTime">
     <meta property="og:title" content="{{ $blogTitle }}">
     <meta property="og:description" content="{{ $blogDescription }}">
@@ -95,6 +102,10 @@
         .page-footer a:hover { color: #d4a843; }
 
         @media (max-width: 900px) { .posts-grid { grid-template-columns: repeat(2, 1fr); } }
+        .lang-switch { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 20px; font-size: .8rem; }
+        .lang-switch a, .lang-switch span { padding: 4px 12px; border: 1px solid rgba(255,255,255,.3); border-radius: 14px; color: rgba(255,255,255,.85); text-decoration: none; }
+        .lang-switch a:hover { background: rgba(255,255,255,.12); }
+        .lang-switch .lang-current { background: #d4a843; border-color: #d4a843; color: #0a2e1e; font-weight: 600; }
         @media (max-width: 600px) { .posts-grid { grid-template-columns: 1fr; } .hero h1 { font-size: 1.7rem; } }
     </style>
 </head>
@@ -108,26 +119,32 @@
             <span class="topbar-name">{{ $s['app_name'] ?? 'SalaTime' }}</span>
         @endif
     </a>
-    <a href="{{ url('/') }}" class="topbar-link">← Back to Home</a>
+    <a href="{{ url('/') }}" class="topbar-link">{{ $ui['back_home'] }}</a>
 </header>
 
 <div class="hero">
-    <div class="hero-badge">✍️ Blog</div>
-    <h1>Islamic Articles &amp; Guides</h1>
-    <p>Insights, tips, and Islamic knowledge from the {{ $s['app_name'] ?? 'SalaTime' }} team</p>
+    <div class="hero-badge">✍️ {{ $ui['blog'] }}</div>
+    <h1>{{ $ui['hero_title'] }}</h1>
+    <p>{{ str_replace(':app', $s['app_name'] ?? 'SalaTime', $ui['hero_subtitle']) }}</p>
+    @if(count($locales) > 1)
+    <nav class="lang-switch" aria-label="Language">
+        @foreach($locales as $alt)
+            @if($alt === $locale)<span class="lang-current" lang="{{ $alt }}">{{ config('blog.locales.'.$alt.'.name') }}</span>@else<a href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($alt) }}" hreflang="{{ $alt }}" lang="{{ $alt }}">{{ config('blog.locales.'.$alt.'.name') }}</a>@endif
+        @endforeach
+    </nav>
+    @endif
 </div>
 
 <div class="container grid-section">
     @if($posts->isEmpty())
         <div class="empty">
             <div class="empty-icon">📝</div>
-            <h3>No posts yet</h3>
-            <p>Check back soon for Islamic articles and updates.</p>
+            <p>{{ $ui['empty'] }}</p>
         </div>
     @else
         <div class="posts-grid">
             @foreach($posts as $post)
-            <a href="{{ route('blog.show', $post->slug) }}" class="post-card">
+            <a href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale, $post->slug) }}" class="post-card">
                 @if($post->thumbnail)
                     <img src="{{ asset($post->thumbnail) }}" alt="{{ $post->title }}" class="post-card-img" loading="lazy" decoding="async">
                 @else
@@ -140,7 +157,7 @@
                         <p class="post-card-excerpt">{{ Str::limit($post->excerpt, 120) }}</p>
                     @endif
                     <div class="post-card-meta">
-                        <span>📅 {{ $post->published_at?->format('d M Y') }}</span>
+                        <span>📅 {{ $post->published_at?->copy()->locale($ui['tag'])->translatedFormat('j M Y') }}</span>
                     </div>
                 </div>
             </a>
@@ -151,17 +168,17 @@
         @if($posts->lastPage() > 1)
         <div class="pagination">
             @if($posts->onFirstPage())
-                <span class="page-link disabled">← Prev</span>
+                <span class="page-link disabled">{{ $ui['prev'] }}</span>
             @else
-                <a href="{{ $posts->previousPageUrl() }}" class="page-link">← Prev</a>
+                <a href="{{ $posts->previousPageUrl() }}" class="page-link">{{ $ui['prev'] }}</a>
             @endif
             @for($p = 1; $p <= $posts->lastPage(); $p++)
                 <a href="{{ $posts->url($p) }}" class="page-link {{ $p === $posts->currentPage() ? 'active' : '' }}">{{ $p }}</a>
             @endfor
             @if($posts->hasMorePages())
-                <a href="{{ $posts->nextPageUrl() }}" class="page-link">Next →</a>
+                <a href="{{ $posts->nextPageUrl() }}" class="page-link">{{ $ui['next'] }}</a>
             @else
-                <span class="page-link disabled">Next →</span>
+                <span class="page-link disabled">{{ $ui['next'] }}</span>
             @endif
         </div>
         @endif
@@ -169,12 +186,12 @@
 </div>
 
 <footer class="page-footer">
-    <p>© {{ date('Y') }} {{ $s['app_name'] ?? 'SalaTime' }}. All rights reserved.</p>
+    <p>© {{ date('Y') }} {{ $s['app_name'] ?? 'SalaTime' }}. {{ $ui['rights'] }}</p>
     <p style="margin-top:8px;">
-        <a href="{{ url('/') }}">Home</a>
-        <a href="{{ url('privacy-policy') }}">Privacy Policy</a>
-        <a href="{{ url('terms-and-conditions') }}">Terms</a>
-        <a href="{{ url('support') }}">Support</a>
+        <a href="{{ url('/') }}">{{ $ui['home'] }}</a>
+        <a href="{{ url('privacy-policy') }}">{{ $ui['privacy'] }}</a>
+        <a href="{{ url('terms-and-conditions') }}">{{ $ui['terms'] }}</a>
+        <a href="{{ url('support') }}">{{ $ui['support'] }}</a>
     </p>
     @include('shared.source-links')
 </footer>
