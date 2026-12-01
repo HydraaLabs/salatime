@@ -16,6 +16,9 @@
             'datePublished' => optional($post->published_at)->toAtomString(),
             'dateModified' => optional($post->updated_at)->toAtomString(),
             'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $articleUrl],
+            'inLanguage' => 'en',
+            'articleSection' => $post->category,
+            'author' => ['@type' => 'Organization', 'name' => 'SalaTime Editorial Team', 'url' => config('seo.site_url').'/'],
             'publisher' => [
                 '@type' => 'Organization',
                 'name' => 'SalaTime',
@@ -89,6 +92,15 @@
         .post-content pre { background: #1a1f2e; color: #e2e8f0; padding: 16px; border-radius: 10px; overflow-x: auto; font-size: .85rem; margin: 1em 0; }
         .post-content code { background: #f0f4f8; padding: 2px 6px; border-radius: 4px; font-size: .88em; }
         .post-content pre code { background: none; padding: 0; }
+        .post-content blockquote p { margin-bottom: .5em; }
+        .post-content blockquote p:last-child { margin-bottom: 0; }
+        .post-content .arabic { font-family: 'Amiri', serif; font-size: 1.45rem; line-height: 2.1; font-style: normal; color: #0a2e1e; text-align: right; }
+        .post-content .source { font-size: .8rem; font-style: normal; color: #8a6d1f; font-weight: 600; }
+        .post-content table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; margin: 1.2em 0; font-size: .9rem; }
+        .post-content th, .post-content td { border: 1px solid #e3e8ee; padding: 9px 12px; text-align: left; vertical-align: top; }
+        .post-content th { background: #e8f5ee; color: #0a2e1e; font-weight: 700; }
+        .post-content tr:nth-child(even) td { background: #fafcfb; }
+        .post-content span[lang="ar"] { font-family: 'Amiri', serif; font-size: 1.15em; }
 
         /* Divider */
         .post-divider { border: none; border-top: 1px solid #e8ecf0; margin: 48px 0; }
@@ -133,7 +145,7 @@
 </header>
 
 @if($post->thumbnail)
-    <img src="{{ asset($post->thumbnail) }}" alt="{{ $post->title }}" class="post-hero">
+    <img src="{{ asset($post->thumbnail) }}" alt="{{ $post->title }}" class="post-hero" width="1600" height="900" fetchpriority="high">
 @else
     <div class="post-hero-placeholder">🕌</div>
 @endif
