@@ -11,38 +11,14 @@
             <p class="hero-copy">{{ __('hijri_pages.date_note') }}</p>
         </div>
         <div class="next-card">
-            <span>{{ $todayGregorian }}</span>
-            <strong>{{ $todayLabel }}</strong>
-            <div class="next-time"><span>{{ __('hijri_pages.today') }}</span><b dir="ltr">{{ $today['day'] }}/{{ $today['month'] }}/{{ $today['year'] }}</b></div>
+            <span data-hc-hero-gregorian>{{ $todayGregorian }}</span>
+            <strong data-hc-hero-hijri>{{ $todayLabel }}</strong>
+            <div class="next-time"><span>{{ __('hijri_pages.today') }}</span><b dir="ltr" data-hc-hero-numeric>{{ $today['day'] }}/{{ $today['month'] }}/{{ $today['year'] }}</b></div>
         </div>
     </div>
 </section>
 
-<section class="section">
-    <div class="container">
-        <h2 class="section-title"><a href="{{ $pages::url($locale, $today['year'], $today['month']) }}">{{ __('hijri_pages.current_month', ['month' => __('hijri_pages.months.'.$today['month']), 'year' => $today['year']]) }}</a></h2>
-        <div class="surface table-wrap is-compact">
-            <table>
-                <thead><tr><th>{{ __('hijri_pages.months.'.$today['month']) }} {{ $today['year'] }}</th><th>{{ __('hijri_pages.gregorian_col') }}</th></tr></thead>
-                <tbody>
-                @foreach($monthDays as $row)
-                    <tr @class(['is-today' => $row['date']->equalTo($todayDate)])>
-                        <td><strong>{{ $row['day'] }}</strong></td>
-                        <td>{{ $row['date']->locale($locale)->isoFormat('dddd D MMMM YYYY') }}</td>
-                    </tr>
-                @endforeach
-                </tbody>
-            </table>
-        </div>
-    </div>
-</section>
-
-<section class="section" style="padding-top: 0">
-    <div class="container">
-        <h2 class="section-title">{{ __('hijri_pages.upcoming') }}</h2>
-        @include('hijri_pages._events', ['events' => $upcoming])
-    </div>
-</section>
+@include('hijri_pages._calendar')
 
 <section class="section" style="padding-top: 0">
     <div class="container">

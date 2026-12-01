@@ -1653,6 +1653,7 @@
                         <li><a href="#quran" class="hover:text-white transition-colors" data-i18n="footer.holy_quran">Holy Quran</a></li>
                         <li><a href="#prayer" class="hover:text-white transition-colors" data-i18n="footer.prayer_times">Prayer Times</a></li>
                         <li><a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="hover:text-white transition-colors">Prayer Times by City</a></li>
+                        <li><a data-hijri-calendar href="{{ route('hijri-pages.en.index') }}" class="hover:text-white transition-colors">Hijri calendar</a></li>
                         <li><a href="#features" class="hover:text-white transition-colors" data-i18n="footer.qibla">Qibla Finder</a></li>
                         <li><a href="#features" class="hover:text-white transition-colors" data-i18n="footer.zakat">Zakat Calculator</a></li>
                         <li><a href="#features" class="hover:text-white transition-colors" data-i18n="footer.mosque">Mosque Finder</a></li>
@@ -1682,6 +1683,8 @@
     <script>
         @php($PRAYER_DIRECTORY = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $code) => [$code => ['url' => route("prayer-pages.$code.world"), 'label' => __('prayer_pages.world_heading', [], $code)]]))
         const PRAYER_DIRECTORY = @json($PRAYER_DIRECTORY);
+        @php($HIJRI_CALENDAR = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $code) => [$code => ['url' => route("hijri-pages.$code.index"), 'label' => __('hijri_pages.hub', [], $code)]]))
+        const HIJRI_CALENDAR = @json($HIJRI_CALENDAR);
         const POPULAR_CITIES = @json($popularCities ?? []);
     </script>
     <!-- ===================== SCRIPTS ===================== -->
@@ -2147,6 +2150,10 @@
             document.querySelectorAll('[data-prayer-directory]').forEach(link => {
                 link.href = PRAYER_DIRECTORY[lang].url;
                 link.textContent = PRAYER_DIRECTORY[lang].label;
+            });
+            document.querySelectorAll('[data-hijri-calendar]').forEach(link => {
+                link.href = HIJRI_CALENDAR[lang].url;
+                link.textContent = HIJRI_CALENDAR[lang].label;
             });
             document.querySelectorAll('[data-popular-city]').forEach(link => {
                 const city = POPULAR_CITIES[parseInt(link.dataset.popularCity, 10)];
