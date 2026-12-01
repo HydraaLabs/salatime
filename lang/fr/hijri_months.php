@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'position' => 'Mois :n sur 12',
+    'about' => 'À propos de :month',
+    'no_events' => 'Pas de fête islamique particulière ce mois-ci.',
+    'next_event' => 'Prochaine date : :event, le :date.',
+    'year_months' => 'Les 12 mois de l’année :year',
+    'year_page' => 'Calendrier complet de l’année :year',
+    'day_list' => 'Voir le tableau jour par jour',
+    'legend_friday' => 'Vendredi',
+    'legend_event' => 'Date islamique',
+    'legend_today' => 'Aujourd’hui',
+    'adjust' => 'Adapter les dates à mon pays',
+    'faq_about_q' => 'Que se passe-t-il pendant le mois de :month ?',
+    'descriptions' => [
+        1 => 'Mouharram ouvre l’année hégirienne et fait partie des quatre mois sacrés. Le 10 Mouharram est le jour d’Achoura, que le Prophète ﷺ recommandait de jeûner, avec le 9 ou le 11.',
+        2 => 'Safar est le deuxième mois de l’année hégirienne. Il ne compte pas de fête particulière, et l’islam rejette la croyance ancienne selon laquelle ce mois porterait malheur.',
+        3 => 'Rabi al-Awwal est le mois où, selon la tradition, le Prophète Muhammad ﷺ est né et a émigré à Médine. Beaucoup de musulmans commémorent sa naissance (Mawlid) le 12 de ce mois.',
+        4 => 'Rabi ath-Thani est le quatrième mois de l’année hégirienne. Il ne compte pas de fête particulière : c’est un mois ordinaire pour la prière, le jeûne volontaire et les bonnes actions.',
+        5 => 'Joumada al-Oula est le cinquième mois de l’année hégirienne. Son nom viendrait de l’époque où l’eau gelait (« jamad ») quand le calendrier a été nommé. Il ne compte pas de fête particulière.',
+        6 => 'Joumada ath-Thania est le sixième mois et clôt la première moitié de l’année hégirienne. Il précède Rajab, premier des mois sacrés qui mènent vers le Ramadan.',
+        7 => 'Rajab est l’un des quatre mois sacrés. Beaucoup de musulmans y commémorent le voyage nocturne du Prophète ﷺ, l’Isra et le Miraj, la nuit du 27 Rajab.',
+        8 => 'Chaabane est le mois qui précède le Ramadan. Le Prophète ﷺ y jeûnait souvent. La nuit du 15 Chaabane (mi-Chaabane) est une nuit de prière pour beaucoup de musulmans.',
+        9 => 'Ramadan est le mois du jeûne, de l’aube au coucher du soleil, et le mois où le Coran a été révélé. Laylat al-Qadr, la Nuit du Destin, se cherche dans ses dix dernières nuits.',
+        10 => 'Chawwal commence par l’Aïd al-Fitr, la fête de la rupture du jeûne. Il est recommandé de jeûner six jours de Chawwal après l’Aïd.',
+        11 => 'Dhou al-Qi’da est l’un des quatre mois sacrés. C’est le mois où les pèlerins se mettent en route vers La Mecque pour le Hajj.',
+        12 => 'Dhou al-Hijja est le mois sacré du Hajj. Ses dix premiers jours sont parmi les meilleurs de l’année : le jour d’Arafat le 9, l’Aïd al-Adha le 10, puis les jours de Tachriq du 11 au 13.',
+    ],
+];

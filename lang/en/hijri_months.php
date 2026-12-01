@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'position' => 'Month :n of 12',
+    'about' => 'About :month',
+    'no_events' => 'No particular Islamic holiday this month.',
+    'next_event' => 'Next date: :event, on :date.',
+    'year_months' => 'The 12 months of :year AH',
+    'year_page' => 'Full calendar of :year AH',
+    'day_list' => 'Show the day-by-day table',
+    'legend_friday' => 'Friday',
+    'legend_event' => 'Islamic date',
+    'legend_today' => 'Today',
+    'adjust' => 'Adjust the dates to my country',
+    'faq_about_q' => 'What happens during the month of :month?',
+    'descriptions' => [
+        1 => 'Muharram opens the Hijri year and is one of the four sacred months. The 10th of Muharram is the day of Ashura, which the Prophet ﷺ recommended fasting, together with the 9th or the 11th.',
+        2 => 'Safar is the second month of the Hijri year. It has no particular holiday, and Islam rejects the old belief that this month brings bad luck.',
+        3 => 'Rabi al-Awwal is the month in which, according to tradition, the Prophet Muhammad ﷺ was born and migrated to Madinah. Many Muslims commemorate his birth (Mawlid) on the 12th.',
+        4 => 'Rabi al-Thani is the fourth month of the Hijri year. It has no particular holiday: it is an ordinary month for prayer, voluntary fasting and good deeds.',
+        5 => 'Jumada al-Ula is the fifth month of the Hijri year. Its name is said to come from a time when water froze (“jamad”) when the calendar was named. It has no particular holiday.',
+        6 => 'Jumada al-Akhirah is the sixth month and closes the first half of the Hijri year. It comes just before Rajab, the first of the sacred months leading to Ramadan.',
+        7 => 'Rajab is one of the four sacred months. Many Muslims commemorate the Prophet’s ﷺ night journey, Isra and Miraj, on the night of 27 Rajab.',
+        8 => 'Shaban is the month before Ramadan. The Prophet ﷺ fasted often during it. The night of 15 Shaban (mid-Shaban) is a night of prayer for many Muslims.',
+        9 => 'Ramadan is the month of fasting from dawn to sunset and the month in which the Quran was revealed. Laylat al-Qadr, the Night of Decree, is sought in its last ten nights.',
+        10 => 'Shawwal begins with Eid al-Fitr, the festival of breaking the fast. Fasting six days of Shawwal after Eid is recommended.',
+        11 => 'Dhu al-Qadah is one of the four sacred months. It is the month in which pilgrims set out for Makkah for the Hajj.',
+        12 => 'Dhu al-Hijjah is the sacred month of the Hajj. Its first ten days are among the best of the year: the day of Arafah on the 9th, Eid al-Adha on the 10th, then the days of Tashriq from the 11th to the 13th.',
+    ],
+];
