@@ -19,7 +19,6 @@ return [
     'wallpaper_category' => 'التصنيف',
     'wallpaper_list' => 'الخلفيات',
     'sifat_name' => 'صفات الله',
-    'haram_code' => 'رموز الحرام',
     'donation' => 'التبرعات',
     'donation_category' => 'التصنيف',
     'donation_list' => 'قائمة التبرعات',

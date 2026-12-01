@@ -27,7 +27,6 @@ return [
     'prayer_times' => 'Prayer Times',
     'import_prayer_time' => 'Prayer Time Import',
     'landing_sections' => 'Landing Page — Sections',
-    'haram_code_list' => 'Haram Code List',
     'reciter_list' => 'Reciter',
     'edit_prayer_time' => 'Edit Prayer Time',
     'landing_seo' => 'Landing Page — SEO',

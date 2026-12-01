@@ -46,7 +46,6 @@ export const defineGlobalComponents = (app) => {
     app.component('app-roles', defineAsyncComponent(() => import("@/components/role/index.vue")));
     app.component('app-users', defineAsyncComponent(() => import("@/components/user/index.vue")));
 
-    app.component('app-haramcode', defineAsyncComponent(() => import("@/components/haramcode/index.vue")));
     app.component('app-sifat', defineAsyncComponent(() => import("@/components/sifat/index.vue")));
     app.component('app-dhikr', defineAsyncComponent(() => import("@/components/dhikr/index.vue")));
     app.component('app-dua', defineAsyncComponent(() => import("@/components/dua/index.vue")));

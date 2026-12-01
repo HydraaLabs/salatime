@@ -19,7 +19,6 @@ return [
     'wallpaper_category' => 'Category',
     'wallpaper_list' => 'Wallpaper',
     'sifat_name' => 'Sifat Name',
-    'haram_code' => 'Haram Code',
     'donation' => 'Donation',
     'donation_category' => 'Category',
     'donation_list' => 'Donation List',

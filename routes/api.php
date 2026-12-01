@@ -4,7 +4,6 @@ use App\Http\Controllers\Quran\API\Category\CategoryController;
 use App\Http\Controllers\Quran\API\Chapter\ChapterController;
 use App\Http\Controllers\Quran\API\Dhikr\DhikrController;
 use App\Http\Controllers\Quran\API\Dua\DuaController;
-use App\Http\Controllers\Quran\API\HaramCode\HaramCodeController;
 use App\Http\Controllers\Quran\API\HomeLayout\HomeLayoutController;
 use App\Http\Controllers\Quran\API\Juze\JuzesController;
 use App\Http\Controllers\Quran\API\Mosque\NearbyMosqueController;
@@ -51,7 +50,6 @@ Route::middleware('public.api.cache:content,86400')->group(function () {
     Route::get('dhikr-details/{id}', [DhikrController::class, 'show']);
     Route::get('sifat-name-list', [SifatNameController::class, 'dhikrList']);
     Route::get('sifat-name-details/{id}', [SifatNameController::class, 'show']);
-    Route::get('haram-code-list', [HaramCodeController::class, 'haramCodeList']);
     Route::get('get-cities', [PrayerTimeController::class, 'getCities']);
     Route::get('reciters', [ReciterController::class, 'index']);
     Route::get('reciter-sura/{reciter}', [ReciterController::class, 'reciterSuraList']);

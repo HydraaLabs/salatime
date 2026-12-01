@@ -1537,12 +1537,11 @@
                 </p>
             </div>
 
-            <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
                 @foreach([
                     ['📿', 'Tasbih Counter', 'Digital dhikr counter with customizable phrases and haptic feedback.', '#d4edda', config('brand.secondary'), 'dhikr.tasbih', 'dhikr.tasbih_desc'],
                     ['🤲', 'Dua Collection', 'Comprehensive duas for morning, evening, travel, eating, and special occasions.', '#fef3c7', '#92400e', 'dhikr.dua', 'dhikr.dua_desc'],
                     ['💎', '99 Names of Allah', 'All Asma ul Husna with meanings, transliteration, and virtues.', '#ede9fe', '#6d28d9', 'dhikr.names', 'dhikr.names_desc'],
-                    ['📜', 'Haram Code', 'Islamic guidance system to help you navigate everyday decisions.', '#fce7f3', '#9d174d', 'dhikr.haram', 'dhikr.haram_desc'],
                 ] as $item)
                 <div class="rounded-2xl p-6 card-hover reveal" style="background: {{ $item[3] }}20; border: 1px solid {{ $item[3] }}40;">
                     <div class="text-4xl mb-4">{{ $item[0] }}</div>
@@ -1736,7 +1735,7 @@
                 'dhikr.tasbih':'Tasbih Counter','dhikr.tasbih_desc':'Digital dhikr counter with customizable phrases and haptic feedback.',
                 'dhikr.dua':'Dua Collection','dhikr.dua_desc':'Comprehensive duas for morning, evening, travel, eating, and special occasions.',
                 'dhikr.names':'99 Names of Allah','dhikr.names_desc':'All Asma ul Husna with meanings, transliteration, and virtues.',
-                'dhikr.haram':'Haram Code','dhikr.haram_desc':'Islamic guidance system to help you navigate everyday decisions.',
+                
                 'tech.title':'Built for Performance','tech.subtitle':'Modern, fast, and cross-platform',
                 'tech.flutter':'Flutter Framework','tech.flutter_desc':'Built with Flutter & Dart 3.1.5 for smooth 60fps performance',
                 'tech.cross':'Cross-Platform','tech.cross_desc':'One codebase, native performance on both iOS and Android',
@@ -1800,7 +1799,7 @@
                 'dhikr.tasbih':'عداد التسبيح','dhikr.tasbih_desc':'عداد ذكر رقمي مع صيغ قابلة للتخصيص وتغذية راجعة.',
                 'dhikr.dua':'مجموعة الأدعية','dhikr.dua_desc':'أدعية شاملة للصباح والمساء والسفر والطعام والمناسبات.',
                 'dhikr.names':'أسماء الله الحسنى','dhikr.names_desc':'جميع الأسماء الحسنى مع معانيها وفضائلها.',
-                'dhikr.haram':'دليل الحلال والحرام','dhikr.haram_desc':'نظام توجيه إسلامي يساعدك في قراراتك اليومية.',
+                
                 'tech.title':'مبني للأداء','tech.subtitle':'حديث وسريع ومتعدد المنصات',
                 'tech.flutter':'إطار فلاتر','tech.flutter_desc':'مبني بـ Flutter و Dart 3.1.5 لأداء سلس بـ 60 إطار/ث',
                 'tech.cross':'متعدد المنصات','tech.cross_desc':'قاعدة كود واحدة وأداء أصلي على iOS و Android',
@@ -1863,7 +1862,7 @@
                 'dhikr.tasbih':'তাসবিহ কাউন্টার','dhikr.tasbih_desc':'কাস্টমাইজযোগ্য বাক্যাংশ সহ ডিজিটাল জিকির কাউন্টার।',
                 'dhikr.dua':'দোয়ার সংগ্রহ','dhikr.dua_desc':'সকাল, সন্ধ্যা, সফর, খাওয়া ও বিশেষ উপলক্ষের দোয়া।',
                 'dhikr.names':'আল্লাহর ৯৯ নাম','dhikr.names_desc':'অর্থ, উচ্চারণ ও ফজিলত সহ সকল আসমাউল হুসনা।',
-                'dhikr.haram':'হারাম কোড','dhikr.haram_desc':'দৈনন্দিন সিদ্ধান্তে গাইড করার ইসলামিক নির্দেশিকা সিস্টেম।',
+                
                 'tech.title':'পারফরম্যান্সের জন্য তৈরি','tech.subtitle':'আধুনিক, দ্রুত এবং ক্রস-প্ল্যাটফর্ম',
                 'tech.flutter':'ফ্লাটার ফ্রেমওয়ার্ক','tech.flutter_desc':'মসৃণ 60fps পারফরম্যান্সের জন্য Flutter ও Dart 3.1.5',
                 'tech.cross':'ক্রস-প্ল্যাটফর্ম','tech.cross_desc':'একটি কোডবেস, iOS ও Android-এ নেটিভ পারফরম্যান্স',
@@ -1926,7 +1925,7 @@
                 'dhikr.tasbih':'तस्बीह काउंटर','dhikr.tasbih_desc':'कस्टमाइज़ेबल वाक्यांशों के साथ डिजिटल ज़िक्र काउंटर।',
                 'dhikr.dua':'दुआ संग्रह','dhikr.dua_desc':'सुबह, शाम, यात्रा, खाने और विशेष अवसरों की दुआएं।',
                 'dhikr.names':'अल्लाह के 99 नाम','dhikr.names_desc':'अर्थ, उच्चारण और फ़ज़ीलत के साथ सभी अस्माउल हुस्ना।',
-                'dhikr.haram':'हराम कोड','dhikr.haram_desc':'रोज़ाना के फैसलों में मार्गदर्शन करने वाली इस्लामिक प्रणाली।',
+                
                 'tech.title':'प्रदर्शन के लिए बनाया गया','tech.subtitle':'आधुनिक, तेज़ और क्रॉस-प्लेटफ़ॉर्म',
                 'tech.flutter':'फ्लटर फ्रेमवर्क','tech.flutter_desc':'स्मूद 60fps प्रदर्शन के लिए Flutter और Dart 3.1.5',
                 'tech.cross':'क्रॉस-प्लेटफ़ॉर्म','tech.cross_desc':'एक कोडबेस, iOS और Android पर नेटिव प्रदर्शन',
@@ -1989,7 +1988,7 @@
                 'dhikr.tasbih':'Contador de Tasbih','dhikr.tasbih_desc':'Contador digital de dhikr con frases personalizables y retroalimentación háptica.',
                 'dhikr.dua':'Colección de Du\'as','dhikr.dua_desc':'Du\'as completas para mañana, tarde, viaje, comida y ocasiones especiales.',
                 'dhikr.names':'99 Nombres de Allah','dhikr.names_desc':'Todos los Asma ul Husna con significados, transliteración y virtudes.',
-                'dhikr.haram':'Código Haram','dhikr.haram_desc':'Sistema de orientación islámica para decisiones cotidianas.',
+                
                 'tech.title':'Construido para el Rendimiento','tech.subtitle':'Moderno, rápido y multiplataforma',
                 'tech.flutter':'Framework Flutter','tech.flutter_desc':'Construido con Flutter y Dart 3.1.5 para un rendimiento fluido de 60fps',
                 'tech.cross':'Multiplataforma','tech.cross_desc':'Un código base, rendimiento nativo en iOS y Android',
@@ -2052,7 +2051,7 @@
                 'dhikr.tasbih':'Compteur Tasbih','dhikr.tasbih_desc':'Compteur dhikr numérique avec phrases personnalisables et retour haptique.',
                 'dhikr.dua':'Collection de Douas','dhikr.dua_desc':'Douas complètes pour le matin, soir, voyage, repas et occasions spéciales.',
                 'dhikr.names':'99 Noms d\'Allah','dhikr.names_desc':'Tous les Asma ul Husna avec significations, translittération et vertus.',
-                'dhikr.haram':'Code Haram','dhikr.haram_desc':'Système de guidance islamique pour les décisions quotidiennes.',
+                
                 'tech.title':'Conçu pour la Performance','tech.subtitle':'Moderne, rapide et multiplateforme',
                 'tech.flutter':'Framework Flutter','tech.flutter_desc':'Construit avec Flutter et Dart 3.1.5 pour une performance fluide à 60fps',
                 'tech.cross':'Multiplateforme','tech.cross_desc':'Une base de code, performance native sur iOS et Android',
