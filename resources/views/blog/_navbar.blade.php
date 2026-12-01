@@ -1,16 +1,7 @@
-{{-- Site menu shared by the blog pages (same entries as the home page navbar). Expects $locale, $ui, $langLinks (locale => url). --}}
+{{-- Site menu of the blog pages (entries from App\Support\SiteMenu, shared with the home, prayer times and Hijri pages). Expects $locale, $ui, $langLinks (locale => url). --}}
 @php
     $homeUrl = rtrim(url('/'), '/') . '/' . ($locale !== 'en' ? '?lang=' . $locale : '');
-    $worldUrl = \Illuminate\Support\Facades\Route::has("prayer-pages.$locale.world") ? route("prayer-pages.$locale.world") : route('prayer-pages.en.world');
-    $blogUrl = \App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale);
-    $navItems = [
-        [$homeUrl . '#features', $ui['nav_features']],
-        [$homeUrl . '#quran', $ui['nav_quran']],
-        [$homeUrl . '#quran-audio', $ui['nav_listen']],
-        [$homeUrl . '#prayer', $ui['nav_prayer']],
-        [$worldUrl, __('prayer_pages.world_heading', [], $locale)],
-        [$blogUrl, $ui['blog'], true],
-    ];
+    $navItems = array_map(fn ($item) => [$item['url'], $item['label'], $item['key'] === 'blog'], \App\Support\SiteMenu::items($locale));
     $languages = config('prayer_pages.locales');
     $current = $languages[$locale] ?? ['flag' => '', 'name' => config("blog.locales.$locale.name")];
 @endphp
@@ -51,7 +42,7 @@
     .site-nav-mobile-stores { padding: 12px 8px 4px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.12); }
     .site-nav-mobile-stores .store-badges { flex-wrap: wrap; }
     .site-nav-mobile .store-badge { display: inline-flex; padding: 0 12px 0 10px; border-radius: 9px; background: #000; color: #fff; }
-    @media (max-width: 1360px) {
+    @media (max-width: 1100px) {
         .site-nav-links, .site-nav-actions { display: none; }
         .site-nav-burger { display: block; }
         .site-nav-shell { position: relative; }

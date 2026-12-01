@@ -81,6 +81,25 @@
         .brand img { width: 170px; height: 46px; object-fit: contain; }
         .brand-tagline { max-width: 145px; color: #b9d6cb; font-weight: 500; font-size: .72rem; line-height: 1.25; }
         .nav-actions { display: flex; align-items: center; gap: 10px; }
+        .nav-links { display: flex; align-items: center; gap: 22px; margin-inline-end: auto; }
+        .nav-links a { color: rgba(255,255,255,.75); font-size: .88rem; font-weight: 500; white-space: nowrap; transition: color .15s; }
+        .nav-links a:hover, .nav-links a[aria-current] { color: #fff; }
+        .nav-links a[aria-current] { font-weight: 700; }
+        .site-header .nav-burger { display: none; padding: 0; background: none; border: 0; border-radius: 0; }
+        .nav-burger summary { list-style: none; cursor: pointer; width: 42px; height: 42px; display: flex; align-items: center; justify-content: center; color: #fff; border-radius: 10px; }
+        .nav-burger summary::-webkit-details-marker { display: none; }
+        .nav-burger svg { width: 24px; height: 24px; }
+        .nav-mobile { position: absolute; top: calc(100% + 1px); left: 0; right: 0; padding: 12px 16px 16px; background: #2f5233; box-shadow: 0 12px 32px rgba(0,0,0,.25); z-index: 30; display: flex; flex-direction: column; }
+        .nav-mobile a { display: block; padding: 10px 14px; color: rgba(255,255,255,.85); font-size: .95rem; border-radius: 10px; }
+        .nav-mobile a:hover, .nav-mobile a[aria-current] { background: rgba(255,255,255,.08); color: #fff; }
+        .nav-mobile-stores { padding: 12px 8px 4px; margin-top: 6px; border-top: 1px solid rgba(255,255,255,.12); }
+        .nav-mobile-stores .app-store-links { display: flex; }
+        .nav-mobile .store-badge { display: inline-flex; padding: 0 16px 0 13px; border-radius: 10px; background: #000; color: #fff; }
+        @media (max-width: 1100px) {
+            .site-header .nav-links { display: none; }
+            .site-header .nav-burger { display: block; }
+            .brand-tagline { display: none; }
+        }
         .button {
             display: inline-flex;
             align-items: center;
@@ -194,6 +213,8 @@
 <body>
     @php
         $homeUrl = $locale === 'en' ? config('seo.site_url').'/' : config('seo.site_url').'/?lang='.$locale;
+        $menuCurrent = request()->routeIs('hijri-pages.*') ? 'hijri' : (request()->routeIs('prayer-pages.*') ? 'prayer_times' : null);
+        $menuItems = \App\Support\SiteMenu::items($locale);
     @endphp
     <header class="site-header">
         <div class="container nav">
@@ -201,9 +222,23 @@
                 <img src="{{ asset('assets/img/logo.png') }}?v=20260827" alt="SalaTime" width="170" height="46" decoding="async">
                 <span class="brand-tagline">{{ __('prayer_pages.brand_tagline') }}</span>
             </a>
+            <nav class="nav-links" aria-label="{{ config("blog.ui.$locale.nav_menu", 'Menu') }}">
+                @foreach($menuItems as $item)
+                    <a href="{{ $item['url'] }}" @if($item['key'] === $menuCurrent) aria-current="page" @endif>{{ $item['label'] }}</a>
+                @endforeach
+            </nav>
             <div class="nav-actions">
                 @include('shared.language-picker', ['clientSide' => false])
                 @include('prayer_pages.store-links', ['medium' => 'header'])
+                <details class="nav-burger">
+                    <summary aria-label="{{ config("blog.ui.$locale.nav_menu", 'Menu') }}"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></summary>
+                    <div class="nav-mobile">
+                        @foreach($menuItems as $item)
+                            <a href="{{ $item['url'] }}" @if($item['key'] === $menuCurrent) aria-current="page" @endif>{{ $item['label'] }}</a>
+                        @endforeach
+                        <div class="nav-mobile-stores">@include('prayer_pages.store-links', ['medium' => 'header-mobile', 'labeled' => true])</div>
+                    </div>
+                </details>
             </div>
         </div>
     </header>

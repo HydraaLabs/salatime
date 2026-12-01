@@ -899,6 +899,7 @@
     <a href="#main-content" class="skip-link">Skip to content</a>
 
     <!-- ===================== NAVBAR ===================== -->
+    @php $SITE_MENU = \App\Support\SiteMenu::all(); @endphp
     <nav id="navbar" aria-label="Primary navigation" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6">
         <div class="nav-shell max-w-7xl mx-auto flex items-center justify-between">
             <!-- Logo -->
@@ -914,10 +915,9 @@
             <!-- Desktop Nav -->
             <div class="hidden xl:flex items-center gap-8">
                 <a href="#features" class="nav-link-modern transition-colors" data-i18n="nav.features">Features</a>
-                <a href="#quran" class="nav-link-modern transition-colors" data-i18n="nav.quran">Quran</a>
-                <a href="#quran-audio" class="nav-link-modern transition-colors" data-i18n="nav.listen">Listen</a>
-                <a href="#prayer" class="nav-link-modern transition-colors" data-i18n="nav.prayer">Prayer</a>
                 <a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="nav-link-modern transition-colors">Prayer times around the world</a>
+                <a data-site-menu="hijri" href="{{ $SITE_MENU['en']['hijri']['url'] }}" class="nav-link-modern transition-colors">{{ $SITE_MENU['en']['hijri']['label'] }}</a>
+                <a data-site-menu="blog" href="{{ $SITE_MENU['en']['blog']['url'] }}" class="nav-link-modern transition-colors">{{ $SITE_MENU['en']['blog']['label'] }}</a>
             </div>
 
             <!-- CTA + Language Switcher -->
@@ -942,11 +942,9 @@
         <!-- Mobile Menu -->
         <div id="mobile-menu" class="xl:hidden mt-4 rounded-2xl p-4" style="background: rgba(var(--theme-primary-rgb),0.95); backdrop-filter: blur(12px);">
             <a href="#features" class="block py-2 px-4 text-white/80 hover:text-white" onclick="toggleMenu()" data-i18n="nav.features">Features</a>
-            <a href="#quran" class="block py-2 px-4 text-white/80 hover:text-white" onclick="toggleMenu()" data-i18n="nav.quran">Quran</a>
-            <a href="#quran-audio" class="block py-2 px-4 text-white/80 hover:text-white" onclick="toggleMenu()" data-i18n="nav.listen">Listen</a>
-            <a href="#prayer" class="block py-2 px-4 text-white/80 hover:text-white" onclick="toggleMenu()" data-i18n="nav.prayer">Prayer</a>
             <a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="block py-2 px-4 text-white/80 hover:text-white">Prayer times around the world</a>
-            <a href="#download" class="block py-2 px-4 text-white/80 hover:text-white" onclick="toggleMenu()" data-i18n="nav.download">Download</a>
+            <a data-site-menu="hijri" href="{{ $SITE_MENU['en']['hijri']['url'] }}" class="block py-2 px-4 text-white/80 hover:text-white">{{ $SITE_MENU['en']['hijri']['label'] }}</a>
+            <a data-site-menu="blog" href="{{ $SITE_MENU['en']['blog']['url'] }}" class="block py-2 px-4 text-white/80 hover:text-white">{{ $SITE_MENU['en']['blog']['label'] }}</a>
             <div class="px-4 py-3">
                 @include('shared.language-picker', ['locale' => 'en', 'clientSide' => true])
             </div>
@@ -1662,6 +1660,7 @@
         const PRAYER_DIRECTORY = @json($PRAYER_DIRECTORY);
         @php($HIJRI_CALENDAR = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $code) => [$code => ['url' => route("hijri-pages.$code.index"), 'label' => __('hijri_pages.hub', [], $code)]]))
         const HIJRI_CALENDAR = @json($HIJRI_CALENDAR);
+        const SITE_MENU = @json($SITE_MENU);
         const POPULAR_CITIES = @json($popularCities ?? []);
     </script>
     <!-- ===================== SCRIPTS ===================== -->
@@ -2127,6 +2126,12 @@
             document.querySelectorAll('[data-prayer-directory]').forEach(link => {
                 link.href = PRAYER_DIRECTORY[lang].url;
                 link.textContent = PRAYER_DIRECTORY[lang].label;
+            });
+            document.querySelectorAll('[data-site-menu]').forEach(link => {
+                const item = (SITE_MENU[lang] || SITE_MENU.en)[link.dataset.siteMenu];
+                if (!item) return;
+                link.href = item.url;
+                link.textContent = item.label;
             });
             document.querySelectorAll('[data-hijri-calendar]').forEach(link => {
                 link.href = HIJRI_CALENDAR[lang].url;

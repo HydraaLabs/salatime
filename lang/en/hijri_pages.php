@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'nav_label' => 'Hijri calendar',
     'hub' => 'Hijri calendar',
     'hub_title' => 'Hijri Date Today: :date | Hijri Calendar :year',
     'hub_description' => 'Today is :date (:gregorian). Hijri calendar :year AH with the Islamic months, Ramadan, Eid and other Islamic dates converted to the Gregorian calendar.',
