@@ -46,6 +46,9 @@ class HijriPageController extends Controller
             'gregorianYears' => range(config('hijri_pages.first_gregorian_year'), config('hijri_pages.last_gregorian_year')),
             'todayDate' => $now->startOfDay(),
             'calendar' => $this->calendarSettings($locale),
+            'yearStart' => $this->hijri->toGregorian($today['year'], 1, 1),
+            'yearEnd' => $this->hijri->toGregorian($today['year'] + 1, 1, 1)->subDay(),
+            'nextRamadan' => collect($events)->first(fn ($e) => $e['key'] === 'ramadan' && $e['date']->gte($now->startOfDay())),
         ], fn ($l) => self::url($l), max(60, min(3600, $now->diffInSeconds($now->addDay()->startOfDay()))));
     }
 
