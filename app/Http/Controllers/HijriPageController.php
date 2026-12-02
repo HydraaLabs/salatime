@@ -101,6 +101,8 @@ class HijriPageController extends Controller
             'nextUrl' => $this->inRange($nextYear) ? self::url($locale, $nextYear, $nextMonth) : null,
             'nextName' => __("hijri_pages.months.$nextMonth").' '.$nextYear,
             'todayDate' => CarbonImmutable::now('UTC')->startOfDay(),
+            'nextEvent' => collect(array_merge($this->hijri->events($year), $this->hijri->events($year + 1)))
+                ->first(fn ($e) => $e['date']->gt(end($days)['date'])),
         ], fn ($l) => self::url($l, $year, $month));
     }
 
