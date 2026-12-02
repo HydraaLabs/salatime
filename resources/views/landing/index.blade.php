@@ -571,7 +571,7 @@
             border-radius: 50%;
             box-shadow: 0 0 0 90px rgba(255,255,255,.018), 0 0 0 180px rgba(255,255,255,.012);
         }
-        .hero-layout { max-width: 82rem; padding-top: 150px; padding-bottom: 150px; }
+        .hero-layout { max-width: 82rem; padding-top: 90px; padding-bottom: 150px; }
         .hero-copy { position: relative; z-index: 2; }
         .hero-bismillah {
             font-size: clamp(1.55rem, 2.5vw, 2.2rem);
@@ -811,7 +811,7 @@
 
         @media (max-width: 1023px) {
             .hero-modern { min-height: auto; }
-            .hero-layout { padding-top: 145px; padding-bottom: 130px; }
+            .hero-layout { padding-top: 80px; padding-bottom: 130px; }
             .hero-copy { max-width: 800px; margin-inline: auto; text-align: center; }
             .hero-lede { margin-inline: auto; }
             .hero-actions,
@@ -831,7 +831,7 @@
                 background: rgba(4, 30, 21, .96) !important;
                 box-shadow: 0 24px 60px rgba(0,0,0,.3);
             }
-            .hero-modern .hero-layout { padding: 108px 18px 84px !important; }
+            .hero-modern .hero-layout { padding: 48px 18px 84px !important; }
             .hero-modern .hero-bismillah { margin-bottom: 14px !important; font-size: 1.45rem !important; }
             .hero-modern .hero-kicker { margin-bottom: 18px !important; }
             .hero-modern .hero-title-modern {
@@ -900,66 +900,7 @@
 
     <!-- ===================== NAVBAR ===================== -->
     @php $SITE_MENU = \App\Support\SiteMenu::all(); @endphp
-    <nav id="navbar" aria-label="Primary navigation" class="fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 px-6">
-        <div class="nav-shell max-w-7xl mx-auto flex items-center justify-between">
-            <!-- Logo -->
-            <a href="{{ url('/') }}" class="nav-logo flex items-center gap-3" aria-label="{{ $s['app_name'] }} home">
-                @if(!empty($s['web_logo']))
-                    <img src="{{ asset($s['web_logo']) }}?v=20260827" alt="{{ $s['app_name'] }}" width="160" height="40" decoding="async" class="h-10 w-auto max-w-[160px] object-contain" />
-                @else
-                    <img src="{{ asset('assets/img/logo.png') }}?v=20260827" alt="{{ $s['app_name'] }}" width="160" height="40" decoding="async" class="h-10 w-auto max-w-[160px] object-contain" />
-                @endif
-                {{-- <span class="text-white font-bold text-2xl tracking-tight">{{ $s['app_name'] }}</span> --}}
-            </a>
-
-            <!-- Desktop Nav -->
-            <div class="hidden xl:flex items-center gap-8">
-                <a href="#features" class="nav-link-modern transition-colors" data-i18n="nav.features">Features</a>
-                <a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="nav-link-modern transition-colors">Prayer times around the world</a>
-                <a data-site-menu="hijri" href="{{ $SITE_MENU['en']['hijri']['url'] }}" class="nav-link-modern transition-colors">{{ $SITE_MENU['en']['hijri']['label'] }}</a>
-                <a data-site-menu="blog" href="{{ $SITE_MENU['en']['blog']['url'] }}" class="nav-link-modern transition-colors">{{ $SITE_MENU['en']['blog']['label'] }}</a>
-            </div>
-
-            <!-- CTA + Language Switcher -->
-            <div class="hidden xl:flex items-center gap-3">
-                @include('shared.language-picker', ['locale' => 'en', 'clientSide' => true])
-                <!-- Theme toggle -->
-                <button onclick="toggleTheme()" class="nav-control flex items-center justify-center w-9 h-9 rounded-lg text-white/70 hover:text-white transition-colors hover:bg-white/10 border border-white/20" title="Toggle theme" aria-label="Toggle theme">
-                    <svg class="theme-icon-sun hidden w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                    <svg class="theme-icon-moon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-                </button>
-                <div class="flex items-center gap-2">@if($hasAppStoreLink)<a href="{{ $s['app_store_url'] }}" class="store-badge-lp" rel="noopener" data-store-click="app_store" data-store-medium="nav"><svg class="sb-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="sb-text"><small data-i18n="download.app_store_top">Download on the</small><strong>App Store</strong></span></a>@endif<a href="{{ $s['play_store_url'] }}" class="store-badge-lp" rel="noopener" data-store-click="google_play" data-store-medium="nav"><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 1.8C3.3 2.1 3.1 2.6 3.1 3.2v17.6c0 .6.2 1.1.5 1.4L13.5 12 3.6 1.8z"/><path fill="#34A853" d="M16.8 8.7 5.2 2.1c-.6-.4-1.2-.5-1.6-.3L13.5 12l3.3-3.3z"/><path fill="#FBBC04" d="m20.3 10.7-3.5-2L13.5 12l3.3 3.3 3.5-2c1-.6 1-2 0-2.6z"/><path fill="#EA4335" d="M3.6 22.2c.4.3 1 .3 1.6-.1l11.6-6.8-3.3-3.3-9.9 10.2z"/></svg><span class="sb-text"><small data-i18n="download.play_top">Get it on</small><strong>Google Play</strong></span></a></div>
-            </div>
-
-            <!-- Mobile hamburger -->
-            <button id="menu-btn" class="nav-control xl:hidden text-white w-10 h-10 inline-flex items-center justify-center" onclick="toggleMenu()" aria-expanded="false" aria-controls="mobile-menu" aria-label="Open menu">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
-                </svg>
-            </button>
-        </div>
-
-        <!-- Mobile Menu -->
-        <div id="mobile-menu" class="xl:hidden mt-4 rounded-2xl p-4" style="background: rgba(var(--theme-primary-rgb),0.95); backdrop-filter: blur(12px);">
-            <a href="#features" class="block py-2 px-4 text-white/80 hover:text-white" onclick="toggleMenu()" data-i18n="nav.features">Features</a>
-            <a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="block py-2 px-4 text-white/80 hover:text-white">Prayer times around the world</a>
-            <a data-site-menu="hijri" href="{{ $SITE_MENU['en']['hijri']['url'] }}" class="block py-2 px-4 text-white/80 hover:text-white">{{ $SITE_MENU['en']['hijri']['label'] }}</a>
-            <a data-site-menu="blog" href="{{ $SITE_MENU['en']['blog']['url'] }}" class="block py-2 px-4 text-white/80 hover:text-white">{{ $SITE_MENU['en']['blog']['label'] }}</a>
-            <div class="px-4 py-3">
-                @include('shared.language-picker', ['locale' => 'en', 'clientSide' => true])
-            </div>
-            <div class="mt-3 pt-3 border-t border-white/10">
-                <button onclick="toggleTheme()" class="w-full flex items-center justify-between py-2 px-4 text-white/80 hover:text-white">
-                    <span class="text-sm font-medium">Theme</span>
-                    <span class="flex items-center gap-1.5">
-                        <svg class="theme-icon-sun hidden w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
-                        <svg class="theme-icon-moon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
-                    </span>
-                </button>
-            </div>
-            <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap gap-3 px-4">@if($hasAppStoreLink)<a href="{{ $s['app_store_url'] }}" class="store-badge-lp" rel="noopener" data-store-click="app_store" data-store-medium="nav-mobile"><svg class="sb-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="sb-text"><small data-i18n="download.app_store_top">Download on the</small><strong>App Store</strong></span></a>@endif<a href="{{ $s['play_store_url'] }}" class="store-badge-lp" rel="noopener" data-store-click="google_play" data-store-medium="nav-mobile"><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 1.8C3.3 2.1 3.1 2.6 3.1 3.2v17.6c0 .6.2 1.1.5 1.4L13.5 12 3.6 1.8z"/><path fill="#34A853" d="M16.8 8.7 5.2 2.1c-.6-.4-1.2-.5-1.6-.3L13.5 12l3.3-3.3z"/><path fill="#FBBC04" d="m20.3 10.7-3.5-2L13.5 12l3.3 3.3 3.5-2c1-.6 1-2 0-2.6z"/><path fill="#EA4335" d="M3.6 22.2c.4.3 1 .3 1.6-.1l11.6-6.8-3.3-3.3-9.9 10.2z"/></svg><span class="sb-text"><small data-i18n="download.play_top">Get it on</small><strong>Google Play</strong></span></a></div>
-        </div>
-    </nav>
+    @include('shared.site-header', ['locale' => 'en', 'clientSide' => true, 'menuCurrent' => null, 'featuresHref' => '#features'])
 
     <main id="main-content">
     <!-- ===================== HERO ===================== -->
@@ -1661,13 +1602,15 @@
         @php($HIJRI_CALENDAR = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $code) => [$code => ['url' => route("hijri-pages.$code.index"), 'label' => __('hijri_pages.hub', [], $code)]]))
         const HIJRI_CALENDAR = @json($HIJRI_CALENDAR);
         const SITE_MENU = @json($SITE_MENU);
+        @php($SITE_HEADER = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $code) => [$code => ['tagline' => __('prayer_pages.brand_tagline', [], $code), 'apple' => config("blog.ui.$code.store_apple_kicker"), 'play' => config("blog.ui.$code.store_play_kicker")]]))
+        const SITE_HEADER = @json($SITE_HEADER);
         const POPULAR_CITIES = @json($popularCities ?? []);
     </script>
     <!-- ===================== SCRIPTS ===================== -->
     <script>
         // ── Navbar scroll ────────────────────────────────────────
         const navbar = document.getElementById('navbar');
-        window.addEventListener('scroll', () => {
+        if (navbar) window.addEventListener('scroll', () => {
             navbar.classList.toggle('navbar-scrolled', window.scrollY > 50);
         });
 
@@ -1675,6 +1618,7 @@
         function toggleMenu() {
             const menu = document.getElementById('mobile-menu');
             const button = document.getElementById('menu-btn');
+            if (!menu || !button) return;
             const isOpen = menu.classList.toggle('open');
             button.setAttribute('aria-expanded', String(isOpen));
             button.setAttribute('aria-label', isOpen ? 'Close menu' : 'Open menu');
@@ -2127,10 +2071,17 @@
                 link.href = PRAYER_DIRECTORY[lang].url;
                 link.textContent = PRAYER_DIRECTORY[lang].label;
             });
+            const header = SITE_HEADER[lang] || SITE_HEADER.en;
+            document.querySelectorAll('[data-sh-tagline]').forEach(el => { el.textContent = header.tagline; });
+            document.querySelectorAll('.sh .app-store-links').forEach(group => {
+                const kickers = group.querySelectorAll('.store-badge-text small');
+                if (kickers[0]) kickers[0].textContent = header.apple;
+                if (kickers[1]) kickers[1].textContent = header.play;
+            });
             document.querySelectorAll('[data-site-menu]').forEach(link => {
                 const item = (SITE_MENU[lang] || SITE_MENU.en)[link.dataset.siteMenu];
                 if (!item) return;
-                link.href = item.url;
+                if (link.dataset.siteMenu !== 'features') link.href = item.url;
                 link.textContent = item.label;
             });
             document.querySelectorAll('[data-hijri-calendar]').forEach(link => {
