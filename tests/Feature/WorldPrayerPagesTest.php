@@ -66,13 +66,14 @@ class WorldPrayerPagesTest extends TestCase
             $city = app(PrayerPageCatalog::class)->cities('FR')['paris-2988507']['names'][$locale];
             $html = $this->get($catalog->url($locale, 'FR', 'paris-2988507'))->assertOk()->getContent();
             $this->assertStringContainsString(e(__('prayer_pages.cta_city_title', ['city' => $city], $locale)), $html, $locale);
-            foreach (['city_top', 'city_bottom', 'header'] as $placement) {
+            foreach (['city_top', 'city_bottom', 'header', 'header-mobile'] as $placement) {
                 $referrer = rawurlencode('utm_source=salatime.net&utm_medium='.$placement.'&utm_campaign=web-'.$locale);
                 $this->assertStringContainsString(e(config('seo.play_store_url').'&referrer='.$referrer), $html, $locale.' '.$placement);
             }
             $this->assertStringContainsString('data-store-click="app_store"', $html);
             $this->assertStringContainsString("'store_click'", $html);
-            $this->assertSame(3, substr_count($html, 'data-store-click="google_play"'), $locale);
+            $this->assertSame(4, substr_count($html, 'data-store-click="google_play"'), $locale);
+            $this->assertStringContainsString('href="'.\App\Http\Controllers\HijriPageController::url($locale).'"', $html, $locale.' menu');
         }
     }
 

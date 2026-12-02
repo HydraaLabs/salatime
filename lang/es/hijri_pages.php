@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'nav_label' => 'Calendario hijri',
     'hub' => 'Calendario hégira',
     'hub_title' => 'Fecha hégira de hoy: :date | Calendario hijri :year',
     'hub_description' => 'Hoy es :date (:gregorian). Calendario hégira :year con los meses islámicos, Ramadán, Eid y otras fechas islámicas convertidas al calendario gregoriano.',
