@@ -1,0 +1,30 @@
+<?php
+
+return [
+    'position' => 'Mes :n de 12',
+    'about' => 'Sobre :month',
+    'no_events' => 'Este mes no tiene ninguna fiesta islámica particular.',
+    'next_event' => 'Próxima fecha: :event, el :date.',
+    'year_months' => 'Los 12 meses del año :year',
+    'year_page' => 'Calendario completo del año :year',
+    'day_list' => 'Ver la tabla día por día',
+    'legend_friday' => 'Viernes',
+    'legend_event' => 'Fecha islámica',
+    'legend_today' => 'Hoy',
+    'adjust' => 'Adaptar las fechas a mi país',
+    'faq_about_q' => '¿Qué ocurre durante el mes de :month?',
+    'descriptions' => [
+        1 => 'Muharram abre el año hijri y es uno de los cuatro meses sagrados. El 10 de Muharram es el día de Ashura, que el Profeta ﷺ recomendaba ayunar, junto con el 9 o el 11.',
+        2 => 'Safar es el segundo mes del año hijri. No tiene ninguna fiesta particular, y el islam rechaza la antigua creencia de que este mes trae mala suerte.',
+        3 => 'Rabi al-Awwal es el mes en el que, según la tradición, nació el Profeta Muhammad ﷺ y emigró a Medina. Muchos musulmanes conmemoran su nacimiento (Mawlid) el día 12.',
+        4 => 'Rabi al-Thani es el cuarto mes del año hijri. No tiene ninguna fiesta particular: es un mes ordinario para la oración, el ayuno voluntario y las buenas obras.',
+        5 => 'Yumada al-Ula es el quinto mes del año hijri. Su nombre vendría de la época en que el agua se helaba («yamad») cuando se nombró el calendario. No tiene ninguna fiesta particular.',
+        6 => 'Yumada al-Ajira es el sexto mes y cierra la primera mitad del año hijri. Precede a Rayab, el primero de los meses sagrados que llevan al Ramadán.',
+        7 => 'Rayab es uno de los cuatro meses sagrados. Muchos musulmanes conmemoran en él el viaje nocturno del Profeta ﷺ, el Isra y el Miraj, la noche del 27 de Rayab.',
+        8 => 'Shaabán es el mes anterior al Ramadán. El Profeta ﷺ ayunaba a menudo en él. La noche del 15 de Shaabán es una noche de oración para muchos musulmanes.',
+        9 => 'Ramadán es el mes del ayuno, del alba a la puesta del sol, y el mes en que se reveló el Corán. Laylat al-Qadr, la Noche del Decreto, se busca en sus diez últimas noches.',
+        10 => 'Shawwal empieza con el Eid al-Fitr, la fiesta de la ruptura del ayuno. Se recomienda ayunar seis días de Shawwal después del Eid.',
+        11 => 'Dhu al-Qada es uno de los cuatro meses sagrados. Es el mes en que los peregrinos se ponen en camino hacia La Meca para el Hajj.',
+        12 => 'Dhu al-Hiyya es el mes sagrado del Hajj. Sus diez primeros días están entre los mejores del año: el día de Arafat el 9, el Eid al-Adha el 10 y los días de Tashriq del 11 al 13.',
+    ],
+];
