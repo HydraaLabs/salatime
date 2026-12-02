@@ -23,6 +23,22 @@ return [
         9 => 'ramadan', 10 => 'shawwal', 11 => 'dhu-al-qadah', 12 => 'dhu-al-hijjah',
     ],
 
+    // Usual shift, in days, between the local start of the month and Umm al-Qura.
+    // Countries that wait for a local sighting of the crescent usually start a
+    // day later. Unlisted countries follow Umm al-Qura. Visitors can adjust it.
+    'country_offsets' => [
+        'MA' => -1, 'MR' => -1, 'PK' => -1, 'IN' => -1, 'BD' => -1, 'LK' => -1,
+        'NP' => -1, 'IR' => -1, 'OM' => -1, 'MY' => -1, 'BN' => -1, 'SG' => -1,
+    ],
+
+    // Old time zone names some browsers still report.
+    'timezone_aliases' => [
+        'Asia/Calcutta' => 'IN', 'Asia/Katmandu' => 'NP', 'Asia/Dacca' => 'BD',
+        'Asia/Saigon' => 'VN', 'Asia/Rangoon' => 'MM', 'Europe/Kiev' => 'UA',
+        'Africa/Asmera' => 'ER', 'America/Buenos_Aires' => 'AR', 'Asia/Istanbul' => 'TR',
+        'Atlantic/Faeroe' => 'FO', 'Pacific/Truk' => 'FM', 'Pacific/Ponape' => 'FM',
+    ],
+
     // [month, day] in the Hijri calendar.
     'events' => [
         'new_year' => [1, 1],
