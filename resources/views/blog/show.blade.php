@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="{{ $ui['tag'] }}" dir="{{ $ui['dir'] }}">
 <head>
     @include('shared.google-analytics')
     @php
         $articleTitle = $post->meta_title ?: $post->title;
         $articleDescription = $post->meta_description ?: Str::limit($post->excerpt ?? strip_tags($post->content), 160);
-        $articleUrl = config('seo.site_url') . '/blog/' . rawurlencode($post->slug);
+        $articleUrl = \App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale, $post->slug);
         $articleImage = $post->thumbnail ? asset($post->thumbnail) : asset(config('seo.social_image'));
         $articleSchema = [
             '@context' => 'https://schema.org',
@@ -16,9 +16,9 @@
             'datePublished' => optional($post->published_at)->toAtomString(),
             'dateModified' => optional($post->updated_at)->toAtomString(),
             'mainEntityOfPage' => ['@type' => 'WebPage', '@id' => $articleUrl],
-            'inLanguage' => 'en',
+            'inLanguage' => $ui['tag'],
             'articleSection' => $post->category,
-            'author' => ['@type' => 'Organization', 'name' => 'SalaTime Editorial Team', 'url' => config('seo.site_url').'/'],
+            'author' => ['@type' => 'Organization', 'name' => $ui['author'], 'url' => config('seo.site_url').'/'],
             'publisher' => [
                 '@type' => 'Organization',
                 'name' => 'SalaTime',
@@ -32,6 +32,7 @@
     <meta name="description" content="{{ $articleDescription }}">
     <meta name="robots" content="index,follow,max-image-preview:large">
     <meta property="og:type" content="article">
+    <meta property="og:locale" content="{{ $ui['og'] }}">
     <meta property="og:site_name" content="SalaTime">
     <meta property="og:title" content="{{ $articleTitle }}">
     <meta property="og:description" content="{{ $articleDescription }}">
@@ -44,6 +45,12 @@
     <meta name="twitter:description" content="{{ $articleDescription }}">
     <meta name="twitter:image" content="{{ $articleImage }}">
     <link rel="canonical" href="{{ $articleUrl }}">
+    @if(count($locales) > 1)
+    @foreach($locales as $alt)
+    <link rel="alternate" hreflang="{{ config('blog.locales.'.$alt.'.tag') }}" href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($alt, $post->slug) }}">
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url('en', $post->slug) }}">
+    @endif
     <script type="application/ld+json">{!! json_encode($articleSchema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE | JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT) !!}</script>
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=20260827">
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -124,25 +131,27 @@
         .page-footer a { color: rgba(255,255,255,.6); text-decoration: none; margin: 0 8px; }
         .page-footer a:hover { color: #d4a843; }
 
+        .lang-switch { display: flex; flex-wrap: wrap; gap: 6px; margin: -8px 0 22px; font-size: .78rem; }
+        .lang-switch a, .lang-switch span { padding: 3px 10px; border: 1px solid #d5e5dc; border-radius: 14px; color: #1a5c38; text-decoration: none; }
+        .lang-switch a:hover { background: #e8f5ee; }
+        .lang-switch .lang-current { background: #1a5c38; border-color: #1a5c38; color: #fff; }
+
+        /* Right-to-left (Arabic) */
+        [dir="rtl"] body, body[dir="rtl"] { font-family: 'Inter', 'Segoe UI', Tahoma, sans-serif; }
+        [dir="rtl"] .post-title, [dir="rtl"] .post-content { line-height: 1.9; }
+        [dir="rtl"] .post-excerpt { border-left: none; padding-left: 0; border-right: 3px solid #1a5c38; padding-right: 16px; }
+        [dir="rtl"] .post-content ul, [dir="rtl"] .post-content ol { padding-left: 0; padding-right: 1.5em; }
+        [dir="rtl"] .post-content blockquote { border-left: none; border-right: 4px solid #d4a843; border-radius: 8px 0 0 8px; font-style: normal; }
+        [dir="rtl"] .post-content th, [dir="rtl"] .post-content td { text-align: right; }
+        [dir="rtl"] .post-content { font-size: 1.05rem; }
+
         @media (max-width: 700px) { .related-grid { grid-template-columns: 1fr 1fr; } .post-title { font-size: 1.5rem; } }
         @media (max-width: 480px) { .related-grid { grid-template-columns: 1fr; } }
     </style>
 </head>
 <body>
 
-<header class="topbar">
-    <a href="{{ url('/') }}" class="topbar-brand">
-        @if(!empty($s['web_logo']))
-            <img src="{{ asset($s['web_logo']) }}?v=20260827" alt="{{ $s['app_name'] ?? 'SalaTime' }}" class="topbar-logo">
-        @else
-            <span class="topbar-name">{{ $s['app_name'] ?? 'SalaTime' }}</span>
-        @endif
-    </a>
-    <div class="topbar-links">
-        <a href="{{ route('blog.index') }}" class="topbar-link">Blog</a>
-        <a href="{{ url('/') }}" class="topbar-link">Home</a>
-    </div>
-</header>
+@include('blog._navbar', ['langLinks' => collect($locales)->mapWithKeys(fn ($l) => [$l => \App\Http\Controllers\Quran\Blog\BlogPublicController::url($l, $post->slug)])->all()])
 
 @if($post->thumbnail)
     <img src="{{ asset($post->thumbnail) }}" alt="{{ $post->title }}" class="post-hero" width="1600" height="900" fetchpriority="high">
@@ -151,12 +160,20 @@
 @endif
 
 <div class="article-wrap">
-    <a href="{{ route('blog.index') }}" class="back-link">← All Articles</a>
+    <a href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale) }}" class="back-link">{{ $ui['all_articles'] }}</a>
+
+    @if(count($locales) > 1)
+    <nav class="lang-switch" aria-label="Language">
+        @foreach($locales as $alt)
+            @if($alt === $locale)<span class="lang-current" lang="{{ $alt }}">{{ config('blog.locales.'.$alt.'.name') }}</span>@else<a href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($alt, $post->slug) }}" hreflang="{{ $alt }}" lang="{{ $alt }}">{{ config('blog.locales.'.$alt.'.name') }}</a>@endif
+        @endforeach
+    </nav>
+    @endif
 
     <div class="post-meta">
         <span class="meta-category">{{ $post->category }}</span>
         @if($post->published_at)
-            <span class="meta-date">📅 {{ $post->published_at->format('d F Y') }}</span>
+            <span class="meta-date">📅 {{ $post->published_at->copy()->locale($ui['tag'])->translatedFormat('j F Y') }}</span>
         @endif
     </div>
 
@@ -172,10 +189,10 @@
 
     @if($related->count())
         <hr class="post-divider">
-        <p class="related-title">More Articles</p>
+        <p class="related-title">{{ $ui['more_articles'] }}</p>
         <div class="related-grid">
             @foreach($related as $rel)
-            <a href="{{ route('blog.show', $rel->slug) }}" class="related-card">
+            <a href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale, $rel->slug) }}" class="related-card">
                 @if($rel->thumbnail)
                     <img src="{{ asset($rel->thumbnail) }}" alt="{{ $rel->title }}" class="related-img" loading="lazy" decoding="async">
                 @else
@@ -192,12 +209,12 @@
 </div>
 
 <footer class="page-footer">
-    <p>© {{ date('Y') }} {{ $s['app_name'] ?? 'SalaTime' }}. All rights reserved.</p>
+    <p>© {{ date('Y') }} {{ $s['app_name'] ?? 'SalaTime' }}. {{ $ui['rights'] }}</p>
     <p style="margin-top:8px;">
-        <a href="{{ url('/') }}">Home</a>
-        <a href="{{ route('blog.index') }}">Blog</a>
-        <a href="{{ url('privacy-policy') }}">Privacy Policy</a>
-        <a href="{{ url('terms-and-conditions') }}">Terms</a>
+        <a href="{{ url('/') }}">{{ $ui['home'] }}</a>
+        <a href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale) }}">{{ $ui['blog'] }}</a>
+        <a href="{{ url('privacy-policy') }}">{{ $ui['privacy'] }}</a>
+        <a href="{{ url('terms-and-conditions') }}">{{ $ui['terms'] }}</a>
     </p>
     @include('shared.source-links')
 </footer>

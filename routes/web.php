@@ -118,6 +118,15 @@ Route::withoutMiddleware($statelessPublicMiddleware)->group(function () {
 
     Route::get('blog', [BlogPublicController::class, 'index'])->name('blog.index');
     Route::get('blog/{slug}', [BlogPublicController::class, 'show'])->name('blog.show');
+    foreach (array_keys(config('blog.locales')) as $locale) {
+        if ($locale === 'en') {
+            continue;
+        }
+        Route::get($locale.'/blog', [BlogPublicController::class, 'index'])
+            ->defaults('locale', $locale)->name("blog.$locale.index");
+        Route::get($locale.'/blog/{slug}', [BlogPublicController::class, 'show'])
+            ->where('slug', '[a-z0-9-]+')->defaults('locale', $locale)->name("blog.$locale.show");
+    }
 
     Route::get('privacy-policy', [SupportController::class, 'privacyPolicy'])->name('privacy-policy');
     Route::get('terms-and-conditions', [SupportController::class, 'termsCondition'])->name('terms-and-conditions');

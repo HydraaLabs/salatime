@@ -871,6 +871,22 @@
             }
             .reveal { opacity: 1; transform: none; }
         }
+
+        /* Official-style store badges: black, Apple logo in white, Google Play logo in its colours */
+        .store-badge-lp { display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 13px 0 10px; border-radius: 9px; background: #000 !important; border: 1px solid #a6a6a6 !important; color: #fff !important; text-decoration: none; white-space: nowrap; transition: transform .15s, background .15s; box-shadow: none !important; }
+        .store-badge-lp:hover { transform: translateY(-2px); background: #111 !important; }
+        .store-badge-lp .sb-icon { width: 22px; height: 22px; flex-shrink: 0; }
+        .store-badge-lp .sb-text { display: flex; flex-direction: column; line-height: 1.05; text-align: start; }
+        .store-badge-lp .sb-text small { font-size: .6rem; font-weight: 500; color: #fff; }
+        .store-badge-lp .sb-text strong { font-size: .98rem; font-weight: 600; letter-spacing: -.01em; color: #fff; }
+        .store-badge-lp.sb-lg { height: 58px; padding: 0 20px 0 16px; border-radius: 12px; gap: 11px; }
+        .store-badge-lp.sb-lg .sb-icon { width: 28px; height: 28px; }
+        .store-badge-lp.sb-lg .sb-text small { font-size: .7rem; }
+        .store-badge-lp.sb-lg .sb-text strong { font-size: 1.3rem; }
+        .store-badge-lp.sb-xl { height: 64px; padding: 0 26px 0 20px; border-radius: 14px; gap: 12px; }
+        .store-badge-lp.sb-xl .sb-icon { width: 32px; height: 32px; }
+        .store-badge-lp.sb-xl .sb-text small { font-size: .75rem; }
+        .store-badge-lp.sb-xl .sb-text strong { font-size: 1.45rem; }
     </style>
     @include('shared.language-picker-styles')
 
@@ -902,7 +918,6 @@
                 <a href="#quran-audio" class="nav-link-modern transition-colors" data-i18n="nav.listen">Listen</a>
                 <a href="#prayer" class="nav-link-modern transition-colors" data-i18n="nav.prayer">Prayer</a>
                 <a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="nav-link-modern transition-colors">Prayer times around the world</a>
-                <a href="#download" class="nav-link-modern transition-colors" data-i18n="nav.download">Download</a>
             </div>
 
             <!-- CTA + Language Switcher -->
@@ -913,10 +928,7 @@
                     <svg class="theme-icon-sun hidden w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
                     <svg class="theme-icon-moon w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
                 </button>
-                <a href="#download" class="nav-cta px-5 py-2.5 rounded-full text-sm font-semibold text-gray-900 transition-all hover:-translate-y-0.5"
-                   style="background: linear-gradient(135deg, var(--gold), var(--gold-light));" data-i18n="nav.download_btn">
-                    Download Free
-                </a>
+                <div class="flex items-center gap-2">@if($hasAppStoreLink)<a href="{{ $s['app_store_url'] }}" class="store-badge-lp" rel="noopener" data-store-click="app_store" data-store-medium="nav"><svg class="sb-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="sb-text"><small data-i18n="download.app_store_top">Download on the</small><strong>App Store</strong></span></a>@endif<a href="{{ $s['play_store_url'] }}" class="store-badge-lp" rel="noopener" data-store-click="google_play" data-store-medium="nav"><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 1.8C3.3 2.1 3.1 2.6 3.1 3.2v17.6c0 .6.2 1.1.5 1.4L13.5 12 3.6 1.8z"/><path fill="#34A853" d="M16.8 8.7 5.2 2.1c-.6-.4-1.2-.5-1.6-.3L13.5 12l3.3-3.3z"/><path fill="#FBBC04" d="m20.3 10.7-3.5-2L13.5 12l3.3 3.3 3.5-2c1-.6 1-2 0-2.6z"/><path fill="#EA4335" d="M3.6 22.2c.4.3 1 .3 1.6-.1l11.6-6.8-3.3-3.3-9.9 10.2z"/></svg><span class="sb-text"><small data-i18n="download.play_top">Get it on</small><strong>Google Play</strong></span></a></div>
             </div>
 
             <!-- Mobile hamburger -->
@@ -947,9 +959,7 @@
                     </span>
                 </button>
             </div>
-            <div class="mt-3 pt-3 border-t border-white/10 flex gap-3">
-                <a href="#download" class="flex-1 text-center py-2 rounded-full text-gray-900 text-sm font-semibold" style="background: linear-gradient(135deg, var(--gold), var(--gold-light));" data-i18n="nav.download_btn">Download</a>
-            </div>
+            <div class="mt-3 pt-3 border-t border-white/10 flex flex-wrap gap-3 px-4">@if($hasAppStoreLink)<a href="{{ $s['app_store_url'] }}" class="store-badge-lp" rel="noopener" data-store-click="app_store" data-store-medium="nav-mobile"><svg class="sb-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="sb-text"><small data-i18n="download.app_store_top">Download on the</small><strong>App Store</strong></span></a>@endif<a href="{{ $s['play_store_url'] }}" class="store-badge-lp" rel="noopener" data-store-click="google_play" data-store-medium="nav-mobile"><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 1.8C3.3 2.1 3.1 2.6 3.1 3.2v17.6c0 .6.2 1.1.5 1.4L13.5 12 3.6 1.8z"/><path fill="#34A853" d="M16.8 8.7 5.2 2.1c-.6-.4-1.2-.5-1.6-.3L13.5 12l3.3-3.3z"/><path fill="#FBBC04" d="m20.3 10.7-3.5-2L13.5 12l3.3 3.3 3.5-2c1-.6 1-2 0-2.6z"/><path fill="#EA4335" d="M3.6 22.2c.4.3 1 .3 1.6-.1l11.6-6.8-3.3-3.3-9.9 10.2z"/></svg><span class="sb-text"><small data-i18n="download.play_top">Get it on</small><strong>Google Play</strong></span></a></div>
         </div>
     </nav>
 
@@ -988,21 +998,9 @@
                 <!-- CTA Buttons -->
                 <div class="hero-actions flex flex-wrap gap-4 mb-10">
                     @if($hasAppStoreLink)
-                    <a href="{{ $s['app_store_url'] }}" class="hero-primary inline-flex items-center gap-3 px-6 py-4 rounded-2xl text-gray-900 font-bold text-base transition-all"
-                       style="background: linear-gradient(135deg, var(--gold), var(--gold-light));">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                        </svg>
-                        <span data-i18n="hero.app_store">App Store</span>
-                    </a>
+                    <a href="{{ $s['app_store_url'] }}" class="store-badge-lp sb-lg" rel="noopener" data-store-click="app_store" data-store-medium="hero"><svg class="sb-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="sb-text"><small data-i18n="download.app_store_top">Download on the</small><strong>App Store</strong></span></a>
                     @endif
-                    <a href="{{ $s['play_store_url'] }}" class="hero-secondary inline-flex items-center gap-3 px-6 py-4 rounded-2xl font-bold text-base transition-all"
-                       style="background: rgba(255,255,255,0.1); color: white; border: 1px solid rgba(255,255,255,0.2); backdrop-filter: blur(8px);">
-                        <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M3.18 23.76c.27.15.58.2.89.13l12.89-7.43-2.77-2.76-11.01 10.06zm-.99-20.29v18.06c0 .36.1.69.28.97l10.32-10.32L2.19 2.5c-.0 .0-.0.0-.0 0zm16.12 6.77l-2.44-1.41-3.08 3.09 3.09 3.09 2.44-1.41c.7-.4 1.12-1.15 1.12-1.68 0-.53-.42-1.27-1.13-1.68zm-14.7-8.47c.04-.01.08-.01.12-.01.31 0 .61.09.87.26l12.01 6.93-2.76 2.76L4.44.73c-.31-.18-.66-.21-.93-.05l-.0-.91z"/>
-                        </svg>
-                        <span data-i18n="hero.play_store">Google Play</span>
-                    </a>
+                    <a href="{{ $s['play_store_url'] }}" class="store-badge-lp sb-lg" rel="noopener" data-store-click="google_play" data-store-medium="hero"><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 1.8C3.3 2.1 3.1 2.6 3.1 3.2v17.6c0 .6.2 1.1.5 1.4L13.5 12 3.6 1.8z"/><path fill="#34A853" d="M16.8 8.7 5.2 2.1c-.6-.4-1.2-.5-1.6-.3L13.5 12l3.3-3.3z"/><path fill="#FBBC04" d="m20.3 10.7-3.5-2L13.5 12l3.3 3.3 3.5-2c1-.6 1-2 0-2.6z"/><path fill="#EA4335" d="M3.6 22.2c.4.3 1 .3 1.6-.1l11.6-6.8-3.3-3.3-9.9 10.2z"/></svg><span class="sb-text"><small data-i18n="download.play_top">Get it on</small><strong>Google Play</strong></span></a>
                 </div>
 
                 <!-- Trust badges -->
@@ -1594,30 +1592,9 @@
 
                 <div class="flex flex-wrap justify-center gap-4 mb-12">
                     @if($hasAppStoreLink)
-                    <!-- App Store button -->
-                    <a href="{{ $s['app_store_url'] }}" class="inline-flex items-center gap-4 px-8 py-4 rounded-2xl transition-all hover:scale-105 btn-pulse"
-                       style="background: linear-gradient(135deg, var(--gold), var(--gold-light));">
-                        <svg class="w-8 h-8 text-gray-900" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
-                        </svg>
-                        <div class="text-left">
-                            <div class="text-gray-900 text-xs" data-i18n="download.app_store_top">Download on the</div>
-                            <div class="text-gray-900 font-bold text-lg leading-tight" data-i18n="download.app_store">App Store</div>
-                        </div>
-                    </a>
+                    <a href="{{ $s['app_store_url'] }}" class="store-badge-lp sb-xl" rel="noopener" data-store-click="app_store" data-store-medium="download"><svg class="sb-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="sb-text"><small data-i18n="download.app_store_top">Download on the</small><strong>App Store</strong></span></a>
                     @endif
-
-                    <!-- Google Play button -->
-                    <a href="{{ $s['play_store_url'] }}" class="inline-flex items-center gap-4 px-8 py-4 rounded-2xl transition-all hover:scale-105"
-                       style="background: rgba(255,255,255,0.15); border: 1px solid rgba(255,255,255,0.25); backdrop-filter: blur(8px);">
-                        <svg class="w-8 h-8 text-white" viewBox="0 0 24 24" fill="currentColor">
-                            <path d="M3.18 23.76c.27.15.58.2.89.13l12.89-7.43-2.77-2.76-11.01 10.06zm-.99-20.29v18.06c0 .36.1.69.28.97l10.32-10.32L2.19 2.5c-.0 .0-.0.0-.0 0zm16.12 6.77l-2.44-1.41-3.08 3.09 3.09 3.09 2.44-1.41c.7-.4 1.12-1.15 1.12-1.68 0-.53-.42-1.27-1.13-1.68zm-14.7-8.47c.04-.01.08-.01.12-.01.31 0 .61.09.87.26l12.01 6.93-2.76 2.76L4.44.73c-.31-.18-.66-.21-.93-.05l-.0-.91z"/>
-                        </svg>
-                        <div class="text-left">
-                            <div class="text-white/80 text-xs" data-i18n="download.play_top">Get it on</div>
-                            <div class="text-white font-bold text-lg leading-tight" data-i18n="download.play">Google Play</div>
-                        </div>
-                    </a>
+                    <a href="{{ $s['play_store_url'] }}" class="store-badge-lp sb-xl" rel="noopener" data-store-click="google_play" data-store-medium="download"><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#4285F4" d="M3.6 1.8C3.3 2.1 3.1 2.6 3.1 3.2v17.6c0 .6.2 1.1.5 1.4L13.5 12 3.6 1.8z"/><path fill="#34A853" d="M16.8 8.7 5.2 2.1c-.6-.4-1.2-.5-1.6-.3L13.5 12l3.3-3.3z"/><path fill="#FBBC04" d="m20.3 10.7-3.5-2L13.5 12l3.3 3.3 3.5-2c1-.6 1-2 0-2.6z"/><path fill="#EA4335" d="M3.6 22.2c.4.3 1 .3 1.6-.1l11.6-6.8-3.3-3.3-9.9 10.2z"/></svg><span class="sb-text"><small data-i18n="download.play_top">Get it on</small><strong>Google Play</strong></span></a>
                 </div>
             </div>
         </div>

@@ -29,11 +29,16 @@
     </url>
     @endforeach
     @if($posts->isNotEmpty())
+    @php($blogLocales = $posts->flatMap(fn ($post) => $post->translations->pluck('locale'))->unique()->prepend('en')->all())
+    @foreach(array_keys(config('blog.locales')) as $blogLocale)
+    @if(in_array($blogLocale, $blogLocales, true))
     <url>
-        <loc>{{ config('seo.site_url') }}/blog</loc>
+        <loc>{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($blogLocale) }}</loc>
         <changefreq>weekly</changefreq>
         <priority>0.6</priority>
     </url>
+    @endif
+    @endforeach
     @foreach($posts as $post)
     <url>
         <loc>{{ config('seo.site_url') }}/blog/{{ rawurlencode($post->slug) }}</loc>
@@ -41,6 +46,14 @@
         <changefreq>monthly</changefreq>
         <priority>0.7</priority>
     </url>
+    @foreach($post->translations as $translation)
+    <url>
+        <loc>{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($translation->locale, $post->slug) }}</loc>
+        <lastmod>{{ ($translation->updated_at ?? $post->updated_at ?? $post->published_at)->toAtomString() }}</lastmod>
+        <changefreq>monthly</changefreq>
+        <priority>0.7</priority>
+    </url>
+    @endforeach
     @endforeach
     @endif
 </urlset>
