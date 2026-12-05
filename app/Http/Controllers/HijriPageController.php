@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Services\Hijri\HijriCalendar;
+use App\Services\Prayer\PrayerIndexPolicy;
 use App\Services\Prayer\PrayerPageCatalog;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
@@ -78,6 +79,18 @@ class HijriPageController extends Controller
         ], fn ($l) => self::url($l, $year));
     }
 
+    /**
+     * Month pages repeat the same "about" text from one year to the next. Only
+     * the current and next Hijri years are indexed; other months stay
+     * reachable with noindex,follow and are left out of the sitemap.
+     */
+    public function isMonthIndexable(int $year): bool
+    {
+        $current = $this->hijri->fromGregorian(CarbonImmutable::now('UTC'))['year'];
+
+        return $year >= $current && $year <= $current + 1;
+    }
+
     public function month(Request $request): Response
     {
         $locale = $this->locale($request);
@@ -103,7 +116,7 @@ class HijriPageController extends Controller
             'todayDate' => CarbonImmutable::now('UTC')->startOfDay(),
             'nextEvent' => collect(array_merge($this->hijri->events($year), $this->hijri->events($year + 1)))
                 ->first(fn ($e) => $e['date']->gt(end($days)['date'])),
-        ], fn ($l) => self::url($l, $year, $month));
+        ], fn ($l) => self::url($l, $year, $month), 86400, $this->isMonthIndexable($year));
     }
 
     /** Data for the interactive calendar: countries, usual offsets and labels. */
@@ -170,17 +183,23 @@ class HijriPageController extends Controller
         return $locale;
     }
 
-    private function render(string $view, string $locale, array $data, callable $urlFor, int $ttl = 86400): Response
+    private function render(string $view, string $locale, array $data, callable $urlFor, int $ttl = 86400, bool $indexable = true): Response
     {
         $alternates = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $l) => [
             $settings['language_tag'] => $urlFor($l),
         ])->all();
+        if (! $indexable) {
+            // A noindex page must not expire on the new Hijri year without being re-rendered.
+            $ttl = min($ttl, 3600);
+        }
 
         return response()->view($view, $data + [
             'locale' => $locale,
             'localeConfig' => config("prayer_pages.locales.$locale"),
             'canonical' => $urlFor($locale),
             'alternates' => $alternates,
+            'robots' => $indexable ? PrayerIndexPolicy::INDEX : PrayerIndexPolicy::NOINDEX,
+            'hreflang' => $indexable ? $alternates : [],
             'worldUrl' => $this->catalog->url($locale),
             'hubUrl' => self::url($locale),
             'pages' => $this,

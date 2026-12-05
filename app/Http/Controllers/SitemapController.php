@@ -83,6 +83,9 @@ class SitemapController extends Controller
                     'lastmod' => CarbonImmutable::now('UTC')->startOfDay()->toAtomString()];
                 foreach (range(config('hijri_pages.first_year'), config('hijri_pages.last_year')) as $year) {
                     $prayerPages[] = ['loc' => HijriPageController::url($locale, $year), 'changefreq' => 'monthly', 'priority' => '0.7', 'lastmod' => null];
+                    if (! app(HijriPageController::class)->isMonthIndexable($year)) {
+                        continue;
+                    }
                     foreach (range(1, 12) as $month) {
                         $prayerPages[] = ['loc' => HijriPageController::url($locale, $year, $month), 'changefreq' => 'monthly', 'priority' => '0.6', 'lastmod' => null];
                     }

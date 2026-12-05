@@ -77,4 +77,31 @@ class PrayerIndexPolicyTest extends TestCase
         $this->assertStringContainsString('Qibla et jeûne à Safi', $html);
         $this->assertStringNotContainsString('prayer_pages.', $html);
     }
+
+    public function test_only_current_and_next_hijri_year_months_are_indexed(): void
+    {
+        \Carbon\CarbonImmutable::setTestNow(\Carbon\CarbonImmutable::parse('2026-12-06 12:00:00', 'UTC')); // 1448 AH
+        try {
+            $current = \App\Http\Controllers\HijriPageController::url('fr', 1448, 9);
+            $next = \App\Http\Controllers\HijriPageController::url('fr', 1449, 9);
+            $old = \App\Http\Controllers\HijriPageController::url('fr', 1446, 9);
+            foreach ([$current, $next] as $url) {
+                $this->get(parse_url($url, PHP_URL_PATH))->assertOk()
+                    ->assertSee('content="index,follow,max-image-preview:large"', false)
+                    ->assertSee('rel="alternate" hreflang="x-default"', false);
+            }
+            $this->get(parse_url($old, PHP_URL_PATH))->assertOk()
+                ->assertSee('content="noindex,follow"', false)
+                ->assertDontSee('rel="alternate" hreflang', false);
+            $this->get(parse_url(\App\Http\Controllers\HijriPageController::url('fr', 1446), PHP_URL_PATH))->assertOk()
+                ->assertSee('content="index,follow,max-image-preview:large"', false);
+
+            $sitemap = $this->get('/sitemap.xml')->assertOk()->getContent();
+            $this->assertStringContainsString('<loc>'.$current.'</loc>', $sitemap);
+            $this->assertStringContainsString('<loc>'.$next.'</loc>', $sitemap);
+            $this->assertStringNotContainsString('<loc>'.$old.'</loc>', $sitemap);
+        } finally {
+            \Carbon\CarbonImmutable::setTestNow();
+        }
+    }
 }
