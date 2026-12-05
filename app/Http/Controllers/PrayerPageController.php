@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Prayer\PrayerCityInsights;
+use App\Services\Prayer\PrayerIndexPolicy;
 use App\Services\Prayer\PrayerPageCatalog;
 use App\Services\Prayer\PrayerPageService;
 use Carbon\CarbonImmutable;
@@ -10,7 +12,7 @@ use Illuminate\Http\Response;
 
 class PrayerPageController extends Controller
 {
-    public function index(Request $request, PrayerPageCatalog $catalog, PrayerPageService $service): Response
+    public function index(Request $request, PrayerPageCatalog $catalog, PrayerPageService $service, PrayerIndexPolicy $policy): Response
     {
         [$locale, $localeConfig] = $this->localeContext($request);
         $code = $this->countryCode($request, $catalog, $locale);
@@ -33,6 +35,8 @@ class PrayerPageController extends Controller
         $canonical = $catalog->url($locale, $code);
         $worldUrl = $catalog->url($locale);
         $alternates = $this->alternates($catalog, $code);
+        $robots = $policy->robots($locale, $code);
+        $hreflang = $policy->hreflang($locale, $code);
         $cityCount = $countries->sum(fn ($country) => count($country['cities']));
         $countryOverview = [];
         $ttl = 3600;
@@ -56,11 +60,11 @@ class PrayerPageController extends Controller
 
         return $this->publicResponse('prayer_pages.index', compact(
             'locale', 'localeConfig', 'country', 'countryName', 'countries', 'cities',
-            'canonical', 'worldUrl', 'alternates', 'cityCount', 'countryOverview'
+            'canonical', 'worldUrl', 'alternates', 'robots', 'hreflang', 'cityCount', 'countryOverview'
         ), $ttl);
     }
 
-    public function show(Request $request, PrayerPageService $service, PrayerPageCatalog $catalog): Response
+    public function show(Request $request, PrayerPageService $service, PrayerPageCatalog $catalog, PrayerIndexPolicy $policy, PrayerCityInsights $insightsService): Response
     {
         [$locale, $localeConfig] = $this->localeContext($request);
         $code = $this->countryCode($request, $catalog, $locale);
@@ -76,11 +80,14 @@ class PrayerPageController extends Controller
         $nextPrayer = $service->nextPrayer($today, $schedule[2], $now, $schedule[0]);
         $weeklySchedule = array_slice($schedule, 1, 7);
         $monthlySchedule = $service->schedule($code.'/'.$city, $cityConfig, $now->startOfMonth(), $now->daysInMonth);
+        $insights = $insightsService->build($cityConfig, $today, $weeklySchedule, $monthlySchedule);
         $nearbyCities = array_map(fn ($nearby) => $nearby + [
             'url' => $catalog->url($locale, $code, $nearby['slug']),
         ], $service->nearestCities($city, $cities));
         $canonical = $catalog->url($locale, $code, $city);
         $alternates = $this->alternates($catalog, $code, $city);
+        $robots = $policy->robots($locale, $code, $city);
+        $hreflang = $policy->hreflang($locale, $code, $city);
         $cityName = $cityConfig['names'][$locale];
         $countryName = $catalog->countries()[$code]['names'][$locale];
         $countryUrl = $catalog->url($locale, $code);
@@ -99,7 +106,7 @@ class PrayerPageController extends Controller
         return $this->publicResponse('prayer_pages.show', compact(
             'locale', 'localeConfig', 'cityConfig', 'cityName', 'countryName', 'countryUrl', 'worldUrl',
             'timezone', 'today', 'nextPrayer', 'weeklySchedule', 'monthlySchedule', 'nearbyCities',
-            'canonical', 'alternates', 'methodText', 'seoTitle', 'seoDescription'
+            'canonical', 'alternates', 'robots', 'hreflang', 'insights', 'methodText', 'seoTitle', 'seoDescription'
         ), $ttl);
     }
 

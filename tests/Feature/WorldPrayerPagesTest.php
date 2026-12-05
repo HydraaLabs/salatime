@@ -105,8 +105,13 @@ class WorldPrayerPagesTest extends TestCase
         $catalog = app(PrayerPageCatalog::class);
         $url = $catalog->url('fr', 'FR', 'paris-2988507');
         $response = $this->get($url)->assertOk();
+        // hreflang links only the versions Google may index (PrayerIndexPolicy: France en/fr).
+        $policy = app(\App\Services\Prayer\PrayerIndexPolicy::class);
         foreach (config('prayer_pages.locales') as $locale => $settings) {
-            $response->assertSee('hreflang="'.$settings['language_tag'].'" href="'.$catalog->url($locale, 'FR', 'paris-2988507').'"', false);
+            $link = 'rel="alternate" hreflang="'.$settings['language_tag'].'" href="'.$catalog->url($locale, 'FR', 'paris-2988507').'"';
+            $policy->isIndexable($locale, 'FR', 'paris-2988507')
+                ? $response->assertSee($link, false)
+                : $response->assertDontSee($link, false);
         }
         preg_match('/<script type="application\/ld\+json">(.*?)<\/script>/s', $response->getContent(), $matches);
         $graph = json_decode($matches[1], true, 512, JSON_THROW_ON_ERROR)['@graph'];
@@ -119,9 +124,10 @@ class WorldPrayerPagesTest extends TestCase
         $this->get('/fr/horaires-priere/maroc/paris-2988507')->assertNotFound();
     }
 
-    public function test_sitemap_has_all_canonical_pages_once_and_local_dates(): void
+    public function test_sitemap_has_every_indexable_page_once_and_no_other_prayer_page(): void
     {
         $catalog = app(PrayerPageCatalog::class);
+        $policy = app(\App\Services\Prayer\PrayerIndexPolicy::class);
         $response = $this->get('/sitemap.xml')->assertOk();
         $xml = simplexml_load_string($response->getContent());
         $this->assertNotFalse($xml);
@@ -131,9 +137,13 @@ class WorldPrayerPagesTest extends TestCase
         foreach (config('prayer_pages.locales') as $locale => $settings) {
             $this->assertArrayHasKey($catalog->url($locale), $urlSet);
             foreach ($catalog->countries() as $code => $country) {
-                $this->assertArrayHasKey($catalog->url($locale, $code), $urlSet);
+                $this->assertSame($policy->isIndexable($locale, $code), isset($urlSet[$catalog->url($locale, $code)]));
                 foreach ($country['cities'] as $slug => $city) {
-                    $this->assertArrayHasKey($catalog->url($locale, $code, $slug), $urlSet);
+                    $this->assertSame(
+                        $policy->isIndexable($locale, $code, $slug),
+                        isset($urlSet[$catalog->url($locale, $code, $slug)]),
+                        $catalog->url($locale, $code, $slug)
+                    );
                 }
             }
         }

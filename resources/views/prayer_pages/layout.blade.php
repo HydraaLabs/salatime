@@ -6,13 +6,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>@yield('title')</title>
     <meta name="description" content="@yield('description')">
-    <meta name="robots" content="index,follow,max-image-preview:large">
+    <meta name="robots" content="{{ $robots ?? 'index,follow,max-image-preview:large' }}">
     <meta name="theme-color" content="{{ config('brand.primary') }}">
     <link rel="canonical" href="{{ $canonical }}">
-    @foreach($alternates as $language => $url)
+    @foreach(($hreflangLinks = $hreflang ?? $alternates) as $language => $url)
     <link rel="alternate" hreflang="{{ $language }}" href="{{ $url }}">
     @endforeach
-    <link rel="alternate" hreflang="x-default" href="{{ $alternates['en'] }}">
+    @if(isset($hreflangLinks['en']))
+    <link rel="alternate" hreflang="x-default" href="{{ $hreflangLinks['en'] }}">
+    @endif
 
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="SalaTime">

@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Services\Prayer\PrayerIndexPolicy;
 use App\Services\Prayer\PrayerPageCatalog;
 use Carbon\CarbonImmutable;
 use Illuminate\Support\Facades\Http;
@@ -56,9 +57,14 @@ class PrayerPageAvailabilityTest extends TestCase
             $response->assertSee('<link rel="canonical" href="'.$url.'">', false)
                 ->assertSee('<html lang="'.$settings['language_tag'].'" dir="'.($locale === 'ar' ? 'rtl' : 'ltr').'">', false)
                 ->assertDontSee('prayer_pages.');
-            foreach ($locales as $alternate => $alternateSettings) {
-                $response->assertSee('hreflang="'.$alternateSettings['language_tag'].'" href="'.$catalog->url($alternate, 'EC', 'cuenca-3658666').'"', false);
+            // Every language stays reachable from the switcher; hreflang only links indexable versions.
+            foreach (array_keys($locales) as $alternate) {
+                $response->assertSee('href="'.$catalog->url($alternate, 'EC', 'cuenca-3658666').'"', false);
             }
+            $this->assertSame(
+                app(PrayerIndexPolicy::class)->hreflang($locale, 'EC', 'cuenca-3658666'),
+                $response->viewData('hreflang')
+            );
             $times = $response->viewData('today')['times'];
             $this->assertCount(6, $times);
             foreach ($times as $prayer => $time) {

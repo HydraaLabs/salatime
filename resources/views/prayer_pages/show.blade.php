@@ -19,10 +19,17 @@
             'isha' => $today['times']['Isha'],
         ])
         : __('prayer_pages.faq_1_a');
+    $compassName = __('prayer_pages.compass.'.$insights['qibla_compass']);
+    $qiblaParams = ['city' => $cityName, 'bearing' => $insights['qibla_bearing'], 'compass' => $compassName,
+        'distance' => $insights['kaaba_distance']];
     $faqs = [
         [
             'question' => __('prayer_pages.faq_1_q', ['city' => $cityName]),
             'answer' => $faqTodayAnswer,
+        ],
+        [
+            'question' => __('prayer_pages.faq_qibla_q', ['city' => $cityName]),
+            'answer' => __('prayer_pages.faq_qibla_a', $qiblaParams),
         ],
         [
             'question' => __('prayer_pages.faq_2_q'),
@@ -33,6 +40,20 @@
             'answer' => __('prayer_pages.faq_3_a'),
         ],
     ];
+    if ($insights['friday']) {
+        $faqs[] = [
+            'question' => __('prayer_pages.faq_friday_q', ['city' => $cityName]),
+            'answer' => __('prayer_pages.faq_friday_a', ['city' => $cityName, 'time' => $insights['friday']['dhuhr'],
+                'date' => $insights['friday']['date']->locale($locale)->isoFormat('dddd D MMMM')]),
+        ];
+    }
+    if ($insights['fasting']) {
+        $faqs[] = [
+            'question' => __('prayer_pages.faq_fasting_q', ['city' => $cityName]),
+            'answer' => __('prayer_pages.faq_fasting_a', ['city' => $cityName] + $insights['fasting']
+                + ['fajr' => $today['times']['Fajr'], 'maghrib' => $today['times']['Maghrib']]),
+        ];
+    }
     $pageSchema = [
         '@context' => 'https://schema.org',
         '@graph' => [
@@ -179,6 +200,20 @@
                 <h2>{{ $cityName }}, {{ $countryName }}</h2>
                 <p>{{ number_format($cityConfig['latitude'], 4) }}, {{ number_format($cityConfig['longitude'], 4) }}<br><bdi>{{ $timezone }}</bdi><br>{{ __('prayer_pages.updated_daily') }}</p>
             </aside>
+        </div>
+    </section>
+
+    <section class="section" style="padding-top: 0">
+        <div class="container">
+            <article class="surface info-card">
+                <h2>{{ __('prayer_pages.insights_heading', ['city' => $cityName]) }}</h2>
+                <p>{{ __('prayer_pages.qibla_text', $qiblaParams) }}</p>
+                @if($insights['fasting'])<p>{{ __('prayer_pages.fasting_text', ['city' => $cityName] + $insights['fasting']) }}</p>@endif
+                @if($insights['month'])<p>{{ __('prayer_pages.month_text', ['city' => $cityName,
+                    'month' => $today['date']->locale($locale)->isoFormat('MMMM'),
+                    'fajr_first' => $insights['month']['fajr_first'], 'fajr_last' => $insights['month']['fajr_last'],
+                    'maghrib_first' => $insights['month']['maghrib_first'], 'maghrib_last' => $insights['month']['maghrib_last']]) }}</p>@endif
+            </article>
         </div>
     </section>
 

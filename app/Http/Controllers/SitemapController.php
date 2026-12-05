@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Controllers\HijriPageController;
 use App\Models\BlogPost;
+use App\Services\Prayer\PrayerIndexPolicy;
 use App\Services\Prayer\PrayerPageCatalog;
 use Carbon\CarbonImmutable;
 use Illuminate\Http\Response;
@@ -12,7 +13,7 @@ use Illuminate\Support\Facades\Schema;
 
 class SitemapController extends Controller
 {
-    public function __invoke(PrayerPageCatalog $catalog): Response
+    public function __invoke(PrayerPageCatalog $catalog, PrayerIndexPolicy $policy): Response
     {
         $posts = collect();
 
@@ -32,13 +33,13 @@ class SitemapController extends Controller
             fn ($post) => $post->slug.':'.optional($post->updated_at ?? $post->published_at)->timestamp
                 .':'.$post->translations->map(fn ($t) => $t->locale.optional($t->updated_at)->timestamp)->implode(',')
         )->implode('|');
-        $cacheKey = 'sitemap:v4:'.hash('sha256', implode('|', [
+        $cacheKey = 'sitemap:v5:'.hash('sha256', implode('|', [
             config('seo.site_url'),
             CarbonImmutable::now('UTC')->format('Y-m-d-H'),
             $blogSignature,
         ]));
 
-        $xml = Cache::remember($cacheKey, now()->addHour(), function () use ($catalog, $posts) {
+        $xml = Cache::remember($cacheKey, now()->addHour(), function () use ($catalog, $policy, $posts) {
             $countries = $catalog->countries();
             $dateByTimezone = [];
             $prayerPages = [];
@@ -51,6 +52,10 @@ class SitemapController extends Controller
                     'lastmod' => null,
                 ];
                 foreach ($countries as $code => $country) {
+                    // Only indexable pages belong in the sitemap (see PrayerIndexPolicy).
+                    if (! $policy->isIndexable($locale, $code)) {
+                        continue;
+                    }
                     $prayerPages[] = [
                         'loc' => $catalog->url($locale, $code),
                         'changefreq' => 'monthly',
@@ -58,6 +63,9 @@ class SitemapController extends Controller
                         'lastmod' => null,
                     ];
                     foreach ($country['cities'] as $slug => $city) {
+                        if (! $policy->isIndexable($locale, $code, $slug)) {
+                            continue;
+                        }
                         $tz = $city['timezone'];
                         $dateByTimezone[$tz] ??= CarbonImmutable::now($tz)->startOfDay()->toAtomString();
                         $prayerPages[] = [

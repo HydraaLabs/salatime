@@ -53,7 +53,9 @@ class PublicLanguageNavigationTest extends TestCase
                 foreach ($links as $link) {
                     $this->assertSame($catalog->url($link->getAttribute('lang'), $country, $city), $link->getAttribute('href'));
                 }
-                $this->assertSame(7, $xpath->query('//head/link[@rel="alternate"]')->length);
+                // hreflang: the indexable versions plus x-default, or none on a noindex page.
+                $hreflang = app(\App\Services\Prayer\PrayerIndexPolicy::class)->hreflang($locale, $country, $city);
+                $this->assertSame($hreflang ? count($hreflang) + 1 : 0, $xpath->query('//head/link[@rel="alternate"]')->length);
             }
         }
     }
