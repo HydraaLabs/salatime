@@ -1,0 +1,1338 @@
+{
+ "generated_on": "2026-12-05",
+ "rules": "- English is indexable everywhere (x-default).\n- Other languages only where they are spoken (LANGUAGE_COUNTRIES). Search\n  Console showed impressions for pairs such as Spanish/Pakistan or\n  Bengali/Iraq, but at positions too low to bring visits.\n- A city is indexable when its country is an OIC member, or when the city had at\n  least CITY_MIN impressions in any language. All Moroccan cities stay indexed.",
+ "morocco_all_cities": true,
+ "country_locales": {
+  "MA": [
+   "en",
+   "ar",
+   "fr",
+   "es"
+  ],
+  "AD": [
+   "en"
+  ],
+  "AE": [
+   "en",
+   "ar",
+   "bn",
+   "hi"
+  ],
+  "AF": [
+   "en"
+  ],
+  "AG": [
+   "en"
+  ],
+  "AI": [
+   "en"
+  ],
+  "AL": [
+   "en"
+  ],
+  "AM": [
+   "en"
+  ],
+  "AO": [
+   "en"
+  ],
+  "AR": [
+   "en",
+   "es"
+  ],
+  "AS": [
+   "en"
+  ],
+  "AT": [
+   "en"
+  ],
+  "AU": [
+   "en"
+  ],
+  "AW": [
+   "en"
+  ],
+  "AX": [
+   "en"
+  ],
+  "AZ": [
+   "en"
+  ],
+  "BA": [
+   "en"
+  ],
+  "BB": [
+   "en"
+  ],
+  "BD": [
+   "en",
+   "bn"
+  ],
+  "BE": [
+   "en",
+   "fr"
+  ],
+  "BF": [
+   "en",
+   "fr"
+  ],
+  "BG": [
+   "en"
+  ],
+  "BH": [
+   "en",
+   "ar",
+   "bn",
+   "hi"
+  ],
+  "BI": [
+   "en",
+   "fr"
+  ],
+  "BJ": [
+   "en",
+   "fr"
+  ],
+  "BL": [
+   "en"
+  ],
+  "BM": [
+   "en"
+  ],
+  "BN": [
+   "en"
+  ],
+  "BO": [
+   "en",
+   "es"
+  ],
+  "BQ": [
+   "en"
+  ],
+  "BR": [
+   "en"
+  ],
+  "BS": [
+   "en"
+  ],
+  "BT": [
+   "en"
+  ],
+  "BW": [
+   "en"
+  ],
+  "BY": [
+   "en"
+  ],
+  "BZ": [
+   "en"
+  ],
+  "CA": [
+   "en",
+   "fr"
+  ],
+  "CC": [
+   "en"
+  ],
+  "CD": [
+   "en",
+   "fr"
+  ],
+  "CF": [
+   "en",
+   "fr"
+  ],
+  "CG": [
+   "en",
+   "fr"
+  ],
+  "CH": [
+   "en",
+   "fr"
+  ],
+  "CI": [
+   "en",
+   "fr"
+  ],
+  "CK": [
+   "en"
+  ],
+  "CL": [
+   "en",
+   "es"
+  ],
+  "CM": [
+   "en",
+   "fr"
+  ],
+  "CN": [
+   "en"
+  ],
+  "CO": [
+   "en",
+   "es"
+  ],
+  "CR": [
+   "en",
+   "es"
+  ],
+  "CU": [
+   "en",
+   "es"
+  ],
+  "CV": [
+   "en"
+  ],
+  "CW": [
+   "en"
+  ],
+  "CX": [
+   "en"
+  ],
+  "CY": [
+   "en"
+  ],
+  "CZ": [
+   "en"
+  ],
+  "DE": [
+   "en"
+  ],
+  "DJ": [
+   "en",
+   "ar",
+   "fr"
+  ],
+  "DK": [
+   "en"
+  ],
+  "DM": [
+   "en"
+  ],
+  "DO": [
+   "en",
+   "es"
+  ],
+  "DZ": [
+   "en",
+   "ar",
+   "fr"
+  ],
+  "EC": [
+   "en",
+   "es"
+  ],
+  "EE": [
+   "en"
+  ],
+  "EG": [
+   "en",
+   "ar"
+  ],
+  "ER": [
+   "en"
+  ],
+  "ES": [
+   "en",
+   "es"
+  ],
+  "ET": [
+   "en"
+  ],
+  "FI": [
+   "en"
+  ],
+  "FJ": [
+   "en"
+  ],
+  "FK": [
+   "en"
+  ],
+  "FM": [
+   "en"
+  ],
+  "FO": [
+   "en"
+  ],
+  "FR": [
+   "en",
+   "fr"
+  ],
+  "GA": [
+   "en",
+   "fr"
+  ],
+  "GB": [
+   "en"
+  ],
+  "GD": [
+   "en"
+  ],
+  "GE": [
+   "en"
+  ],
+  "GF": [
+   "en"
+  ],
+  "GG": [
+   "en"
+  ],
+  "GH": [
+   "en"
+  ],
+  "GI": [
+   "en"
+  ],
+  "GL": [
+   "en"
+  ],
+  "GM": [
+   "en"
+  ],
+  "GN": [
+   "en",
+   "fr"
+  ],
+  "GP": [
+   "en"
+  ],
+  "GQ": [
+   "en",
+   "es"
+  ],
+  "GR": [
+   "en"
+  ],
+  "GS": [
+   "en"
+  ],
+  "GT": [
+   "en",
+   "es"
+  ],
+  "GU": [
+   "en"
+  ],
+  "GW": [
+   "en"
+  ],
+  "GY": [
+   "en"
+  ],
+  "HK": [
+   "en"
+  ],
+  "HN": [
+   "en",
+   "es"
+  ],
+  "HR": [
+   "en"
+  ],
+  "HT": [
+   "en",
+   "fr"
+  ],
+  "HU": [
+   "en"
+  ],
+  "ID": [
+   "en"
+  ],
+  "IE": [
+   "en"
+  ],
+  "IL": [
+   "en"
+  ],
+  "IM": [
+   "en"
+  ],
+  "IN": [
+   "en",
+   "bn",
+   "hi"
+  ],
+  "IQ": [
+   "en",
+   "ar"
+  ],
+  "IR": [
+   "en"
+  ],
+  "IS": [
+   "en"
+  ],
+  "IT": [
+   "en"
+  ],
+  "JE": [
+   "en"
+  ],
+  "JM": [
+   "en"
+  ],
+  "JO": [
+   "en",
+   "ar"
+  ],
+  "JP": [
+   "en"
+  ],
+  "KE": [
+   "en"
+  ],
+  "KG": [
+   "en"
+  ],
+  "KH": [
+   "en"
+  ],
+  "KI": [
+   "en"
+  ],
+  "KM": [
+   "en",
+   "ar",
+   "fr"
+  ],
+  "KN": [
+   "en"
+  ],
+  "KP": [
+   "en"
+  ],
+  "KR": [
+   "en"
+  ],
+  "KW": [
+   "en",
+   "ar",
+   "bn",
+   "hi"
+  ],
+  "KY": [
+   "en"
+  ],
+  "KZ": [
+   "en"
+  ],
+  "LA": [
+   "en"
+  ],
+  "LB": [
+   "en",
+   "ar",
+   "fr"
+  ],
+  "LC": [
+   "en"
+  ],
+  "LI": [
+   "en"
+  ],
+  "LK": [
+   "en"
+  ],
+  "LR": [
+   "en"
+  ],
+  "LS": [
+   "en"
+  ],
+  "LT": [
+   "en"
+  ],
+  "LU": [
+   "en",
+   "fr"
+  ],
+  "LV": [
+   "en"
+  ],
+  "LY": [
+   "en",
+   "ar"
+  ],
+  "MC": [
+   "en",
+   "fr"
+  ],
+  "MD": [
+   "en"
+  ],
+  "ME": [
+   "en"
+  ],
+  "MF": [
+   "en"
+  ],
+  "MG": [
+   "en",
+   "fr"
+  ],
+  "MH": [
+   "en"
+  ],
+  "MK": [
+   "en"
+  ],
+  "ML": [
+   "en",
+   "fr"
+  ],
+  "MM": [
+   "en"
+  ],
+  "MN": [
+   "en"
+  ],
+  "MO": [
+   "en"
+  ],
+  "MP": [
+   "en"
+  ],
+  "MQ": [
+   "en"
+  ],
+  "MR": [
+   "en",
+   "ar",
+   "fr"
+  ],
+  "MS": [
+   "en"
+  ],
+  "MT": [
+   "en"
+  ],
+  "MU": [
+   "en"
+  ],
+  "MV": [
+   "en"
+  ],
+  "MW": [
+   "en"
+  ],
+  "MX": [
+   "en",
+   "es"
+  ],
+  "MY": [
+   "en"
+  ],
+  "MZ": [
+   "en"
+  ],
+  "NA": [
+   "en"
+  ],
+  "NC": [
+   "en"
+  ],
+  "NE": [
+   "en",
+   "fr"
+  ],
+  "NF": [
+   "en"
+  ],
+  "NG": [
+   "en"
+  ],
+  "NI": [
+   "en",
+   "es"
+  ],
+  "NL": [
+   "en"
+  ],
+  "NO": [
+   "en"
+  ],
+  "NP": [
+   "en",
+   "hi"
+  ],
+  "NR": [
+   "en"
+  ],
+  "NU": [
+   "en"
+  ],
+  "NZ": [
+   "en"
+  ],
+  "OM": [
+   "en",
+   "ar",
+   "bn",
+   "hi"
+  ],
+  "PA": [
+   "en",
+   "es"
+  ],
+  "PE": [
+   "en",
+   "es"
+  ],
+  "PF": [
+   "en"
+  ],
+  "PG": [
+   "en"
+  ],
+  "PH": [
+   "en"
+  ],
+  "PK": [
+   "en"
+  ],
+  "PL": [
+   "en"
+  ],
+  "PM": [
+   "en"
+  ],
+  "PN": [
+   "en"
+  ],
+  "PR": [
+   "en",
+   "es"
+  ],
+  "PT": [
+   "en"
+  ],
+  "PW": [
+   "en"
+  ],
+  "PY": [
+   "en",
+   "es"
+  ],
+  "QA": [
+   "en",
+   "ar",
+   "bn",
+   "hi"
+  ],
+  "RE": [
+   "en"
+  ],
+  "RO": [
+   "en"
+  ],
+  "RS": [
+   "en"
+  ],
+  "RU": [
+   "en"
+  ],
+  "RW": [
+   "en",
+   "fr"
+  ],
+  "SA": [
+   "en",
+   "ar",
+   "bn",
+   "hi"
+  ],
+  "SB": [
+   "en"
+  ],
+  "SC": [
+   "en",
+   "fr"
+  ],
+  "SD": [
+   "en",
+   "ar"
+  ],
+  "SE": [
+   "en"
+  ],
+  "SG": [
+   "en"
+  ],
+  "SH": [
+   "en"
+  ],
+  "SI": [
+   "en"
+  ],
+  "SJ": [
+   "en"
+  ],
+  "SK": [
+   "en"
+  ],
+  "SL": [
+   "en"
+  ],
+  "SM": [
+   "en"
+  ],
+  "SN": [
+   "en",
+   "fr"
+  ],
+  "SO": [
+   "en",
+   "ar"
+  ],
+  "SR": [
+   "en"
+  ],
+  "SS": [
+   "en"
+  ],
+  "ST": [
+   "en"
+  ],
+  "SV": [
+   "en",
+   "es"
+  ],
+  "SX": [
+   "en"
+  ],
+  "SY": [
+   "en",
+   "ar"
+  ],
+  "SZ": [
+   "en"
+  ],
+  "TC": [
+   "en"
+  ],
+  "TD": [
+   "en",
+   "ar",
+   "fr"
+  ],
+  "TF": [
+   "en"
+  ],
+  "TG": [
+   "en",
+   "fr"
+  ],
+  "TH": [
+   "en"
+  ],
+  "TJ": [
+   "en"
+  ],
+  "TL": [
+   "en"
+  ],
+  "TM": [
+   "en"
+  ],
+  "TN": [
+   "en",
+   "ar",
+   "fr"
+  ],
+  "TO": [
+   "en"
+  ],
+  "TR": [
+   "en"
+  ],
+  "TT": [
+   "en"
+  ],
+  "TV": [
+   "en"
+  ],
+  "TW": [
+   "en"
+  ],
+  "TZ": [
+   "en"
+  ],
+  "UA": [
+   "en"
+  ],
+  "UG": [
+   "en"
+  ],
+  "US": [
+   "en",
+   "es"
+  ],
+  "UY": [
+   "en",
+   "es"
+  ],
+  "UZ": [
+   "en"
+  ],
+  "VA": [
+   "en"
+  ],
+  "VC": [
+   "en"
+  ],
+  "VE": [
+   "en",
+   "es"
+  ],
+  "VG": [
+   "en"
+  ],
+  "VI": [
+   "en"
+  ],
+  "VN": [
+   "en"
+  ],
+  "VU": [
+   "en"
+  ],
+  "WF": [
+   "en"
+  ],
+  "WS": [
+   "en"
+  ],
+  "XK": [
+   "en"
+  ],
+  "YE": [
+   "en",
+   "ar"
+  ],
+  "YT": [
+   "en"
+  ],
+  "ZA": [
+   "en"
+  ],
+  "ZM": [
+   "en"
+  ],
+  "ZW": [
+   "en"
+  ]
+ },
+ "cities": [
+  "AE/abu-dhabi-292968",
+  "AE/al-ain-city-292913",
+  "AE/dubai-292223",
+  "AE/sharjah-292672",
+  "AF/herat-1140026",
+  "AF/kabul-1138958",
+  "AF/kandahar-1138336",
+  "AF/mazar-e-sharif-1133616",
+  "AL/tirana-3183875",
+  "AM/yerevan-616052",
+  "AO/viana-2236500",
+  "AR/buenos-aires-3435910",
+  "AR/cordoba-3860259",
+  "AR/mar-del-plata-3430863",
+  "AR/salta-3838233",
+  "AT/vienna-2761369",
+  "AU/adelaide-2078025",
+  "AU/brisbane-2174003",
+  "AU/canberra-2172517",
+  "AU/gold-coast-2165087",
+  "AU/melbourne-2158177",
+  "AU/newcastle-2155472",
+  "AU/perth-2063523",
+  "AZ/baku-587084",
+  "BA/sarajevo-3191281",
+  "BD/chattogram-1205733",
+  "BD/comilla-1185186",
+  "BD/dhaka-1185241",
+  "BD/gazipur-1200109",
+  "BD/khulna-1336135",
+  "BD/mohammadpur-1194041",
+  "BD/rajshahi-1185128",
+  "BD/rangpur-1185188",
+  "BE/antwerp-2803138",
+  "BE/brussels-2800866",
+  "BF/bobo-dioulasso-2362344",
+  "BF/ouagadougou-2357048",
+  "BG/sofia-727011",
+  "BH/manama-290340",
+  "BI/bujumbura-425378",
+  "BJ/cotonou-2394819",
+  "BJ/porto-novo-2392087",
+  "BN/bandar-seri-begawan-1820906",
+  "BO/cochabamba-3919968",
+  "BO/la-paz-3911925",
+  "BO/santa-cruz-de-la-sierra-3904906",
+  "BR/curitiba-3464975",
+  "BR/feira-de-santana-3463478",
+  "BR/fortaleza-3399415",
+  "BR/juiz-de-fora-3459505",
+  "BR/londrina-3458449",
+  "BR/natal-3394023",
+  "BR/porto-alegre-3452925",
+  "BR/porto-velho-3662762",
+  "BR/rio-de-janeiro-3451190",
+  "BR/sao-jose-dos-campos-3448636",
+  "BR/sao-paulo-3448439",
+  "BS/nassau-3571824",
+  "BW/gaborone-933773",
+  "CA/calgary-5913490",
+  "CA/edmonton-5946768",
+  "CA/ottawa-6094817",
+  "CA/quebec-6325494",
+  "CA/surrey-6159905",
+  "CA/toronto-6167865",
+  "CA/winnipeg-6183235",
+  "CD/kinshasa-2314302",
+  "CD/kisangani-212730",
+  "CF/bangui-2389853",
+  "CH/bern-2661552",
+  "CI/abidjan-2293538",
+  "CI/abobo-2293521",
+  "CI/bouake-2290956",
+  "CI/yamoussoukro-2279755",
+  "CL/santiago-3871336",
+  "CM/douala-2232593",
+  "CM/yaounde-2220957",
+  "CN/bazhong-11995100",
+  "CN/beijing-1816670",
+  "CN/bengbu-1816440",
+  "CN/chengtangcun-1793036",
+  "CN/guangzhou-1809858",
+  "CN/hefei-1808722",
+  "CN/kunming-1804651",
+  "CN/kunshan-1785623",
+  "CN/taicang-1793703",
+  "CN/tianjin-1792947",
+  "CN/yiwu-1814870",
+  "CO/barranquilla-3689147",
+  "CO/cali-3687925",
+  "CO/cartagena-3687238",
+  "CO/cucuta-3685533",
+  "CO/medellin-3674962",
+  "CZ/prague-3067696",
+  "DE/berlin-2950159",
+  "DE/dortmund-2935517",
+  "DE/dresden-2935022",
+  "DE/duesseldorf-2934246",
+  "DE/essen-2928810",
+  "DE/frankfurt-am-main-2925533",
+  "DE/hamburg-2911298",
+  "DE/hannover-2910831",
+  "DE/leipzig-2879139",
+  "DE/munich-2867714",
+  "DE/stuttgart-2825297",
+  "DJ/balbala-7648070",
+  "DJ/djibouti-223817",
+  "DO/santiago-de-los-caballeros-3492914",
+  "DO/santo-domingo-3492908",
+  "DZ/algiers-2507480",
+  "DZ/oran-2485926",
+  "EC/cuenca-3658666",
+  "EC/guayaquil-3657509",
+  "EC/quito-3652462",
+  "EE/tallinn-588409",
+  "EG/al-fayyum-361320",
+  "EG/al-mahallah-al-kubra-360829",
+  "EG/al-mansurah-360761",
+  "EG/alexandria-361058",
+  "EG/assiut-359783",
+  "EG/cairo-360630",
+  "EG/giza-360995",
+  "EG/port-said-358619",
+  "EG/shubra-al-khaymah-349076",
+  "EG/suez-359796",
+  "EG/tanta-347497",
+  "ES/barcelona-3128760",
+  "ES/madrid-3117735",
+  "ES/malaga-2514256",
+  "ES/sevilla-2510911",
+  "ES/valencia-2509954",
+  "ES/zaragoza-3104324",
+  "ET/addis-ababa-344979",
+  "FI/helsinki-658225",
+  "FR/paris-2988507",
+  "FR/toulouse-2972315",
+  "GA/libreville-2399697",
+  "GB/london-2643743",
+  "GB/manchester-2643123",
+  "GB/sheffield-2638077",
+  "GE/tbilisi-611717",
+  "GH/kumasi-2298890",
+  "GI/gibraltar-2411585",
+  "GM/banjul-2413876",
+  "GN/camayenne-2422488",
+  "GN/conakry-2422465",
+  "GR/athens-264371",
+  "GT/guatemala-city-3598132",
+  "GW/bissau-2374775",
+  "GY/georgetown-3378644",
+  "HN/san-pedro-sula-3601782",
+  "HN/tegucigalpa-3600949",
+  "HR/zagreb-3186886",
+  "HT/port-au-prince-3718426",
+  "ID/balikpapan-1650527",
+  "ID/bandar-lampung-1624917",
+  "ID/bandung-1650357",
+  "ID/banjarmasin-1650213",
+  "ID/batam-6295587",
+  "ID/bekasi-1649378",
+  "ID/bogor-1648473",
+  "ID/cimahi-1646448",
+  "ID/denpasar-1645528",
+  "ID/depok-1645524",
+  "ID/jakarta-1642911",
+  "ID/jambi-city-1642858",
+  "ID/jepara-1642548",
+  "ID/makassar-1622786",
+  "ID/malang-1636722",
+  "ID/medan-1214520",
+  "ID/padang-1633419",
+  "ID/palembang-1633070",
+  "ID/pekanbaru-1631761",
+  "ID/pontianak-1630789",
+  "ID/samarinda-1629001",
+  "ID/semarang-1627896",
+  "ID/serang-1627549",
+  "ID/situbondo-1626801",
+  "ID/south-tangerang-8581443",
+  "ID/surabaya-1625822",
+  "ID/surakarta-1625812",
+  "ID/tangerang-1625084",
+  "ID/tasikmalaya-1624647",
+  "IL/jerusalem-281184",
+  "IN/ajmer-1279159",
+  "IN/amravati-1278718",
+  "IN/asansol-1278314",
+  "IN/bengaluru-1277333",
+  "IN/bhopal-1275841",
+  "IN/borivli-1275248",
+  "IN/coimbatore-1273865",
+  "IN/cuttack-1273780",
+  "IN/durgapur-1272175",
+  "IN/ghaziabad-1271308",
+  "IN/guwahati-1271476",
+  "IN/howrah-1270396",
+  "IN/jalandhar-1268782",
+  "IN/jammu-1269321",
+  "IN/jamshedpur-1269300",
+  "IN/jodhpur-1268865",
+  "IN/kanpur-1267995",
+  "IN/kolkata-1275004",
+  "IN/kota-1266049",
+  "IN/lucknow-1264733",
+  "IN/new-delhi-1261481",
+  "IN/sholapur-1256436",
+  "IN/surat-1255364",
+  "IN/thiruvananthapuram-1254163",
+  "IQ/abu-ghurayb-100077",
+  "IQ/baghdad-98182",
+  "IQ/basrah-99532",
+  "IQ/erbil-95446",
+  "IQ/karbala-94824",
+  "IQ/kirkuk-94787",
+  "IQ/mosul-99072",
+  "IQ/nasiriyah-98854",
+  "IQ/sadr-city-7802746",
+  "IQ/sulaymaniyah-98463",
+  "IR/ahvaz-144448",
+  "IR/arak-143127",
+  "IR/hamadan-132144",
+  "IR/isfahan-418863",
+  "IR/karaj-128747",
+  "IR/kerman-128234",
+  "IR/kermanshah-128226",
+  "IR/mashhad-124665",
+  "IR/orumiyeh-121801",
+  "IR/qom-119208",
+  "IR/rasht-118743",
+  "IR/shiraz-115019",
+  "IR/tabriz-113646",
+  "IR/tehran-112931",
+  "IR/zahedan-1159301",
+  "IT/genoa-3176219",
+  "IT/milan-3173435",
+  "IT/naples-3172394",
+  "IT/rome-3169070",
+  "IT/turin-3165524",
+  "JM/kingston-3489854",
+  "JO/amman-250441",
+  "JO/irbid-248946",
+  "JO/zarqa-250090",
+  "JP/hiroshima-1862415",
+  "JP/kyoto-1857910",
+  "JP/okayama-1854383",
+  "JP/sagamihara-11611609",
+  "JP/saitama-6940394",
+  "JP/tokyo-1850147",
+  "KE/mombasa-186301",
+  "KE/nairobi-184745",
+  "KE/nakuru-184622",
+  "KG/bishkek-1528675",
+  "KM/moroni-921772",
+  "KR/busan-1838524",
+  "KR/daegu-1835329",
+  "KR/hwaseong-si-1843847",
+  "KR/kimhae-1842943",
+  "KR/seoul-1835848",
+  "KW/al-ahmadi-285839",
+  "KW/kuwait-city-285787",
+  "KZ/aktobe-610611",
+  "KZ/almaty-1526384",
+  "KZ/astana-1526273",
+  "KZ/shymkent-1518980",
+  "LB/beirut-276781",
+  "LK/colombo-1248991",
+  "LU/luxembourg-2960316",
+  "LY/benghazi-88319",
+  "LY/tripoli-2210247",
+  "ML/bamako-2460596",
+  "MM/mandalay-1311874",
+  "MM/nay-pyi-taw-6611854",
+  "MM/yangon-1298824",
+  "MN/ulan-bator-2028462",
+  "MO/macau-1821274",
+  "MP/saipan-7828758",
+  "MR/nouakchott-2377450",
+  "MU/port-louis-934154",
+  "MV/male-1282027",
+  "MX/ciudad-juarez-4013708",
+  "MX/ciudad-nezahualcoyotl-3530589",
+  "MX/cuautitlan-izcalli-3515807",
+  "MX/merida-3523349",
+  "MX/mexicali-3996069",
+  "MX/mexico-city-3530597",
+  "MX/monterrey-3995465",
+  "MX/naucalpan-de-juarez-3522790",
+  "MX/puebla-3521081",
+  "MX/victoria-de-durango-4011743",
+  "MY/bukit-rahman-putra-13118225",
+  "MY/ipoh-1734634",
+  "MY/iskandar-puteri-10063567",
+  "MY/johor-bahru-1732752",
+  "MY/kampung-baru-subang-1771023",
+  "MY/kampung-larkin-lama-1732724",
+  "MY/kota-bharu-1736376",
+  "MY/kota-damansara-12514556",
+  "MY/kota-kinabalu-1733432",
+  "MY/kota-kuala-muda-6847550",
+  "MY/kuala-lumpur-1735161",
+  "MY/kuantan-1735227",
+  "MY/malacca-1734759",
+  "MY/mukim-pulai-12750654",
+  "MY/pasir-gudang-1732722",
+  "MY/pelentong-1732747",
+  "MY/petaling-jaya-1735158",
+  "MY/selayang-baru-utara-7795834",
+  "MY/shah-alam-1732903",
+  "MY/sungai-petani-1735498",
+  "MZ/beira-1052373",
+  "MZ/maputo-1040652",
+  "MZ/matola-1039854",
+  "MZ/nampula-1033356",
+  "NA/windhoek-3352136",
+  "NE/niamey-2440485",
+  "NG/aba-2353151",
+  "NG/abeokuta-2352947",
+  "NG/abuja-2352778",
+  "NG/agege-2351943",
+  "NG/ajegunle-2566636",
+  "NG/akure-2350841",
+  "NG/bauchi-2347470",
+  "NG/benin-city-2347283",
+  "NG/calabar-2346229",
+  "NG/ebute-ikorodu-2344082",
+  "NG/enugu-2343279",
+  "NG/gombe-2340451",
+  "NG/ibadan-2339354",
+  "NG/ile-ife-2338900",
+  "NG/ilorin-2337639",
+  "NG/jos-2335953",
+  "NG/kaduna-2335727",
+  "NG/kano-2335204",
+  "NG/katsina-2334802",
+  "NG/lagos-2332459",
+  "NG/maiduguri-2331447",
+  "NG/onitsha-2326016",
+  "NG/osogbo-2325590",
+  "NG/owerri-2325330",
+  "NG/oyo-2325200",
+  "NG/port-harcourt-2324774",
+  "NG/saminaka-2324623",
+  "NG/sokoto-2322911",
+  "NG/warri-2319133",
+  "NG/zaria-2317765",
+  "NI/managua-3617763",
+  "NL/rotterdam-2747891",
+  "NO/oslo-3143244",
+  "NP/kathmandu-1283240",
+  "NP/pokhara-1282898",
+  "NZ/auckland-2193733",
+  "OM/muscat-287286",
+  "PE/arequipa-3947322",
+  "PE/chiclayo-3698350",
+  "PE/lima-3936456",
+  "PE/piura-3693528",
+  "PH/cebu-city-1717512",
+  "PH/davao-1715348",
+  "PH/general-santos-1713022",
+  "PH/las-pinas-1707174",
+  "PH/manila-1701668",
+  "PH/muntinlupa-1699076",
+  "PH/taguig-1684308",
+  "PH/valenzuela-1680102",
+  "PH/zamboanga-1679432",
+  "PK/arifwala-1184370",
+  "PK/bahawalpur-1183880",
+  "PK/bannu-1183460",
+  "PK/battagram-1183105",
+  "PK/chunian-1180942",
+  "PK/dera-ismail-khan-1180281",
+  "PK/faisalabad-1179400",
+  "PK/gujranwala-1177662",
+  "PK/gujrat-1177654",
+  "PK/hyderabad-1176734",
+  "PK/islamabad-1176615",
+  "PK/jalalpur-pirwala-1176358",
+  "PK/jhang-sadr-1175892",
+  "PK/karachi-1174872",
+  "PK/kasur-1174625",
+  "PK/lahore-1172451",
+  "PK/multan-1169825",
+  "PK/muzaffarabad-1169607",
+  "PK/okara-1168718",
+  "PK/peshawar-1168197",
+  "PK/quetta-1167528",
+  "PK/rahim-yar-khan-1167460",
+  "PK/rawalpindi-1166993",
+  "PK/sahiwal-1166547",
+  "PK/sahiwal-1166548",
+  "PK/sargodha-1166000",
+  "PK/shekhupura-1165221",
+  "PK/sialkot-1164909",
+  "PK/sukkur-1164408",
+  "PT/lisbon-2267057",
+  "QA/doha-290030",
+  "RO/bucharest-683506",
+  "RU/barnaul-1510853",
+  "RU/tomsk-1489425",
+  "SA/buraydah-107304",
+  "SA/dammam-110336",
+  "SA/ha-il-106281",
+  "SA/jeddah-105343",
+  "SA/madinah-109223",
+  "SA/makkah-104515",
+  "SA/najran-103630",
+  "SA/riyadh-108410",
+  "SA/sultanah-101760",
+  "SA/ta-if-107968",
+  "SA/tabuk-101628",
+  "SD/khartoum-379252",
+  "SD/khartoum-north-379251",
+  "SD/nyala-369004",
+  "SD/omdurman-365137",
+  "SE/gothenburg-2711537",
+  "SE/stockholm-2673730",
+  "SL/freetown-2409306",
+  "SN/dakar-2253354",
+  "SN/pikine-2246678",
+  "SN/touba-2244322",
+  "SO/borama-64021",
+  "SO/mogadishu-53654",
+  "SR/paramaribo-3383330",
+  "SV/san-salvador-3583361",
+  "SY/aleppo-170063",
+  "SY/ar-raqqah-172955",
+  "SY/damascus-170654",
+  "SY/homs-169577",
+  "SY/latakia-173576",
+  "TD/n-djamena-2427123",
+  "TG/lome-2365267",
+  "TH/bangkok-1609350",
+  "TJ/dushanbe-1221874",
+  "TM/ashgabat-162183",
+  "TN/tunis-2464470",
+  "TR/adana-325363",
+  "TR/ankara-323786",
+  "TR/antalya-323777",
+  "TR/bagcilar-751324",
+  "TR/bahcelievler-7627067",
+  "TR/bursa-750269",
+  "TR/cankaya-6955677",
+  "TR/diyarbakir-316541",
+  "TR/erzurum-315368",
+  "TR/esenler-747340",
+  "TR/esenyurt-747323",
+  "TR/eskisehir-315202",
+  "TR/gaziantep-314830",
+  "TR/istanbul-745044",
+  "TR/izmir-311046",
+  "TR/kayseri-308464",
+  "TR/konya-306571",
+  "TR/kuecuekcekmece-742394",
+  "TR/malatya-304922",
+  "TR/mersin-304531",
+  "TR/niluefer-10346824",
+  "TR/ueskuedar-738329",
+  "TR/umraniye-738377",
+  "TR/van-298117",
+  "TW/kaohsiung-1673820",
+  "TW/taichung-1668399",
+  "TW/taipei-1668341",
+  "TZ/dar-es-salaam-160263",
+  "UA/lviv-702550",
+  "UG/kampala-232422",
+  "UG/nansana-10943053",
+  "US/atlanta-4180439",
+  "US/austin-4671654",
+  "US/baltimore-4347778",
+  "US/boston-4930956",
+  "US/brooklyn-5110302",
+  "US/charlotte-4460243",
+  "US/dallas-4684888",
+  "US/denver-5419384",
+  "US/fort-worth-4691930",
+  "US/houston-4699066",
+  "US/indianapolis-4259418",
+  "US/jacksonville-4160021",
+  "US/los-angeles-5368361",
+  "US/manhattan-5125771",
+  "US/memphis-4641239",
+  "US/nashville-4644585",
+  "US/new-york-city-5128581",
+  "US/queens-5133273",
+  "US/sacramento-5389489",
+  "US/san-diego-5391811",
+  "US/san-francisco-5391959",
+  "US/tucson-5318313",
+  "UY/montevideo-3441575",
+  "UZ/andijon-1514588",
+  "UZ/namangan-1513157",
+  "UZ/samarkand-1216265",
+  "UZ/tashkent-1512569",
+  "VE/barquisimeto-3648522",
+  "VE/caracas-3646738",
+  "VE/ciudad-guayana-3645528",
+  "VE/maturin-3778045",
+  "VN/ho-chi-minh-city-1566083",
+  "WS/apia-4035413",
+  "YE/aden-415189",
+  "YE/al-hudaydah-79415",
+  "YE/ibb-74477",
+  "YE/mukalla-78754",
+  "YE/sanaa-71137",
+  "YE/taiz-70225",
+  "ZA/durban-1007311",
+  "ZA/johannesburg-993800",
+  "ZA/pretoria-964137",
+  "ZM/lusaka-909137",
+  "ZW/bulawayo-894701"
+ ]
+}

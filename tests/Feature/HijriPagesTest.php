@@ -73,12 +73,19 @@ class HijriPagesTest extends TestCase
         }
     }
 
-    public function test_sitemap_lists_every_hijri_page_once(): void
+    public function test_sitemap_lists_every_indexable_hijri_page_once(): void
     {
         $xml = $this->get('/sitemap.xml')->assertOk()->getContent();
         $years = config('hijri_pages.last_year') - config('hijri_pages.first_year') + 1;
         $gregorian = config('hijri_pages.last_gregorian_year') - config('hijri_pages.first_gregorian_year') + 1;
-        $expected = 6 * (1 + $years * 13 + $gregorian);
+        // Month pages only for the current and next Hijri years (HijriPageController::isMonthIndexable).
+        $pages = app(\App\Http\Controllers\HijriPageController::class);
+        $monthYears = count(array_filter(
+            range(config('hijri_pages.first_year'), config('hijri_pages.last_year')),
+            fn ($year) => $pages->isMonthIndexable($year)
+        ));
+        $this->assertSame(2, $monthYears);
+        $expected = 6 * (1 + $years + $monthYears * 12 + $gregorian);
         preg_match_all('~<loc>([^<]*(?:hijri-calendar|calendrier-hijri|calendario-hijri)[^<]*)</loc>~', $xml, $matches);
         $this->assertCount($expected, $matches[1]);
         $this->assertCount($expected, array_unique($matches[1]));

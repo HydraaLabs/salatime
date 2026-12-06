@@ -93,9 +93,11 @@ class SeoTest extends TestCase
         foreach (config('prayer_pages.locales') as $locale => $settings) {
             $prefix = '/'.trim($settings['prefix'], '/');
 
+            // Morocco is indexed in en/ar/fr/es only (PrayerIndexPolicy); other languages are noindex.
+            $indexable = app(\App\Services\Prayer\PrayerIndexPolicy::class)->isIndexable($locale, 'MA');
             $this->get($prefix)
                 ->assertOk()
-                ->assertSee('hreflang="x-default"', false);
+                ->assertSee($indexable ? 'hreflang="x-default"' : 'content="noindex,follow"', false);
 
             foreach (config('prayer_pages.cities') as $slug => $city) {
                 $this->get($prefix.'/'.$slug)
