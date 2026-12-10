@@ -20,6 +20,13 @@
         <changefreq>monthly</changefreq>
         <priority>0.4</priority>
     </url>
+    @foreach(array_keys(config('contact.slugs')) as $contactLocale)
+    <url>
+        <loc>{{ \App\Http\Controllers\ContactController::url($contactLocale) }}</loc>
+        <changefreq>yearly</changefreq>
+        <priority>0.3</priority>
+    </url>
+    @endforeach
     @foreach($prayerPages as $page)
     <url>
         <loc>{{ $page['loc'] }}</loc>

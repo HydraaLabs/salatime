@@ -1582,6 +1582,7 @@
                     <ul class="space-y-2 text-sm text-gray-400">
                         <li><a href="{{ url('privacy-policy') }}" class="hover:text-white transition-colors" data-i18n="footer.privacy">Privacy Policy</a></li>
                         <li><a href="{{ url('support') }}" class="hover:text-white transition-colors" data-i18n="footer.support">Support</a></li>
+                        <li><a data-contact-page href="{{ \App\Http\Controllers\ContactController::url('en') }}" class="hover:text-white transition-colors">Contact</a></li>
                     </ul>
                 </div>
             </div>
@@ -1601,6 +1602,8 @@
         const PRAYER_DIRECTORY = @json($PRAYER_DIRECTORY);
         @php($HIJRI_CALENDAR = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $code) => [$code => ['url' => route("hijri-pages.$code.index"), 'label' => __('hijri_pages.hub', [], $code)]]))
         const HIJRI_CALENDAR = @json($HIJRI_CALENDAR);
+        @php($CONTACT_PAGE = collect(config('contact.slugs'))->mapWithKeys(fn ($slug, $code) => [$code => ['url' => \App\Http\Controllers\ContactController::url($code), 'label' => __('contact.nav', [], $code)]]))
+        const CONTACT_PAGE = @json($CONTACT_PAGE);
         const SITE_MENU = @json($SITE_MENU);
         @php($SITE_HEADER = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $code) => [$code => ['tagline' => __('prayer_pages.brand_tagline', [], $code), 'apple' => config("blog.ui.$code.store_apple_kicker"), 'play' => config("blog.ui.$code.store_play_kicker")]]))
         const SITE_HEADER = @json($SITE_HEADER);
@@ -2087,6 +2090,11 @@
             document.querySelectorAll('[data-hijri-calendar]').forEach(link => {
                 link.href = HIJRI_CALENDAR[lang].url;
                 link.textContent = HIJRI_CALENDAR[lang].label;
+            });
+            document.querySelectorAll('[data-contact-page]').forEach(link => {
+                const page = CONTACT_PAGE[lang] || CONTACT_PAGE.en;
+                link.href = page.url;
+                link.textContent = page.label;
             });
             document.querySelectorAll('[data-popular-city]').forEach(link => {
                 const city = POPULAR_CITIES[parseInt(link.dataset.popularCity, 10)];

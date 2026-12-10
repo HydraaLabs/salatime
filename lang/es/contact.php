@@ -1,0 +1,30 @@
+<?php
+
+// Contact page (/contact, /{locale}/contact).
+return [
+    'nav' => 'Contacto',
+    'title' => 'Contactar con SalaTime – Preguntas, opiniones y soporte',
+    'description' => 'Contacta con el equipo de SalaTime: preguntas sobre la app de horarios de oración, errores, corrección de horarios de tu ciudad, sugerencias o colaboraciones.',
+    'heading' => 'Contáctanos',
+    'subtitle' => '¿Una pregunta, un error o una sugerencia? Escríbenos, leemos todos los mensajes.',
+    'intro' => 'Usa este formulario para hacer una pregunta sobre la app o el sitio de SalaTime, informar de un problema, proponer una corrección de los horarios de oración de tu ciudad o compartir una idea. Solemos responder en pocos días.',
+    'email_label' => 'O escríbenos directamente',
+    'name' => 'Tu nombre',
+    'email' => 'Tu correo electrónico',
+    'subject' => 'Asunto',
+    'subject_placeholder' => 'p. ej. Hora del Fajr incorrecta en mi ciudad',
+    'message' => 'Tu mensaje',
+    'message_hint' => 'Para una pregunta sobre horarios, indica tu ciudad, la fecha y el método de cálculo configurado en la app.',
+    'send' => 'Enviar el mensaje',
+    'privacy' => 'Tu nombre y tu correo solo se usan para responderte. Consulta nuestra :link.',
+    'privacy_link' => 'política de privacidad',
+    'sent' => 'Gracias, tu mensaje se ha enviado. Te responderemos por correo electrónico.',
+    'failed' => 'Lo sentimos, no se pudo enviar tu mensaje. Escríbenos directamente a :email.',
+    'invalid' => 'Revisa los campos indicados.',
+    'throttled' => 'Demasiados mensajes enviados. Inténtalo más tarde o escríbenos a :email.',
+    'noscript' => 'El formulario necesita JavaScript. Puedes escribirnos directamente a :email.',
+    'topics_heading' => 'Antes de escribir',
+    'topics' => 'Muchas respuestas ya están en nuestra página de :support y en nuestras :blog.',
+    'support' => 'soporte',
+    'blog' => 'guías',
+];

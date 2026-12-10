@@ -38,6 +38,7 @@ use App\Http\Controllers\SitemapController;
 use App\Http\Controllers\User\UserController;
 use App\Http\Controllers\User\UserInviteController;
 use App\Http\Controllers\View\ViewController;
+use App\Http\Controllers\ContactController;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Route;
 
@@ -131,6 +132,11 @@ Route::withoutMiddleware($statelessPublicMiddleware)->group(function () {
     Route::get('privacy-policy', [SupportController::class, 'privacyPolicy'])->name('privacy-policy');
     Route::get('terms-and-conditions', [SupportController::class, 'termsCondition'])->name('terms-and-conditions');
     Route::get('support', [SupportController::class, 'support'])->name('support');
+
+    foreach (config('contact.slugs') as $locale => $slug) {
+        Route::get($slug, [ContactController::class, 'show'])->defaults('locale', $locale)->name("contact.$locale");
+        Route::post($slug, [ContactController::class, 'send'])->defaults('locale', $locale)->name("contact.$locale.send");
+    }
 });
 
 Route::get('/admin', function () {

@@ -215,6 +215,7 @@
         <a href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale) }}">{{ $ui['blog'] }}</a>
         <a href="{{ url('privacy-policy') }}">{{ $ui['privacy'] }}</a>
         <a href="{{ url('terms-and-conditions') }}">{{ $ui['terms'] }}</a>
+        <a href="{{ \App\Http\Controllers\ContactController::url($locale) }}">{{ __('contact.nav', [], $locale) }}</a>
     </p>
     @include('shared.source-links')
 </footer>
