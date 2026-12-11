@@ -1,0 +1,117 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Http\Controllers\ContactController;
+use App\Mail\Contact\ContactMessageMail;
+use Illuminate\Support\Facades\Mail;
+use Illuminate\Support\Facades\RateLimiter;
+use Tests\TestCase;
+
+class ContactPageTest extends TestCase
+{
+    protected function setUp(): void
+    {
+        parent::setUp();
+        RateLimiter::clear('contact:'.sha1('127.0.0.1'));
+    }
+
+    private function validPost(array $override = []): array
+    {
+        return array_merge([
+            'name' => 'Amina',
+            'email' => 'amina@example.com',
+            'subject' => 'Fajr time',
+            'message' => 'The Fajr time in my city looks early by 10 minutes.',
+            'website' => '',
+            'token' => ContactController::token(time() - 10),
+        ], $override);
+    }
+
+    public function test_contact_page_exists_in_every_language_with_hreflang(): void
+    {
+        foreach (config('contact.slugs') as $locale => $slug) {
+            $response = $this->get('/'.$slug)->assertOk()
+                ->assertSee('<link rel="canonical" href="'.ContactController::url($locale).'">', false)
+                ->assertSee('name="robots" content="index,follow"', false)
+                ->assertSee('hreflang="x-default" href="'.ContactController::url('en').'"', false)
+                ->assertSee(__('contact.heading', [], $locale))
+                ->assertSee('contact@salatime.net')
+                ->assertSee('data-contact-form', false);
+            foreach (array_keys(config('contact.slugs')) as $alt) {
+                $response->assertSee('href="'.ContactController::url($alt).'"', false);
+            }
+        }
+    }
+
+    public function test_sitemap_lists_every_contact_page(): void
+    {
+        $response = $this->get('/sitemap.xml')->assertOk();
+        foreach (array_keys(config('contact.slugs')) as $locale) {
+            $response->assertSee('<loc>'.ContactController::url($locale).'</loc>', false);
+        }
+    }
+
+    public function test_valid_message_is_mailed_to_the_team_with_reply_to(): void
+    {
+        Mail::fake();
+
+        $this->post('/fr/contact', $this->validPost())
+            ->assertOk()
+            ->assertHeader('Cache-Control', 'no-store, private')
+            ->assertSee(__('contact.sent', [], 'fr'));
+
+        Mail::assertSent(ContactMessageMail::class, function (ContactMessageMail $mail) {
+            return $mail->hasTo('contact@salatime.net')
+                && $mail->hasReplyTo('amina@example.com')
+                && $mail->contact['locale'] === 'fr'
+                && str_contains($mail->render(), 'early by 10 minutes');
+        });
+    }
+
+    public function test_honeypot_forged_and_too_fast_tokens_deliver_nothing(): void
+    {
+        Mail::fake();
+
+        $this->post('/contact', $this->validPost(['website' => 'http://spam.example']))->assertOk();
+        $this->post('/contact', $this->validPost(['token' => '']))->assertOk();
+        $this->post('/contact', $this->validPost(['token' => time().'.'.str_repeat('a', 64)]))->assertOk();
+        $this->post('/contact', $this->validPost(['token' => ContactController::token(time())]))->assertOk();
+        $this->post('/contact', $this->validPost(['token' => ContactController::token(time() - 30 * 86400)]))->assertOk();
+
+        Mail::assertNothingSent();
+    }
+
+    public function test_invalid_fields_and_link_spam_are_refused(): void
+    {
+        Mail::fake();
+
+        $this->post('/contact', $this->validPost(['email' => 'not-an-email', 'message' => 'short']))
+            ->assertStatus(422)
+            ->assertSee('aria-invalid="true"', false)
+            ->assertSee('value="Amina"', false);
+
+        $this->post('/contact', $this->validPost(['message' => 'Buy http://a.example http://b.example http://c.example now']))
+            ->assertStatus(422);
+
+        Mail::assertNothingSent();
+    }
+
+    public function test_visitors_are_limited_per_hour(): void
+    {
+        Mail::fake();
+
+        for ($i = 0; $i < config('contact.per_hour'); $i++) {
+            $this->post('/contact', $this->validPost())->assertOk();
+        }
+        $this->post('/contact', $this->validPost())->assertStatus(429);
+
+        Mail::assertSent(ContactMessageMail::class, config('contact.per_hour'));
+    }
+
+    public function test_footers_link_to_the_contact_page(): void
+    {
+        $this->get('/privacy-policy')->assertSee('href="'.url('contact').'"', false);
+        $this->get('/fr/horaires-priere')->assertSee('href="'.ContactController::url('fr').'"', false);
+    }
+}

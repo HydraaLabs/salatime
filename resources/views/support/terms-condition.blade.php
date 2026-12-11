@@ -145,6 +145,7 @@
             <a href="{{ url('/') }}">Home</a>
             <a href="{{ url('privacy-policy') }}">Privacy Policy</a>
             <a href="{{ url('support') }}">Support</a>
+            <a href="{{ url('contact') }}">Contact</a>
         </p>
         @include('shared.source-links')
 </footer>

@@ -1,0 +1,24 @@
+<?php
+
+// Public contact page. English lives at /contact, the other languages at /{locale}/{slug}.
+return [
+    // Where contact form messages are delivered.
+    'recipient' => env('CONTACT_EMAIL', 'contact@salatime.net'),
+
+    'slugs' => [
+        'en' => 'contact',
+        'fr' => 'fr/contact',
+        'ar' => 'ar/contact',
+        'es' => 'es/contacto',
+        'bn' => 'bn/contact',
+        'hi' => 'hi/contact',
+    ],
+
+    // Anti-spam: the form must be at least this old (seconds) and at most this old when posted.
+    'min_seconds' => 3,
+    'max_seconds' => 604800,
+    // Messages accepted per visitor IP per hour.
+    'per_hour' => 5,
+    // Messages with more links than this are refused.
+    'max_links' => 2,
+];

@@ -1,0 +1,30 @@
+<?php
+
+// Contact page (/contact, /{locale}/contact).
+return [
+    'nav' => 'Contact',
+    'title' => 'Contact SalaTime – Questions, feedback and support',
+    'description' => 'Contact the SalaTime team: questions about the prayer times app, bug reports, prayer time corrections for your city, suggestions or partnerships.',
+    'heading' => 'Contact us',
+    'subtitle' => 'A question, a bug or a suggestion? Write to us, we read every message.',
+    'intro' => 'Use this form to ask a question about the SalaTime app or website, report a problem, suggest a correction to the prayer times of your city, or share an idea. We usually reply within a few days.',
+    'email_label' => 'Or write to us directly',
+    'name' => 'Your name',
+    'email' => 'Your email',
+    'subject' => 'Subject',
+    'subject_placeholder' => 'e.g. Wrong Fajr time in my city',
+    'message' => 'Your message',
+    'message_hint' => 'For a prayer time question, tell us your city, the date and the calculation method set in the app.',
+    'send' => 'Send the message',
+    'privacy' => 'Your name and email are only used to reply to you. See our :link.',
+    'privacy_link' => 'privacy policy',
+    'sent' => 'Thank you, your message has been sent. We will reply to you by email.',
+    'failed' => 'Sorry, your message could not be sent. Please write to us directly at :email.',
+    'invalid' => 'Please check the highlighted fields.',
+    'throttled' => 'Too many messages sent. Please try again later or write to us at :email.',
+    'noscript' => 'The form needs JavaScript. You can write to us directly at :email.',
+    'topics_heading' => 'Before writing',
+    'topics' => 'Many answers are already in our :support page and in our :blog.',
+    'support' => 'support',
+    'blog' => 'guides',
+];
