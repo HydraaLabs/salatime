@@ -111,6 +111,8 @@ class ContactController extends Controller
                     throw $exception;
                 }
                 Log::warning("Contact form mail attempt $attempt failed, retrying: ".$exception->getMessage());
+                // Drop the cached mailer so that the next attempt opens a fresh SMTP connection.
+                Mail::purge($this->mailer());
                 usleep((int) config('contact.mail_retry_ms', 1500) * 1000);
             }
         }

@@ -182,6 +182,7 @@ class ContactPageTest extends TestCase
             return null;
         });
         Mail::shouldReceive('mailer')->andReturn($mailer);
+        Mail::shouldReceive('purge');
 
         $this->post('/contact', $this->validPost())->assertOk()->assertSee(__('contact.sent'));
         $this->assertSame(3, $calls);
@@ -194,6 +195,7 @@ class ContactPageTest extends TestCase
         $mailer->shouldReceive('to')->andReturnSelf();
         $mailer->shouldReceive('send')->times(3)->andThrow(new \Symfony\Component\Mailer\Exception\TransportException('closed'));
         Mail::shouldReceive('mailer')->andReturn($mailer);
+        Mail::shouldReceive('purge');
 
         $this->post('/contact', $this->validPost())->assertStatus(503)->assertSee('contact@salatime.net');
     }
