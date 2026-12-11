@@ -27,4 +27,5 @@ return [
     'topics' => 'Many answers are already in our :support page and in our :blog.',
     'support' => 'support',
     'blog' => 'guides',
+    'captcha' => 'The anti-spam check failed. Please try again, or write to us directly.',
 ];

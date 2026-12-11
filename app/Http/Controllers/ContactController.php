@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Mail\Contact\ContactMessageMail;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\RateLimiter;
@@ -16,7 +17,8 @@ use Illuminate\Support\Facades\Validator;
  * The public pages run without session or CSRF (they are cached), so the form is protected
  * without them: a hidden honeypot field, a signed timestamp that the page's script copies
  * into the form after a few seconds (bots that post without running the page fail), a
- * per-IP hourly limit and a cap on links in the message.
+ * per-IP hourly limit, a cap on links in the message and, when its keys are set,
+ * Cloudflare Turnstile checked server-side (siteverify) before the message is mailed.
  */
 class ContactController extends Controller
 {
@@ -63,6 +65,11 @@ class ContactController extends Controller
             ], 422)->header('Cache-Control', 'no-store');
         }
 
+        if (self::turnstileEnabled() && ! $this->turnstilePassed($request)) {
+            return $this->page($locale, ['status' => 'captcha', 'old' => $request->only('name', 'email', 'subject', 'message')], 403)
+                ->header('Cache-Control', 'no-store');
+        }
+
         RateLimiter::hit($limiterKey, 3600);
 
         $contact = [
@@ -75,7 +82,7 @@ class ContactController extends Controller
         ];
 
         try {
-            Mail::mailer($this->mailer())->to($email)->send(new ContactMessageMail($contact));
+            $this->deliver($email, $contact);
         } catch (\Throwable $exception) {
             // Keep the message in the log so that it is not lost when mail delivery fails.
             Log::error('Contact form message could not be mailed: '.$exception->getMessage(), ['contact' => $contact]);
@@ -87,11 +94,71 @@ class ContactController extends Controller
         return $this->page($locale, ['status' => 'sent'])->header('Cache-Control', 'no-store');
     }
 
+    /**
+     * Mails the message, retrying when the SMTP server drops the connection: the shared hosting's
+     * outgoing IP is cut off now and then by the mail provider (a retry a moment later goes through).
+     */
+    private function deliver(string $email, array $contact): void
+    {
+        $attempts = max(1, (int) config('contact.mail_attempts', 3));
+        for ($attempt = 1; ; $attempt++) {
+            try {
+                Mail::mailer($this->mailer())->to($email)->send(new ContactMessageMail($contact));
+
+                return;
+            } catch (\Symfony\Component\Mailer\Exception\TransportExceptionInterface $exception) {
+                if ($attempt >= $attempts) {
+                    throw $exception;
+                }
+                Log::warning("Contact form mail attempt $attempt failed, retrying: ".$exception->getMessage());
+                usleep((int) config('contact.mail_retry_ms', 1500) * 1000);
+            }
+        }
+    }
+
     public static function url(string $locale = 'en'): string
     {
         $slug = config("contact.slugs.$locale") ?? config('contact.slugs.en');
 
         return rtrim(config('seo.site_url'), '/').'/'.$slug;
+    }
+
+    public static function turnstileEnabled(): bool
+    {
+        return filled(config('contact.turnstile.site_key')) && filled(config('contact.turnstile.secret'));
+    }
+
+    /** Siteverify: success, action "contact" and an allowed hostname. Fails closed on any error. */
+    private function turnstilePassed(Request $request): bool
+    {
+        $token = $request->input('cf-turnstile-response');
+        $hostnames = config('contact.turnstile.hostnames', []);
+        if (! is_string($token) || $token === '' || strlen($token) > 2048 || $hostnames === []) {
+            return false;
+        }
+
+        try {
+            $result = Http::asForm()->timeout(10)->post('https://challenges.cloudflare.com/turnstile/v0/siteverify', [
+                'secret' => config('contact.turnstile.secret'),
+                'response' => $token,
+                'remoteip' => $request->ip(),
+            ]);
+            if (! $result->successful()) {
+                Log::warning('Turnstile siteverify HTTP '.$result->status());
+
+                return false;
+            }
+            $data = $result->json();
+        } catch (\Throwable $exception) {
+            Log::warning('Turnstile siteverify failed: '.$exception->getMessage());
+
+            return false;
+        }
+
+        return is_array($data)
+            && ($data['success'] ?? false) === true
+            && ($data['action'] ?? null) === 'contact'
+            && in_array($data['hostname'] ?? null, $hostnames, true);
     }
 
     /** Signed form timestamp, "time.signature". */
@@ -147,6 +214,7 @@ class ContactController extends Controller
             'og' => config("blog.locales.$locale.og", 'en_US'),
             'email' => config('contact.recipient'),
             'token' => self::token(),
+            'turnstileKey' => self::turnstileEnabled() ? config('contact.turnstile.site_key') : null,
             'status' => $state['status'] ?? null,
             'invalid' => $state['invalid'] ?? [],
             'old' => $state['old'] ?? [],

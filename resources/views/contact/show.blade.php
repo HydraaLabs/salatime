@@ -27,6 +27,9 @@
     <meta property="og:description" content="{{ $t('description') }}">
     <meta property="og:url" content="{{ $canonical }}">
     <meta property="og:image" content="{{ asset(config('seo.social_image')) }}">
+    @if($turnstileKey)
+    <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+    @endif
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=20260827">
     <script type="application/ld+json">{!! json_encode([
         '@context' => 'https://schema.org',
@@ -94,6 +97,8 @@
             <p class="ct-alert ct-alert--ok" role="status">{{ $t('sent') }}</p>
         @elseif($status === 'invalid')
             <p class="ct-alert ct-alert--err" role="alert">{{ $t('invalid') }}</p>
+        @elseif($status === 'captcha')
+            <p class="ct-alert ct-alert--err" role="alert">{{ $t('captcha') }}</p>
         @elseif(in_array($status, ['failed', 'throttled'], true))
             <!--email_off--><p class="ct-alert ct-alert--err" role="alert">{!! str_replace('%EMAIL%', $mailto, e($t($status, ['email' => '%EMAIL%']))) !!}</p><!--/email_off-->
         @endif
@@ -125,6 +130,9 @@
                 <input id="ct-website" name="website" type="text" tabindex="-1" autocomplete="off">
             </div>
             <input type="hidden" name="token" value="">
+            @if($turnstileKey)
+            <div class="cf-turnstile" data-sitekey="{{ $turnstileKey }}" data-action="contact" data-language="{{ $tag }}"></div>
+            @endif
             <button class="ct-btn" type="submit">{{ $t('send') }}</button>
             <p class="ct-note">{!! str_replace('%LINK%', '<a href="'.e(url('privacy-policy')).'">'.e($t('privacy_link')).'</a>', e($t('privacy', ['link' => '%LINK%']))) !!}</p>
         </form>
@@ -163,6 +171,9 @@
     form.addEventListener('submit', function (event) {
         event.preventDefault();
         if (sending) return;
+        // Turnstile: wait for the visitor's check to finish (its widget fills this field).
+        var captcha = form.querySelector('[name="cf-turnstile-response"]');
+        if (form.querySelector('.cf-turnstile') && (!captcha || !captcha.value)) return;
         sending = true;
         form.querySelector('button[type=submit]').disabled = true;
         var wait = Math.max(0, minMs - (Date.now() - loaded));
