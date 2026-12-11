@@ -82,7 +82,7 @@ class ContactController extends Controller
         ];
 
         try {
-            Mail::mailer($this->mailer())->to($email)->send(new ContactMessageMail($contact));
+            $this->deliver($email, $contact);
         } catch (\Throwable $exception) {
             // Keep the message in the log so that it is not lost when mail delivery fails.
             Log::error('Contact form message could not be mailed: '.$exception->getMessage(), ['contact' => $contact]);
@@ -92,6 +92,28 @@ class ContactController extends Controller
         }
 
         return $this->page($locale, ['status' => 'sent'])->header('Cache-Control', 'no-store');
+    }
+
+    /**
+     * Mails the message, retrying when the SMTP server drops the connection: the shared hosting's
+     * outgoing IP is cut off now and then by the mail provider (a retry a moment later goes through).
+     */
+    private function deliver(string $email, array $contact): void
+    {
+        $attempts = max(1, (int) config('contact.mail_attempts', 3));
+        for ($attempt = 1; ; $attempt++) {
+            try {
+                Mail::mailer($this->mailer())->to($email)->send(new ContactMessageMail($contact));
+
+                return;
+            } catch (\Symfony\Component\Mailer\Exception\TransportExceptionInterface $exception) {
+                if ($attempt >= $attempts) {
+                    throw $exception;
+                }
+                Log::warning("Contact form mail attempt $attempt failed, retrying: ".$exception->getMessage());
+                usleep((int) config('contact.mail_retry_ms', 1500) * 1000);
+            }
+        }
     }
 
     public static function url(string $locale = 'en'): string

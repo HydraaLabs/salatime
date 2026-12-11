@@ -21,6 +21,9 @@ return [
     'per_hour' => 5,
     // Messages with more links than this are refused.
     'max_links' => 2,
+    // SMTP delivery attempts (the mail provider sometimes drops the shared hosting's connection).
+    'mail_attempts' => 3,
+    'mail_retry_ms' => 1500,
 
     // Cloudflare Turnstile, active only when both keys are set in .env.
     'turnstile' => [

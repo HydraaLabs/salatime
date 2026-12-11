@@ -167,4 +167,34 @@ class ContactPageTest extends TestCase
 
         Mail::assertNothingSent();
     }
+
+    public function test_a_dropped_smtp_connection_is_retried(): void
+    {
+        config(['contact.mail_retry_ms' => 0]);
+        $calls = 0;
+        $mailer = \Mockery::mock(\Illuminate\Mail\Mailer::class);
+        $mailer->shouldReceive('to')->andReturnSelf();
+        $mailer->shouldReceive('send')->andReturnUsing(function () use (&$calls) {
+            if (++$calls < 3) {
+                throw new \Symfony\Component\Mailer\Exception\TransportException('Connection to "smtp.example:587" has been closed unexpectedly.');
+            }
+
+            return null;
+        });
+        Mail::shouldReceive('mailer')->andReturn($mailer);
+
+        $this->post('/contact', $this->validPost())->assertOk()->assertSee(__('contact.sent'));
+        $this->assertSame(3, $calls);
+    }
+
+    public function test_the_visitor_is_told_when_every_attempt_fails(): void
+    {
+        config(['contact.mail_retry_ms' => 0]);
+        $mailer = \Mockery::mock(\Illuminate\Mail\Mailer::class);
+        $mailer->shouldReceive('to')->andReturnSelf();
+        $mailer->shouldReceive('send')->times(3)->andThrow(new \Symfony\Component\Mailer\Exception\TransportException('closed'));
+        Mail::shouldReceive('mailer')->andReturn($mailer);
+
+        $this->post('/contact', $this->validPost())->assertStatus(503)->assertSee('contact@salatime.net');
+    }
 }
