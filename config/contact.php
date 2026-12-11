@@ -21,4 +21,12 @@ return [
     'per_hour' => 5,
     // Messages with more links than this are refused.
     'max_links' => 2,
+
+    // Cloudflare Turnstile, active only when both keys are set in .env.
+    'turnstile' => [
+        'site_key' => env('TURNSTILE_SITE_KEY'),
+        'secret' => env('TURNSTILE_SECRET'),
+        // Hostnames the widget may be solved on (checked against siteverify's answer).
+        'hostnames' => array_values(array_filter(array_map('trim', explode(',', (string) env('TURNSTILE_HOSTNAMES', 'salatime.net,www.salatime.net'))))),
+    ],
 ];
