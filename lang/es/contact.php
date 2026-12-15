@@ -27,4 +27,5 @@ return [
     'topics' => 'Muchas respuestas ya están en nuestra página de :support y en nuestras :blog.',
     'support' => 'soporte',
     'blog' => 'guías',
+    'captcha' => 'La verificación antispam ha fallado. Inténtalo de nuevo o escríbenos directamente.',
 ];
