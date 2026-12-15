@@ -6,3 +6,4 @@
         GitHub · <span data-i18n="footer.source_app">{{ __('source_links.app') }}</span>
     </a>
 </nav>
+@include('shared.useful-links')
