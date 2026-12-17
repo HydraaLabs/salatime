@@ -129,8 +129,8 @@
             </div>
             <div class="next-card">
                 <span>{{ __('prayer_pages.next_prayer') }}</span>
-                <strong>{{ $nextPrayer['key'] ? __('prayer_pages.prayers.'.$nextPrayer['key']) : __('prayer_pages.unavailable') }}</strong>
-                <div class="next-time"><span>@if($nextPrayer['tomorrow']){{ __('prayer_pages.tomorrow') }}@else{{ $cityName }}@endif</span><b dir="ltr">{{ $nextPrayer['time'] }}</b></div>
+                <strong data-next-name>{{ $nextPrayer['key'] ? __('prayer_pages.prayers.'.$nextPrayer['key']) : __('prayer_pages.unavailable') }}</strong>
+                <div class="next-time"><span data-next-where>@if($nextPrayer['tomorrow']){{ __('prayer_pages.tomorrow') }}@else{{ $cityName }}@endif</span><b dir="ltr" data-next-time>{{ $nextPrayer['time'] }}</b></div>
             </div>
         </div>
     </section>
@@ -138,7 +138,7 @@
     @if($today['polar'])<div class="container notice">{{ __('prayer_pages.polar_note') }}</div>@endif
     <div class="container prayer-grid" aria-label="{{ __('prayer_pages.today', ['date' => $today['date']->format('Y-m-d')]) }}">
         @foreach($today['times'] as $key => $time)
-        <article class="prayer-card @if(!$nextPrayer['tomorrow'] && $nextPrayer['key'] === $key) is-next @endif">
+        <article class="prayer-card @if(!$nextPrayer['tomorrow'] && $nextPrayer['key'] === $key) is-next @endif" data-prayer="{{ $key }}">
             <div class="prayer-icon" aria-hidden="true">{{ in_array($key, ['Fajr', 'Maghrib', 'Isha']) ? '☾' : '☀' }}</div>
             <span class="prayer-name">{{ __('prayer_pages.prayers.'.$key) }}</span>
             <span class="prayer-time" dir="ltr">{{ $time }}</span>
@@ -247,4 +247,37 @@
             @include('prayer_pages.store-links', ['medium' => 'city_bottom', 'labeled' => true])
         </div>
     </section>
+
+@php($nextPrayerClient = ['tz' => $timezone, 'city' => $cityName, 'tomorrow' => __('prayer_pages.tomorrow'), 'prayers' => $prayerInstants])
+<script>
+// This page may be served from a cache that was built earlier today: the browser picks
+// the next prayer itself from the exact prayer times of yesterday, today and tomorrow.
+(function () {
+    var data = {!! json_encode($nextPrayerClient, JSON_UNESCAPED_UNICODE | JSON_HEX_TAG) !!};
+    var name = document.querySelector('[data-next-name]');
+    var where = document.querySelector('[data-next-where]');
+    var time = document.querySelector('[data-next-time]');
+    var cards = document.querySelectorAll('[data-prayer]');
+    var day;
+    try {
+        day = new Intl.DateTimeFormat('en-CA', { timeZone: data.tz, year: 'numeric', month: '2-digit', day: '2-digit' });
+    } catch (e) { return; }
+    function refresh() {
+        var now = Date.now() / 1000, next = null, i;
+        for (i = 0; i < data.prayers.length; i++) {
+            if (data.prayers[i].at > now) { next = data.prayers[i]; break; }
+        }
+        if (!next || !name || !where || !time) return;
+        var tomorrow = day.format(next.at * 1000) !== day.format(now * 1000);
+        name.textContent = next.label;
+        where.textContent = tomorrow ? data.tomorrow : data.city;
+        time.textContent = next.time;
+        cards.forEach(function (card) {
+            card.classList.toggle('is-next', !tomorrow && card.getAttribute('data-prayer') === next.key);
+        });
+        setTimeout(refresh, Math.min(2147483000, Math.max(1000, next.at * 1000 - Date.now() + 1000)));
+    }
+    refresh();
+})();
+</script>
 @endsection

@@ -17,6 +17,9 @@ class InvalidateApplicationCache
             return $response;
         }
 
+        // Rendered public pages embed settings, content and blog posts.
+        ApplicationCache::invalidatePublicHtml();
+
         foreach (array_unique($namespaces) as $namespace) {
             if ($namespace === 'settings') {
                 ApplicationCache::invalidateSettings();

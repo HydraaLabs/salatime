@@ -10,6 +10,7 @@ use App\Services\Setting\SettingService;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;
+use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
 class ViewController extends Controller
@@ -161,7 +162,7 @@ class ViewController extends Controller
         return view('blog_admin.index');
     }
 
-    public function landingPage()
+    public function landingPage(Request $request, ?string $landingLocale = null)
     {
         try {
             $landing = resolve(SettingService::class)->getCachedFormattedSettings('landing');
@@ -262,7 +263,37 @@ class ViewController extends Controller
 
         // The landing page has one canonical URL. Never allow the historical
         // template domain or a second host to be emitted from saved settings.
-        $s['seo_canonical_url'] = config('seo.site_url').'/';
+        $landingLocales = config('landing_locales.locales');
+        $requestedLang = $request->query('lang');
+        if ($landingLocale === null && is_string($requestedLang) && isset($landingLocales[$requestedLang]) && count($request->query()) === 1) {
+            // "/?lang=fr" is the same page as "/fr": send visitors and crawlers there.
+            return redirect($landingLocales[$requestedLang]['path'], 301);
+        }
+        $landingLocale ??= 'en';
+        $landingSeo = $landingLocales[$landingLocale];
+        $siteUrl = config('seo.site_url');
+        $landingUrl = $siteUrl.($landingSeo['path'] === '/' ? '/' : $landingSeo['path']);
+        $landingAlternates = collect($landingLocales)->mapWithKeys(fn ($l) => [
+            $l['language_tag'] => $siteUrl.($l['path'] === '/' ? '/' : $l['path']),
+        ])->all();
+
+        // Saved admin SEO text wins for English, unless it is too long for a search result.
+        $tooLong = fn (?string $text, int $limit) => $text !== null && mb_strlen($text) > $limit;
+        if ($landingLocale === 'en' && ! $tooLong($s['seo_title'] ?? null, config('landing_locales.title_limit'))
+            && ! empty($s['seo_title'])) {
+            $landingSeo['title'] = $s['seo_title'];
+        }
+        if ($landingLocale === 'en' && ! $tooLong($s['seo_description'] ?? null, config('landing_locales.description_limit'))
+            && ! empty($s['seo_description'])) {
+            $landingSeo['description'] = $s['seo_description'];
+        }
+        foreach (['seo_title' => 'title', 'seo_og_title' => 'title', 'seo_twitter_title' => 'title',
+            'seo_description' => 'description', 'seo_og_description' => 'description', 'seo_twitter_description' => 'description'] as $setting => $field) {
+            if ($landingLocale !== 'en' || $tooLong($s[$setting] ?? null, $field === 'title' ? config('landing_locales.title_limit') : config('landing_locales.description_limit'))) {
+                $s[$setting] = $landingSeo[$field];
+            }
+        }
+        $s['seo_canonical_url'] = $landingUrl;
         if (empty($s['seo_og_image']) || $s['seo_og_image'] === 'assets/img/logo.png') {
             $s['seo_og_image'] = config('seo.social_image');
         }
@@ -372,9 +403,12 @@ class ViewController extends Controller
             ];
         }
 
+        // Static page: the HTML cache may keep it for 48 hours (see CachePublicHtml).
+        $ttl = (int) config('performance.html_cache_ttl');
+
         return response()
-            ->view('landing.index', compact('s', 'showAdminLogin', 'showBuy', 'popularCities'))
-            ->header('Cache-Control', 'public, max-age=600, s-maxage=600')
+            ->view('landing.index', compact('s', 'showAdminLogin', 'showBuy', 'popularCities', 'landingLocale', 'landingSeo', 'landingAlternates'))
+            ->header('Cache-Control', "public, max-age=600, s-maxage=$ttl")
             ->header('Vary', 'Accept-Encoding');
     }
 }

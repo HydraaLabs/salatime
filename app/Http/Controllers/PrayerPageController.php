@@ -12,6 +12,10 @@ use Illuminate\Http\Response;
 
 class PrayerPageController extends Controller
 {
+    private const TITLE_LIMIT = 65;
+
+    private const DESCRIPTION_LIMIT = 155;
+
     public function index(Request $request, PrayerPageCatalog $catalog, PrayerPageService $service, PrayerIndexPolicy $policy): Response
     {
         [$locale, $localeConfig] = $this->localeContext($request);
@@ -39,7 +43,8 @@ class PrayerPageController extends Controller
         $hreflang = $policy->hreflang($locale, $code);
         $cityCount = $countries->sum(fn ($country) => count($country['cities']));
         $countryOverview = [];
-        $ttl = 3600;
+        // A country page shows today's times for several cities: it ends at the earliest local midnight.
+        $ttl = (int) config('performance.html_cache_ttl');
 
         if ($country !== null) {
             // The catalog contains major cities/capitals, but no population ranking.
@@ -54,7 +59,7 @@ class PrayerPageController extends Controller
                     'today' => $service->schedule($code.'/'.$city['slug'], $city, $now->startOfDay(), 1)[0],
                 ];
                 // A country can span dates: no row may remain cached past its local midnight.
-                $ttl = max(0, min($ttl, $now->diffInSeconds($now->addDay()->startOfDay())));
+                $ttl = max(0, min($ttl, (int) $now->diffInSeconds($now->addDay()->startOfDay())));
             }
         }
 
@@ -97,22 +102,27 @@ class PrayerPageController extends Controller
             'school' => __('prayer_pages.schools.'.$cityConfig['school']), 'timezone' => $timezone,
         ]);
         [$seoTitle, $seoDescription] = $this->cityMeta($today['times'], $cityName, $countryName, $timezone);
-        // Do not let a cached "next prayer" survive a prayer boundary or local midnight.
-        $ttl = max(1, min(60, $now->diffInSeconds($now->addDay()->startOfDay())));
-        if ($nextPrayer['at'] !== null) {
-            $ttl = max(1, min($ttl, $now->diffInSeconds($nextPrayer['at'])));
-        }
+        // Today's times are in the title, the description and the page: the cached copy
+        // ends at the city's local midnight. The browser picks the next prayer itself
+        // from `$prayerInstants`, so a prayer boundary no longer needs a new render.
+        $ttl = max(1, (int) $now->diffInSeconds($now->addDay()->startOfDay()));
+        $prayerInstants = array_map(fn ($prayer) => [
+            'key' => $prayer['key'],
+            'label' => __('prayer_pages.prayers.'.$prayer['key']),
+            'time' => $prayer['time'],
+            'at' => $prayer['at']->timestamp,
+        ], $service->prayerInstants($today, $schedule[2], $now, $schedule[0]));
 
         return $this->publicResponse('prayer_pages.show', compact(
             'locale', 'localeConfig', 'cityConfig', 'cityName', 'countryName', 'countryUrl', 'worldUrl',
             'timezone', 'today', 'nextPrayer', 'weeklySchedule', 'monthlySchedule', 'nearbyCities',
-            'canonical', 'alternates', 'robots', 'hreflang', 'insights', 'methodText', 'seoTitle', 'seoDescription'
+            'canonical', 'alternates', 'robots', 'hreflang', 'insights', 'methodText', 'seoTitle', 'seoDescription', 'prayerInstants'
         ), $ttl);
     }
 
     /**
-     * Search results show today's times in the title and description. The page
-     * cache ends at the next prayer or local midnight, so they stay current.
+     * Search results show today's times in the title and description. The cached
+     * page ends at the city's local midnight, so they stay current.
      * Polar days without a time keep the generic wording.
      */
     private function cityMeta(array $times, string $cityName, string $countryName, string $timezone): array
@@ -126,10 +136,27 @@ class PrayerPageController extends Controller
             ];
         }
         $values = collect($keys)->mapWithKeys(fn ($key) => [strtolower($key) => $times[$key]])->all();
+        $title = __('prayer_pages.city_title_times', ['city' => $cityName] + $values);
+        $description = __('prayer_pages.city_description_times', ['city' => $cityName, 'country' => $countryName, 'timezone' => $timezone] + $values);
+
+        // Search results cut long snippets: fall back to the shorter wording without the times.
+        if (mb_strlen($title) > self::TITLE_LIMIT) {
+            $title = __('prayer_pages.city_title', ['city' => $cityName]);
+        }
+        if (mb_strlen($description) > self::DESCRIPTION_LIMIT) {
+            // Keep the six times and drop the closing sentence about the calendars.
+            $cut = strrpos($description, $values['isha']);
+            if ($cut !== false) {
+                $description = rtrim(substr($description, 0, $cut + strlen($values['isha'])), " ,;:،؛").'.';
+            }
+            if (mb_strlen($description) > self::DESCRIPTION_LIMIT) {
+                $description = __('prayer_pages.city_description', ['city' => $cityName, 'country' => $countryName, 'timezone' => $timezone]);
+            }
+        }
 
         return [
-            __('prayer_pages.city_title_times', ['city' => $cityName] + $values),
-            __('prayer_pages.city_description_times', ['city' => $cityName, 'country' => $countryName, 'timezone' => $timezone] + $values),
+            mb_strimwidth($title, 0, self::TITLE_LIMIT + 10, '…'),
+            mb_strimwidth($description, 0, self::DESCRIPTION_LIMIT + 10, '…'),
         ];
     }
 
@@ -165,10 +192,12 @@ class PrayerPageController extends Controller
         ])->all();
     }
 
-    private function publicResponse(string $view, array $data, int $ttl = 3600): Response
+    private function publicResponse(string $view, array $data, int $ttl): Response
     {
+        $browserTtl = min($ttl, (int) config('performance.html_cache_browser_ttl'));
+
         return response()->view($view, $data)
-            ->header('Cache-Control', "public, max-age=$ttl, s-maxage=$ttl")
+            ->header('Cache-Control', "public, max-age=$browserTtl, s-maxage=$ttl")
             ->header('Vary', 'Accept-Encoding');
     }
 }

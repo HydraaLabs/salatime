@@ -29,7 +29,7 @@ class BlogPublicController extends Controller
 
         return response()
             ->view('blog.index', compact('posts', 's', 'locale', 'locales', 'ui'))
-            ->header('Cache-Control', 'public, max-age=600, s-maxage=600')
+            ->header('Cache-Control', 'public, max-age='.config('performance.html_cache_browser_ttl').', s-maxage='.config('performance.html_cache_ttl'))
             ->header('Vary', 'Accept-Encoding');
     }
 
@@ -54,7 +54,7 @@ class BlogPublicController extends Controller
 
         return response()
             ->view('blog.show', compact('post', 'related', 's', 'locale', 'locales', 'ui'))
-            ->header('Cache-Control', 'public, max-age=600, s-maxage=600')
+            ->header('Cache-Control', 'public, max-age='.config('performance.html_cache_browser_ttl').', s-maxage='.config('performance.html_cache_ttl'))
             ->header('Vary', 'Accept-Encoding');
     }
 

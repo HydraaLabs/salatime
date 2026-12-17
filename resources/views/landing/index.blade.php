@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" dir="ltr">
+<html lang="{{ $landingSeo['language_tag'] }}" dir="{{ $landingSeo['dir'] }}">
 <head>
     @include('shared.google-analytics')
     <meta charset="UTF-8">
@@ -33,22 +33,23 @@
         ]));
         $appLanguages = ['en', 'ar', 'fr', 'es', 'tr', 'ur', 'id', 'ms', 'bn', 'fa'];
         $appFeatures = 'Accurate prayer times, Adhan alerts, Offline Quran & audio recitations, Qibla compass, Nearby mosques, Hadith, Daily Dhikr & Duas, Zakat calculator';
+        $siteRoot = config('seo.site_url') . '/';
         $graph = [
             [
                 '@type' => 'WebSite',
-                '@id' => $canonical . '#website',
-                'url' => $canonical,
+                '@id' => $siteRoot . '#website',
+                'url' => $siteRoot,
                 'name' => $s['app_name'] ?? 'SalaTime',
                 'alternateName' => ['Sala Time', 'Salatime'],
                 'description' => $seoDesc,
                 'inLanguage' => ['en', 'ar', 'fr', 'es', 'bn', 'hi'],
-                'publisher' => ['@id' => $canonical . '#organization'],
+                'publisher' => ['@id' => $siteRoot . '#organization'],
             ],
             [
                 '@type' => 'Organization',
-                '@id' => $canonical . '#organization',
+                '@id' => $siteRoot . '#organization',
                 'name' => $s['app_name'] ?? 'SalaTime',
-                'url' => $canonical,
+                'url' => $siteRoot,
                 'logo' => [
                     '@type' => 'ImageObject',
                     'url' => $logoUrl,
@@ -57,7 +58,7 @@
             ],
             [
                 '@type' => 'MobileApplication',
-                '@id' => $canonical . '#android-app',
+                '@id' => $siteRoot . '#android-app',
                 'name' => $s['app_name'] ?? 'SalaTime',
                 'description' => $seoDesc,
                 'applicationCategory' => 'LifestyleApplication',
@@ -67,7 +68,7 @@
                 'url' => $canonical,
                 'downloadUrl' => $playStoreUrl,
                 'image' => $ogImage,
-                'publisher' => ['@id' => $canonical . '#organization'],
+                'publisher' => ['@id' => $siteRoot . '#organization'],
                 'offers' => [
                     '@type' => 'Offer',
                     'price' => '0',
@@ -78,7 +79,7 @@
         if ($hasAppStoreLink) {
             $graph[] = [
                 '@type' => 'MobileApplication',
-                '@id' => $canonical . '#ios-app',
+                '@id' => $siteRoot . '#ios-app',
                 'name' => $s['app_name'] ?? 'SalaTime',
                 'description' => $seoDesc,
                 'applicationCategory' => 'LifestyleApplication',
@@ -88,7 +89,7 @@
                 'url' => $canonical,
                 'downloadUrl' => $appStoreUrl,
                 'image' => $ogImage,
-                'publisher' => ['@id' => $canonical . '#organization'],
+                'publisher' => ['@id' => $siteRoot . '#organization'],
                 'offers' => [
                     '@type' => 'Offer',
                     'price' => '0',
@@ -112,10 +113,14 @@
     @if(!empty($s['seo_keywords']))<meta name="keywords" content="{{ $s['seo_keywords'] }}">@endif
     <meta name="robots" content="{{ $robotsMeta }}">
     <link rel="canonical" href="{{ $canonical }}">
+    @foreach($landingAlternates as $hreflangTag => $hreflangUrl)
+    <link rel="alternate" hreflang="{{ $hreflangTag }}" href="{{ $hreflangUrl }}">
+    @endforeach
+    <link rel="alternate" hreflang="x-default" href="{{ $landingAlternates['en'] }}">
     @if(!empty($s['seo_google_verification']))<meta name="google-site-verification" content="{{ $s['seo_google_verification'] }}">@endif
 
     <meta property="og:type" content="website">
-    <meta property="og:locale" content="en_US">
+    <meta property="og:locale" content="{{ $landingSeo['og_locale'] }}">
     <meta property="og:site_name" content="{{ $s['app_name'] ?? 'SalaTime' }}">
     <meta property="og:title" content="{{ $ogTitle }}">
     <meta property="og:description" content="{{ $ogDesc }}">
@@ -148,43 +153,6 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
     <script defer src="https://t.contentsquare.net/uxa/2fd348fa4e3b8.js"></script>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        // Brand shades pull from the active theme (see partials/theme-vars).
-                        emerald: {
-                            950: 'var(--theme-primary)',
-                            900: 'var(--theme-primary)',
-                            800: 'var(--theme-secondary)',
-                            700: 'var(--theme-secondary)',
-                            600: 'var(--theme-secondary)',
-                            500: 'var(--theme-secondary)',
-                            400: 'var(--theme-secondary)',
-                        },
-                        green: {
-                            500: 'var(--theme-secondary)',
-                            400: 'var(--theme-secondary)',
-                        },
-                        gold: {
-                            300: 'var(--theme-accent)',
-                            400: 'var(--theme-accent)',
-                            500: 'var(--theme-accent)',
-                            600: 'var(--theme-accent)',
-                        }
-                    },
-                    fontFamily: {
-                        sans: ['Manrope', 'sans-serif'],
-                        arabic: ['Amiri', 'serif'],
-                    }
-                }
-            }
-        }
-    </script>
-
     <style>
         :root {
             --green-dark: {{ config('brand.primary') }};
@@ -892,6 +860,8 @@
 
     {{-- Active theme colors + light/dark mode (overrides the fallbacks above) --}}
     @include('partials.theme-vars')
+    {{-- Compiled Tailwind (scripts/build-landing-css.sh). It stays last in <head>, as the former CDN script injected its CSS last. --}}
+    <link rel="stylesheet" href="{{ asset('assets/css/landing-tailwind.css') }}?v={{ @filemtime(public_path('assets/css/landing-tailwind.css')) }}">
 </head>
 
 <body class="bg-white text-gray-900 antialiased">
@@ -2247,7 +2217,9 @@
         // ── Init language from localStorage ─────────────────────
         (function () {
             const requested = new URLSearchParams(location.search).get('lang');
-            const saved = requested || localStorage.getItem('zabi_lang') || 'en';
+            const pageLang = @json($landingLocale);
+            // A localized home page (/fr, /ar...) always opens in its own language.
+            const saved = requested || (pageLang !== 'en' ? pageLang : null) || localStorage.getItem('zabi_lang') || 'en';
             setLanguage(TRANSLATIONS[saved] ? saved : 'en');
         })();
 

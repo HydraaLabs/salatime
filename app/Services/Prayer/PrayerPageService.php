@@ -57,9 +57,13 @@ class PrayerPageService
         });
     }
 
-    public function nextPrayer(array $today, array $tomorrow, CarbonImmutable $now, ?array $yesterday = null): array
+    /**
+     * Every prayer of the given days with its exact instant, in time order.
+     * The page ships this list so the browser can pick the next prayer itself.
+     */
+    public function prayerInstants(array $today, array $tomorrow, CarbonImmutable $now, ?array $yesterday = null): array
     {
-        $candidates = [];
+        $instants = [];
         foreach (array_filter([$yesterday, $today, $tomorrow]) as $day) {
             $previous = null;
             foreach (['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'] as $key) {
@@ -73,14 +77,22 @@ class PrayerPageService
                     $at = $at->addDay();
                 }
                 $previous = $at;
-                if ($now->lt($at)) {
-                    $candidates[] = ['key' => $key, 'time' => $time, 'tomorrow' => ! $at->isSameDay($now), 'at' => $at];
-                }
+                $instants[] = ['key' => $key, 'time' => $time, 'at' => $at];
             }
         }
 
-        return collect($candidates)->sortBy(fn ($prayer) => $prayer['at']->timestamp)->first()
-            ?? ['key' => null, 'time' => '—', 'tomorrow' => false, 'at' => null];
+        return collect($instants)->sortBy(fn ($prayer) => $prayer['at']->timestamp)->values()->all();
+    }
+
+    public function nextPrayer(array $today, array $tomorrow, CarbonImmutable $now, ?array $yesterday = null): array
+    {
+        foreach ($this->prayerInstants($today, $tomorrow, $now, $yesterday) as $prayer) {
+            if ($now->lt($prayer['at'])) {
+                return $prayer + ['tomorrow' => ! $prayer['at']->isSameDay($now)];
+            }
+        }
+
+        return ['key' => null, 'time' => '—', 'tomorrow' => false, 'at' => null];
     }
 
     public function nearestCities(string $currentSlug, array $cities, int $limit = 8): array
