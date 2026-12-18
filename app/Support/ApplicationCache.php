@@ -40,6 +40,30 @@ final class ApplicationCache
         );
     }
 
+    /**
+     * Key of a rendered public HTML page. It changes whenever settings, content
+     * or blog posts are saved, so an admin edit never waits for the TTL.
+     */
+    public static function publicHtmlKey(string $host, string $path, array $query, string $locale): string
+    {
+        $versions = implode('.', array_map(
+            fn (string $namespace) => self::namespaceVersion($namespace),
+            ['public-html', 'settings', 'public-api:content', 'public-api:blog']
+        ));
+
+        return sprintf(
+            'salatime:public-html:%s:%s:%s',
+            self::SCHEMA_VERSION,
+            hash('sha256', $versions),
+            hash('sha256', json_encode([$host, $path, $query, $locale], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE))
+        );
+    }
+
+    public static function invalidatePublicHtml(): void
+    {
+        self::invalidateNamespace('public-html');
+    }
+
     public static function settingsKey(string $context): string
     {
         return sprintf(

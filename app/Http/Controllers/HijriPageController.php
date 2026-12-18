@@ -192,6 +192,10 @@ class HijriPageController extends Controller
             // A noindex page must not expire on the new Hijri year without being re-rendered.
             $ttl = min($ttl, 3600);
         }
+        // The pages show today's (UTC) date: a cached copy ends at the next UTC midnight.
+        $now = CarbonImmutable::now('UTC');
+        $ttl = max(1, min($ttl, (int) $now->diffInSeconds($now->addDay()->startOfDay())));
+        $browserTtl = min($ttl, (int) config('performance.html_cache_browser_ttl'));
 
         return response()->view($view, $data + [
             'locale' => $locale,
@@ -203,6 +207,6 @@ class HijriPageController extends Controller
             'worldUrl' => $this->catalog->url($locale),
             'hubUrl' => self::url($locale),
             'pages' => $this,
-        ])->header('Cache-Control', "public, max-age=$ttl, s-maxage=$ttl")->header('Vary', 'Accept-Encoding');
+        ])->header('Cache-Control', "public, max-age=$browserTtl, s-maxage=$ttl")->header('Vary', 'Accept-Encoding');
     }
 }

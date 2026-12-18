@@ -8,6 +8,13 @@
     <meta name="description" content="Support for {{ config('settings.application.company_name') }}">
     <meta name="robots" content="index,follow">
     <link rel="canonical" href="{{ config('seo.site_url') }}/support">
+    @include('shared.page-schema', [
+        'schemaType' => 'ContactPage',
+        'schemaName' => config('settings.application.company_name').' – Support',
+        'schemaDescription' => 'Support for '.config('settings.application.company_name'),
+        'schemaUrl' => config('seo.site_url').'/support',
+        'schemaLanguage' => 'en',
+    ])
     <link rel="shortcut icon" href="{{ asset(config('settings.application.web_icon') ?? 'favicon.ico') }}" />
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

@@ -6,6 +6,14 @@
     RewriteEngine On
     RewriteOptions AllowNoSlash
 
+    # The home page is "/" only: a client request for /index.php answers 301 to "/".
+    # (THE_REQUEST is the original request line, so Laravel's own internal rewrite
+    # to index.php never matches.)
+    RewriteCond %{HTTP_HOST} ^(?:www\.)?salatime\.net(?::[0-9]+)?$ [NC]
+    RewriteCond %{REQUEST_METHOD} ^(?:GET|HEAD)$
+    RewriteCond %{THE_REQUEST} "\s/+index\.php/*(?:\?|\s)" [NC]
+    RewriteRule ^ https://salatime.net/ [R=301,L,QSD]
+
     # Work with either DocumentRoot: project root or public/ directly.
     # Only redirect client-supplied /public paths, never an internal rewrite.
     RewriteCond %{HTTP_HOST} ^(?:www\.)?salatime\.net(?::[0-9]+)?$ [NC]

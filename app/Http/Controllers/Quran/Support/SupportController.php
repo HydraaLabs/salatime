@@ -26,7 +26,7 @@ class SupportController extends Controller
     {
         return response()
             ->view($view)
-            ->header('Cache-Control', 'public, max-age=3600, s-maxage=3600')
+            ->header('Cache-Control', 'public, max-age='.config('performance.html_cache_browser_ttl').', s-maxage='.config('performance.html_cache_ttl'))
             ->header('Vary', 'Accept-Encoding');
     }
 }

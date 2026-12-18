@@ -79,8 +79,15 @@ $statelessPublicMiddleware = [
     \App\Http\Middleware\VerifyCsrfToken::class,
 ];
 
-Route::withoutMiddleware($statelessPublicMiddleware)->group(function () {
+Route::withoutMiddleware($statelessPublicMiddleware)->middleware('public.html.cache')->group(function () {
     Route::get('/', [ViewController::class, 'landingPage'])->name('landing')->middleware('install');
+    // Localized home pages (hreflang cluster with "/"). "/en" is the same page as "/".
+    Route::get('en', fn () => redirect('/', 301));
+    foreach (array_diff(array_keys(config('landing_locales.locales')), ['en']) as $landingLocale) {
+        Route::get($landingLocale, [ViewController::class, 'landingPage'])
+            ->defaults('landingLocale', $landingLocale)
+            ->name("landing.$landingLocale")->middleware('install');
+    }
     Route::get('sitemap.xml', SitemapController::class)->name('sitemap');
 
     foreach (config('prayer_pages.locales') as $locale => $settings) {
@@ -303,7 +310,8 @@ Route::middleware(['admin', 'install'])->group(callback: function () {
         ->middleware('invalidate.application-cache:content')
         ->name('delete-prayer-times');
 
-    Route::apiResource('blog-posts', BlogController::class)->parameters(['blog-posts' => 'blog']);
+    Route::apiResource('blog-posts', BlogController::class)->parameters(['blog-posts' => 'blog'])
+        ->middleware('invalidate.application-cache:blog');
     Route::post('blog-posts-upload-image', [BlogController::class, 'uploadContentImage'])->name('blog-posts.upload-image');
     Route::post('blog-posts-upload-chunk', [BlogController::class, 'uploadThumbnailChunk'])->name('blog-posts.upload-chunk');
     Route::get('blog-posts-upload-chunk/status', [BlogController::class, 'thumbnailUploadStatus'])->name('blog-posts.upload-chunk.status');

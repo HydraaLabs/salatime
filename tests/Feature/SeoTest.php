@@ -67,7 +67,9 @@ class SeoTest extends TestCase
             '~<title>Horaires de prière Fès aujourd’hui – Fajr \d{2}:\d{2}, Maghrib \d{2}:\d{2}</title>~u',
             $response->getContent()
         );
-        $this->assertLessThanOrEqual(60, $response->getMaxAge());
+        // Today's times are in the page: the shared cache ends at the city's local midnight (browsers keep it 10 minutes).
+        $this->assertLessThanOrEqual(86400, (int) $response->headers->getCacheControlDirective('s-maxage'));
+        $this->assertLessThanOrEqual(600, (int) $response->headers->getCacheControlDirective('max-age'));
     }
 
     public function test_arabic_city_page_uses_rtl_and_translated_content(): void

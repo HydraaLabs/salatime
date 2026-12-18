@@ -33,6 +33,14 @@
     <meta name="twitter:title" content="{{ $blogTitle }}">
     <meta name="twitter:description" content="{{ $blogDescription }}">
     <meta name="twitter:image" content="{{ asset(config('seo.social_image')) }}">
+    @include('shared.page-schema', [
+        'schemaType' => 'CollectionPage',
+        'schemaName' => $blogTitle,
+        'schemaDescription' => $blogDescription,
+        'schemaUrl' => $blogCanonical,
+        'schemaLanguage' => $ui['tag'],
+        'schemaItems' => $posts->mapWithKeys(fn ($post) => [\App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale, $post->slug) => $post->title])->all(),
+    ])
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=20260827">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

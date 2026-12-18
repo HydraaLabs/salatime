@@ -80,7 +80,9 @@ class CountryPrayerOverviewTest extends TestCase
                 $response->assertSee($city['timezone']);
             }
             $response->assertSee(__('prayer_pages.country_time_note', ['country' => $catalog->countries()[$code]['names']['en']], 'en'));
-            $this->assertLessThanOrEqual(3600, $response->getMaxAge());
+            // Today's times of several cities: the page ends at the earliest local midnight.
+            $this->assertLessThanOrEqual(86400, (int) $response->headers->getCacheControlDirective('s-maxage'));
+            $this->assertGreaterThan(0, (int) $response->headers->getCacheControlDirective('s-maxage'));
         }
     }
 
@@ -134,7 +136,9 @@ class CountryPrayerOverviewTest extends TestCase
         $this->app->instance(PrayerPageService::class, $service);
         $response = $this->get(app(PrayerPageCatalog::class)->url('en'))->assertOk();
         $this->assertSame([], $response->viewData('countryOverview'));
-        $this->assertSame(3600, $response->getMaxAge());
+        // No date-dependent content: kept for the full 48 hours at the edge, 10 minutes in browsers.
+        $this->assertSame(172800, (int) $response->headers->getCacheControlDirective('s-maxage'));
+        $this->assertSame(600, (int) $response->headers->getCacheControlDirective('max-age'));
         $response->assertSee('Prayer times around the world');
     }
 
