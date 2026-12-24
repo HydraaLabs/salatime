@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 class SiteMenu
 {
     /** The home page in $locale: "/", "/fr", "/ar"... never the "?lang=" form, which redirects. */
-    public static function homeUrl(string $locale): string
+    public static function home(string $locale): string
     {
         return rtrim(config('seo.site_url'), '/').config("landing_locales.locales.$locale.path", '/');
     }
@@ -18,7 +18,7 @@ class SiteMenu
     /** @return array<int, array{key: string, url: string, label: string}> */
     public static function items(string $locale): array
     {
-        $home = self::homeUrl($locale);
+        $home = self::home($locale);
         $world = Route::has("prayer-pages.$locale.world") ? "prayer-pages.$locale.world" : 'prayer-pages.en.world';
         $ui = config("blog.ui.$locale", config('blog.ui.en'));
 

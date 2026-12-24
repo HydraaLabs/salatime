@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'qibla_guide' => 'Cómo encontrar la dirección de la alquibla',
     'brand_tagline' => 'Horarios de oración precisos, Corán y Qibla',
     'home' => 'Inicio',
     'privacy' => 'Privacidad',

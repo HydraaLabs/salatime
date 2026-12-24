@@ -2,7 +2,7 @@
      Expects $locale; optional
      $alternates (language tag => url, for the language picker), $menuCurrent (SiteMenu key). --}}
 @php
-    $shHome = \App\Support\SiteMenu::homeUrl($locale);
+    $shHome = \App\Support\SiteMenu::home($locale);
     $shItems = \App\Support\SiteMenu::items($locale);
     $shCurrent = $menuCurrent ?? null;
     $shMenuLabel = config("blog.ui.$locale.nav_menu", 'Menu');

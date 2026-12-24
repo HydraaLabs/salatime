@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'qibla_guide' => 'Comment trouver la direction de la qibla',
     'brand_tagline' => 'Horaires de prière précis, Coran et Qibla',
     'home' => 'Accueil',
     'privacy' => 'Confidentialité',

@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Services\Hijri\HijriCalendar;
 use App\Services\Prayer\PrayerCityInsights;
 use App\Services\Prayer\PrayerIndexPolicy;
 use App\Services\Prayer\PrayerPageCatalog;
@@ -47,8 +48,10 @@ class PrayerPageController extends Controller
 
         if ($country !== null) {
             // The catalog contains major cities/capitals, but no population ranking.
-            // Cover distinct time zones first and keep selection stable across languages.
+            // Cover distinct time zones first, with a stable alphabetical tie-breaker.
             $candidates = collect($cities)->sortBy(fn ($city) => $city['names']['en'], SORT_NATURAL | SORT_FLAG_CASE);
+            // Keep time-zone coverage and prefer curated cities within each zone.
+            $candidates = $candidates->sortByDesc(fn ($city) => $policy->isIndexable($locale, $code, $city['slug']));
             $representatives = $candidates->unique('timezone')->take(8);
             $selectedSlugs = $representatives->pluck('slug')->all();
             $overviewCities = $representatives->concat($candidates->reject(fn ($city) => in_array($city['slug'], $selectedSlugs, true)))->take(8);
@@ -68,7 +71,7 @@ class PrayerPageController extends Controller
         ), $ttl);
     }
 
-    public function show(Request $request, PrayerPageService $service, PrayerPageCatalog $catalog, PrayerIndexPolicy $policy, PrayerCityInsights $insightsService): Response
+    public function show(Request $request, PrayerPageService $service, PrayerPageCatalog $catalog, PrayerIndexPolicy $policy, PrayerCityInsights $insightsService, HijriCalendar $calendar): Response
     {
         [$locale, $localeConfig] = $this->localeContext($request);
         $code = $this->countryCode($request, $catalog, $locale);
@@ -81,6 +84,8 @@ class PrayerPageController extends Controller
         $now = $service->cityNow($timezone);
         $schedule = $service->schedule($code.'/'.$city, $cityConfig, $now->subDay()->startOfDay(), 9);
         $today = $schedule[1];
+        // Convert the city's calendar date, independent of the UTC day.
+        $hijriMonth = $calendar->fromGregorian($now->shiftTimezone('UTC'));
         $nextPrayer = $service->nextPrayer($today, $schedule[2], $now, $schedule[0]);
         $weeklySchedule = array_slice($schedule, 1, 7);
         $monthlySchedule = $service->schedule($code.'/'.$city, $cityConfig, $now->startOfMonth(), $now->daysInMonth);
@@ -114,7 +119,7 @@ class PrayerPageController extends Controller
 
         return $this->publicResponse('prayer_pages.show', compact(
             'locale', 'localeConfig', 'cityConfig', 'cityName', 'countryName', 'countryUrl', 'worldUrl',
-            'timezone', 'today', 'nextPrayer', 'weeklySchedule', 'monthlySchedule', 'nearbyCities',
+            'timezone', 'today', 'hijriMonth', 'nextPrayer', 'weeklySchedule', 'monthlySchedule', 'nearbyCities',
             'canonical', 'alternates', 'robots', 'hreflang', 'insights', 'methodText', 'seoTitle', 'seoDescription', 'prayerInstants'
         ), $ttl);
     }

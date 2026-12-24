@@ -1,4 +1,4 @@
-@php $homeUrl = \App\Support\SiteMenu::homeUrl($locale); @endphp
+@php $homeUrl = \App\Support\SiteMenu::home($locale); @endphp
 <div class="container breadcrumbs" aria-label="{{ __('prayer_pages.breadcrumb') }}">
     <a href="{{ $homeUrl }}">{{ __('prayer_pages.home') }}</a><span>›</span>
     @foreach($trail as $i => [$name, $href])

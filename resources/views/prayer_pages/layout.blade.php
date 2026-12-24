@@ -179,7 +179,6 @@
 </head>
 <body>
     @php
-        $homeUrl = \App\Support\SiteMenu::homeUrl($locale);
         $menuCurrent = request()->routeIs('hijri-pages.*') ? 'hijri' : (request()->routeIs('prayer-pages.*') ? 'prayer_times' : null);
     @endphp
     @include('shared.site-header', ['alternates' => $alternates, 'menuCurrent' => $menuCurrent])

@@ -9,7 +9,7 @@
 @section('description', $description)
 @push('structured-data')
 @php
-    $homeUrl = \App\Support\SiteMenu::homeUrl($locale);
+    $homeUrl = \App\Support\SiteMenu::home($locale);
     $schema = [
         '@context' => 'https://schema.org', '@type' => 'CollectionPage',
         'url' => $canonical, 'name' => $heading, 'description' => $description,
@@ -17,7 +17,7 @@
         'isPartOf' => ['@id' => config('seo.site_url').'/#website'],
         'publisher' => ['@id' => config('seo.site_url').'/#organization'],
         'breadcrumb' => ['@type' => 'BreadcrumbList', 'itemListElement' => array_merge([
-            ['@type' => 'ListItem', 'position' => 1, 'name' => __('prayer_pages.home'), 'item' => config('seo.site_url').'/'],
+            ['@type' => 'ListItem', 'position' => 1, 'name' => __('prayer_pages.home'), 'item' => $homeUrl],
             ['@type' => 'ListItem', 'position' => 2, 'name' => __('prayer_pages.world_heading'), 'item' => $worldUrl],
         ], $country ? [['@type' => 'ListItem', 'position' => 3, 'name' => $countryName, 'item' => $canonical]] : [])],
         'mainEntity' => ['@type' => 'ItemList', 'numberOfItems' => count($items),
