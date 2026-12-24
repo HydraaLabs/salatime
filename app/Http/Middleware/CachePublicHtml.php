@@ -42,6 +42,10 @@ class CachePublicHtml
 
         $store = Cache::store(config('performance.html_cache_store') ?: null);
         $key = ApplicationCache::publicHtmlKey($request->getHost(), $request->getPathInfo(), $query, app()->getLocale());
+        // Retire only Moroccan timetable HTML generated under the old timezone rules.
+        if ($request->route('countryCode') === 'MA') {
+            $key .= ':tz2026c';
+        }
         $cached = $store->get($key);
 
         if (is_array($cached) && isset($cached['body'], $cached['status'], $cached['headers'], $cached['expires_at'])) {

@@ -248,7 +248,7 @@
         </div>
     </section>
 
-@php($nextPrayerClient = ['tz' => $timezone, 'city' => $cityName, 'tomorrow' => __('prayer_pages.tomorrow'), 'prayers' => $prayerInstants])
+@php($nextPrayerClient = ['tz' => $today['event_zone'] ?? $timezone, 'city' => $cityName, 'tomorrow' => __('prayer_pages.tomorrow'), 'prayers' => $prayerInstants])
 <script>
 // This page may be served from a cache that was built earlier today: the browser picks
 // the next prayer itself from the exact prayer times of yesterday, today and tomorrow.

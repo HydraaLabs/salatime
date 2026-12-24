@@ -48,8 +48,9 @@ is directed to a local timetable.
 The date is local to the city. Daily, weekly and current-month schedules render
 on the server. Noon is used to determine the daytime UTC offset on clock-change
 dates. Next-prayer selection includes the previous day's Isha after midnight.
-HTTP caching stops at the next prayer/local midnight, capped at 60 seconds.
-Calendar cache keys include coordinates, method, school, timezone and version.
+City HTML expires at local midnight (see [HTML cache](html-cache.md)).
+The 30-hour city schedule cache key includes coordinates, method, school and
+time zone. Casablanca schedules also include the effective rule set.
 The shared Asr calculation now uses the requested date and longitude rather
 than the server clock; the mobile calendar cache version was incremented too.
 
@@ -59,6 +60,30 @@ FAQPage structured data. Directories use CollectionPage/ItemList/BreadcrumbList.
 All URLs are in `/sitemap.xml`, and the homepage links to the world directory.
 Search is accent-insensitive and works with names in all six languages.
 Unknown countries, city slugs and mismatched country/city pairs return HTTP 404.
+
+## Morocco time zone check (September 2026)
+
+Keep `Africa/Casablanca`. On 20 September 2026 at 01:00 UTC, local time
+went from 01:59:59 +01 to 01:00:00 +00. PHP builds with older time zone data
+can still report +01 after the transition.
+
+For the web timetables only, PrayerPageService checks the native offset at
+the exact transition. When missing, it uses the last zone era in IANA
+2026c (africa, Zone Africa/Casablanca, final line 0 - +00) from that
+instant onward. Midnight on 20 September was still +01. The six daytime
+events use GMT. Earlier dates retain their original rules. The country
+overview, day boundary, event timestamps and browser calendar follow the
+same effective zone. The displayed geographic identifier stays unchanged.
+The fallback automatically yields to an updated PHP runtime. Recheck
+IANA releases if legislation changes while the host still runs old rules.
+Only the MA country and city HTML cache keys carry the tz2026c suffix.
+The mobile API and system-wide configuration are outside this change.
+
+Run `php vendor/bin/phpunit tests/Feature/PrayerTimezoneTest.php` to
+check the transition, schedule cache, FAQ and countdown. Check both web
+and CLI runtimes when updating PHP. The native Casablanca offset at
+2026-09-20 01:00 UTC should be +00 on both. Some system builds always
+return `0.system` from `timezone_version_get()`, so check the actual offset.
 
 ## Verification and release
 

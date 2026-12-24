@@ -6,7 +6,6 @@ use App\Services\Prayer\PrayerCityInsights;
 use App\Services\Prayer\PrayerIndexPolicy;
 use App\Services\Prayer\PrayerPageCatalog;
 use App\Services\Prayer\PrayerPageService;
-use Carbon\CarbonImmutable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
 
@@ -54,12 +53,12 @@ class PrayerPageController extends Controller
             $selectedSlugs = $representatives->pluck('slug')->all();
             $overviewCities = $representatives->concat($candidates->reject(fn ($city) => in_array($city['slug'], $selectedSlugs, true)))->take(8);
             foreach ($overviewCities as $city) {
-                $now = CarbonImmutable::now($city['timezone']);
+                $now = $service->cityNow($city['timezone']);
                 $countryOverview[] = $city + [
                     'today' => $service->schedule($code.'/'.$city['slug'], $city, $now->startOfDay(), 1)[0],
                 ];
                 // A country can span dates: no row may remain cached past its local midnight.
-                $ttl = max(0, min($ttl, (int) $now->diffInSeconds($now->addDay()->startOfDay())));
+                $ttl = max(0, min($ttl, $service->secondsToMidnight($now)));
             }
         }
 
@@ -79,7 +78,7 @@ class PrayerPageController extends Controller
         abort_unless(isset($cities[$city]), 404);
         $cityConfig = $cities[$city] + ['slug' => $city];
         $timezone = $cityConfig['timezone'];
-        $now = CarbonImmutable::now($timezone);
+        $now = $service->cityNow($timezone);
         $schedule = $service->schedule($code.'/'.$city, $cityConfig, $now->subDay()->startOfDay(), 9);
         $today = $schedule[1];
         $nextPrayer = $service->nextPrayer($today, $schedule[2], $now, $schedule[0]);
@@ -105,7 +104,7 @@ class PrayerPageController extends Controller
         // Today's times are in the title, the description and the page: the cached copy
         // ends at the city's local midnight. The browser picks the next prayer itself
         // from `$prayerInstants`, so a prayer boundary no longer needs a new render.
-        $ttl = max(1, (int) $now->diffInSeconds($now->addDay()->startOfDay()));
+        $ttl = max(1, $service->secondsToMidnight($now));
         $prayerInstants = array_map(fn ($prayer) => [
             'key' => $prayer['key'],
             'label' => __('prayer_pages.prayers.'.$prayer['key']),
