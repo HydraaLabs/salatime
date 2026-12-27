@@ -46,7 +46,7 @@ class MobileAccountMailTransportTest extends TestCase
         $this->assertCount(1, $sent);
         $email = $sent->first()->getOriginalMessage();
         $this->assertSame('site@example.test', $email->getFrom()[0]->getAddress());
-        $this->assertSame('SalaTime — Vérifiez votre adresse e-mail', $email->getSubject());
+        $this->assertSame('SalaTime — Verify your email address', $email->getSubject());
         $this->assertStringContainsString('123456', $email->getTextBody());
     }
 
@@ -75,7 +75,7 @@ class MobileAccountMailTransportTest extends TestCase
             $this->assertSame('SalaTime accounts', $email->getFrom()[0]->getName());
             $this->assertStringContainsString('654321', $email->getTextBody());
         }
-        $this->assertSame('SalaTime — Réinitialisez votre mot de passe', $sent->last()->getOriginalMessage()->getSubject());
+        $this->assertSame('SalaTime — Reset your password', $sent->last()->getOriginalMessage()->getSubject());
     }
 
     public function test_incomplete_dedicated_configuration_does_not_change_existing_delivery(): void
@@ -108,7 +108,7 @@ class MobileAccountMailTransportTest extends TestCase
     public function test_codes_render_branded_html_and_plain_text_for_both_purposes(): void
     {
         foreach (['verify', 'reset'] as $purpose) {
-            $account = new MobileAccount(['name' => '<Amine>', 'email' => 'reader@example.test']);
+            $account = new MobileAccount(['name' => '<Amine>', 'email' => 'reader@example.test', 'locale' => 'fr']);
             $account->notify(new AccountCode('012345', $purpose));
             $email = Mail::mailer()->getSymfonyTransport()->messages()->last()->getOriginalMessage();
             $html = $email->getHtmlBody();

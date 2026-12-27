@@ -30,7 +30,7 @@ class AccountLocale
         return self::supported($value) ?? 'en';
     }
 
-    public static function forAccount(MobileAccount $account): string
+    public static function forAccount(MobileAccount $account, string $default = 'en'): string
     {
         if ($account->locale !== null) {
             return self::normalize($account->locale);
@@ -39,10 +39,10 @@ class AccountLocale
             $raw = DB::table('mobile_preferences')->where('mobile_account_id', $account->getKey())->value('preferences');
             $preferences = is_string($raw) ? json_decode($raw, true, 32) : null;
 
-            return self::normalize(is_array($preferences) ? ($preferences['language'] ?? null) : null);
+            return self::supported(is_array($preferences) ? ($preferences['language'] ?? null) : null) ?? $default;
         }
 
-        return 'en';
+        return $default;
     }
 
     public static function forRegistration(Request $request): string
@@ -50,7 +50,13 @@ class AccountLocale
         if ($request->exists('locale')) {
             return self::normalize($request->input('locale'));
         }
-        // Older clients only identify their language through this header.
+
+        return self::fromHeader($request);
+    }
+
+    /** Older clients only identify their language through Accept-Language. */
+    public static function fromHeader(Request $request): string
+    {
         foreach (AcceptHeader::fromString($request->header('Accept-Language'))->all() as $language) {
             if ($language->getQuality() > 0 && ($supported = self::supported($language->getValue())) !== null) {
                 return $supported;
