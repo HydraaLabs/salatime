@@ -8,7 +8,7 @@ use Illuminate\Support\Facades\DB;
 
 class EmailCodes
 {
-    public function send(MobileAccount $account, string $purpose): void
+    public function send(MobileAccount $account, string $purpose, string $fallbackLocale = 'en'): void
     {
         if (! config('mobile_auth.mail_enabled')) {
             return;
@@ -18,7 +18,7 @@ class EmailCodes
             ['mobile_account_id' => $account->id, 'purpose' => $purpose],
             ['token_hash' => $this->hash($code), 'attempts' => 0, 'expires_at' => now()->addMinutes(15), 'created_at' => now(), 'updated_at' => now()]
         );
-        $account->notify(new AccountCode($code, $purpose));
+        $account->notify(new AccountCode($code, $purpose, $fallbackLocale));
     }
 
     /** Five attempts in total per code, with a row lock across concurrent requests. */

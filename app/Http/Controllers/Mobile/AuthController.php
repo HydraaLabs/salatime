@@ -65,7 +65,7 @@ class AuthController extends Controller
             }
             throw $error;
         }
-        $this->deliverCode($account, 'verify');
+        $this->deliverCode($account, 'verify', $request);
 
         $response = $this->session($account, $request, 201);
         $this->welcomes->afterRegistration($account);
@@ -109,7 +109,7 @@ class AuthController extends Controller
         $data = $request->validate(['email' => 'required|email:rfc|max:254']);
         $account = MobileAccount::where('email', $data['email'])->whereNotNull('password')->first();
         if ($account) {
-            $this->deliverCode($account, 'reset');
+            $this->deliverCode($account, 'reset', $request);
         }
 
         return response()->json(['data' => ['message' => 'If this account exists, a reset code has been sent.']]);
@@ -136,7 +136,7 @@ class AuthController extends Controller
     {
         $this->requireMail();
         if (! $request->user()->email_verified_at) {
-            $this->deliverCode($request->user(), 'verify');
+            $this->deliverCode($request->user(), 'verify', $request);
         }
 
         return response()->json(['data' => ['message' => 'A verification code has been sent if verification is needed.']]);
@@ -313,10 +313,11 @@ class AuthController extends Controller
         abort_unless(config('mobile_auth.mail_enabled'), 503, 'Email recovery is not configured.');
     }
 
-    private function deliverCode(MobileAccount $account, string $purpose): void
+    private function deliverCode(MobileAccount $account, string $purpose, Request $request): void
     {
         try {
-            $this->codes->send($account, $purpose);
+            // The header only matters for old accounts without a stored language.
+            $this->codes->send($account, $purpose, AccountLocale::fromHeader($request));
         } catch (\Throwable $error) {
             // Never log codes, addresses, passwords or provider tokens.
             report(new \RuntimeException('SalaTime account email could not be delivered.'));

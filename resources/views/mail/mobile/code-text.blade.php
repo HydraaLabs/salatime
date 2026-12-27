@@ -1,15 +1,16 @@
-SalaTime — {{ $verify ? 'Vérifiez votre adresse e-mail' : 'Réinitialisez votre mot de passe' }}
+SalaTime — {!! $copy['title'] !!}
 
-Bonjour{!! $name !== '' ? ' '.$name : '' !!},
+{!! str_replace(':name', $name, $copy['greeting']) !!}
 
-{{ $verify ? 'Saisissez ce code dans SalaTime pour vérifier votre adresse e-mail.' : 'Saisissez ce code dans SalaTime pour réinitialiser votre mot de passe.' }}
+{!! $copy['intro'] !!}
 
-Votre code de confirmation : {!! $code !!}
+{!! $copy['code_label'] !!} : {!! $code !!}
 
-Ce code expire dans 15 minutes. Ne le communiquez à personne.
-Si vous n’êtes pas à l’origine de cette demande, vous pouvez ignorer cet e-mail.
+{!! $copy['expiry'] !!}
+{!! $copy['ignore'] !!}
 
-À très bientôt,
-L’équipe SalaTime
+{!! $copy['farewell'] !!}
+{!! $copy['team'] !!}
 
-Politique de confidentialité : {{ $siteUrl }}/privacy-policy
+{!! $copy['reason'] !!}
+{!! $copy['privacy'] !!} : {{ $siteUrl }}/privacy-policy
