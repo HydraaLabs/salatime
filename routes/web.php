@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Dashboard\DashboardController;
+use App\Http\Controllers\Dashboard\UsageStatsController;
 use App\Http\Controllers\Installer\CompanySettingController;
 use App\Http\Controllers\Installer\DatabaseManagerController;
 use App\Http\Controllers\Installer\InitialSetupController;
@@ -262,6 +263,14 @@ Route::middleware(['auth', 'authorize', 'install'])->controller(ViewController::
         ->middleware('can:view_setting');
     $router->get('landing/seo', 'landingSeo')
         ->name('landing-seo.view')
+        ->middleware('can:view_setting');
+
+    // App usage read from Google Analytics; see docs/usage-stats.md.
+    $router->get('usage-stats', [UsageStatsController::class, 'index'])
+        ->name('usage-stats.view')
+        ->middleware('can:view_setting');
+    $router->get('usage-stats/data', [UsageStatsController::class, 'data'])
+        ->name('usage-stats.data')
         ->middleware('can:view_setting');
 
     $router->get('blog/list', 'blogList')

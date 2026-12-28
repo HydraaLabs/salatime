@@ -3,6 +3,7 @@
 return [
 
     'dashboard' => 'لوحة التحكم',
+    'usage_stats' => 'استخدام التطبيق',
     'administrator' => 'المسؤول',
     'roles' => 'الأدوار',
     'users' => 'المستخدمون',

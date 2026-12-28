@@ -1,0 +1,104 @@
+{
+    "usage": {
+        "title": "استخدام التطبيق",
+        "subtitle": "أندرويد و iOS، أيام كاملة حتى الأمس، مقارنة بالفترة السابقة",
+        "period": "الفترة",
+        "days": "{count} يومًا",
+        "features": "الميزات المفتوحة",
+        "per_day": "{name}: عدد مرات الفتح يوميًا",
+        "change": "{change} مقارنة بالفترة السابقة",
+        "new_short": "جديد",
+        "new": "لا استخدام في الفترة السابقة",
+        "empty": "لا توجد بيانات لهذه الفترة",
+        "retry": "إعادة المحاولة",
+        "note": "الأرقام هي عدد الشاشات المفتوحة حسب Google Analytics. لا يُحتسب من أوقف الإحصاءات في التطبيق، ولا يُرسل أبدًا الدعاء أو السورة أو المكان المختار.",
+        "totals": {
+            "users": "المستخدمون النشطون",
+            "sessions": "الجلسات",
+            "views": "الشاشات المفتوحة"
+        },
+        "tables": {
+            "screens": "كل الشاشات",
+            "actions": "الإجراءات",
+            "countries": "المستخدمون حسب البلد"
+        },
+        "errors": {
+            "not_configured": {
+                "title": "لم يتم ربط Google Analytics",
+                "text": "اضبط GA4_PROPERTY_ID و GA4_CREDENTIALS_PATH على الخادم (docs/usage-stats.md)."
+            },
+            "unavailable": {
+                "title": "الإحصاءات غير متاحة حاليًا",
+                "text": "لم يستجب Google Analytics أو رفض الوصول. السبب موجود في سجل Laravel."
+            }
+        },
+        "groups": {
+            "quran": "قراءة القرآن",
+            "audio": "الاستماع إلى القرآن",
+            "dua": "الأدعية المقروءة",
+            "dhikr": "الأذكار",
+            "hadith": "الأحاديث المقروءة",
+            "mosques": "البحث عن المساجد",
+            "qibla": "القبلة",
+            "names": "أسماء الله الحسنى",
+            "zakat": "حاسبة الزكاة",
+            "calendar": "التقويم الهجري",
+            "prayer_month": "أوقات الشهر",
+            "wallpapers": "الخلفيات المفتوحة"
+        },
+        "screens": {
+            "home": "الرئيسية",
+            "onboarding": "الإعداد الأول",
+            "background_location": "الموقع في الخلفية",
+            "dhikr": "الأذكار",
+            "dhikr_counter": "عداد الذكر",
+            "dhikr_add": "إضافة ذكر",
+            "qibla": "القبلة",
+            "mosques": "المساجد القريبة",
+            "dua": "قائمة الأدعية",
+            "dua_detail": "قراءة دعاء",
+            "dua_add": "إضافة دعاء",
+            "names_of_allah": "أسماء الله الحسنى",
+            "names_of_allah_detail": "تفاصيل اسم من الأسماء الحسنى",
+            "hadith_chapters": "أبواب الحديث",
+            "hadith_list": "قائمة الأحاديث",
+            "hadith_detail": "قراءة حديث",
+            "hadith_books": "كتب الحديث",
+            "zakat_calculator": "حاسبة الزكاة",
+            "zakat_detail": "تفاصيل الزكاة",
+            "quran_surahs": "قائمة السور",
+            "quran_reader": "قارئ القرآن",
+            "settings": "الإعدادات",
+            "reciters": "القراء",
+            "audio_player": "مشغل القرآن الصوتي",
+            "prayer_adjustment": "تعديل أوقات الصلاة",
+            "calculation_method": "طريقة الحساب",
+            "account": "الحساب",
+            "reading_progress": "تقدم القراءة",
+            "prayer_markers": "متابعة الصلوات",
+            "islamic_calendar": "التقويم الهجري",
+            "prayer_share": "مشاركة أوقات الصلاة",
+            "additional_reminders": "تذكيرات إضافية",
+            "reminder_timing": "توقيت التذكير",
+            "prayer_month": "أوقات الشهر",
+            "personal_dhikr": "أذكاري الخاصة",
+            "athkar_category": "فئة أذكار",
+            "notification_settings": "إعدادات الإشعارات",
+            "notification_phase": "مرحلة الإشعار",
+            "upcoming_prayer_alarms": "التنبيهات القادمة",
+            "offline_quran_reader": "قارئ القرآن دون اتصال",
+            "wallpaper_detail": "عرض خلفية",
+            "local_dhikr_counter": "عداد ذكر خاص",
+            "local_dua_detail": "قراءة دعاء خاص",
+            "more": "المزيد"
+        },
+        "actions": {
+            "surah_search": "البحث عن السور",
+            "reciter_search": "البحث عن القراء",
+            "account_sign_up": "الحسابات المنشأة",
+            "account_sign_in": "عمليات تسجيل الدخول",
+            "cloud_sync": "المزامنة السحابية",
+            "setup_completed": "الإعداد الأول المكتمل"
+        }
+    }
+}
