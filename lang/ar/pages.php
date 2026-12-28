@@ -22,6 +22,7 @@ return [
     'import_quran' => 'استيراد القرآن',
     'sura_list' => 'قائمة السور',
     'dashboard' => 'لوحة التحكم',
+    'usage_stats' => 'استخدام التطبيق',
     'my_profile' => 'ملفي الشخصي',
     'add_prayer_time' => 'إضافة وقت صلاة',
     'prayer_times' => 'مواقيت الصلاة',

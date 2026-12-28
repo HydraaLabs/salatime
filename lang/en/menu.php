@@ -3,6 +3,7 @@
 return [
 
     'dashboard' => 'Dashboard',
+    'usage_stats' => 'App Usage',
     'administrator' => 'Administrator',
     'roles' => 'Roles',
     'users' => 'Users',

@@ -1,0 +1,104 @@
+{
+    "usage": {
+        "title": "App usage",
+        "subtitle": "Android and iOS, full days up to yesterday, compared with the previous period",
+        "period": "Period",
+        "days": "{count} days",
+        "features": "Features opened",
+        "per_day": "{name}: times opened per day",
+        "change": "{change} vs previous period",
+        "new_short": "New",
+        "new": "No use in the previous period",
+        "empty": "No data for this period",
+        "retry": "Try again",
+        "note": "Counts are screens opened, from Google Analytics. People who turned statistics off in the app are not counted, and which dua, surah or place was chosen is never sent.",
+        "totals": {
+            "users": "Active users",
+            "sessions": "Sessions",
+            "views": "Screens opened"
+        },
+        "tables": {
+            "screens": "All screens",
+            "actions": "Actions",
+            "countries": "Users by country"
+        },
+        "errors": {
+            "not_configured": {
+                "title": "Google Analytics is not connected",
+                "text": "Set GA4_PROPERTY_ID and GA4_CREDENTIALS_PATH on the server (docs/usage-stats.md)."
+            },
+            "unavailable": {
+                "title": "Statistics are unavailable right now",
+                "text": "Google Analytics did not answer or refused access. The reason is in the Laravel log."
+            }
+        },
+        "groups": {
+            "quran": "Quran reading",
+            "audio": "Quran listening",
+            "dua": "Duas read",
+            "dhikr": "Dhikr and athkar",
+            "hadith": "Hadiths read",
+            "mosques": "Mosques searched",
+            "qibla": "Qibla",
+            "names": "Names of Allah",
+            "zakat": "Zakat calculator",
+            "calendar": "Hijri calendar",
+            "prayer_month": "Prayer times by month",
+            "wallpapers": "Wallpapers opened"
+        },
+        "screens": {
+            "home": "Home",
+            "onboarding": "First setup",
+            "background_location": "Background location",
+            "dhikr": "Dhikr",
+            "dhikr_counter": "Dhikr counter",
+            "dhikr_add": "Add a dhikr",
+            "qibla": "Qibla",
+            "mosques": "Nearby mosques",
+            "dua": "Dua list",
+            "dua_detail": "Dua opened",
+            "dua_add": "Add a dua",
+            "names_of_allah": "Names of Allah",
+            "names_of_allah_detail": "Name of Allah opened",
+            "hadith_chapters": "Hadith chapters",
+            "hadith_list": "Hadith list",
+            "hadith_detail": "Hadith opened",
+            "hadith_books": "Hadith books",
+            "zakat_calculator": "Zakat calculator",
+            "zakat_detail": "Zakat detail",
+            "quran_surahs": "Surah list",
+            "quran_reader": "Quran reader",
+            "settings": "Settings",
+            "reciters": "Reciters",
+            "audio_player": "Quran audio player",
+            "prayer_adjustment": "Prayer adjustment",
+            "calculation_method": "Calculation method",
+            "account": "Account",
+            "reading_progress": "Reading progress",
+            "prayer_markers": "Prayer tracking",
+            "islamic_calendar": "Hijri calendar",
+            "prayer_share": "Share prayer times",
+            "additional_reminders": "Additional reminders",
+            "reminder_timing": "Reminder timing",
+            "prayer_month": "Prayer times by month",
+            "personal_dhikr": "Personal dhikr",
+            "athkar_category": "Athkar category",
+            "notification_settings": "Notification settings",
+            "notification_phase": "Notification phase",
+            "upcoming_prayer_alarms": "Upcoming alarms",
+            "offline_quran_reader": "Offline Quran reader",
+            "wallpaper_detail": "Wallpaper opened",
+            "local_dhikr_counter": "Personal dhikr counter",
+            "local_dua_detail": "Personal dua opened",
+            "more": "More"
+        },
+        "actions": {
+            "surah_search": "Surah searches",
+            "reciter_search": "Reciter searches",
+            "account_sign_up": "Accounts created",
+            "account_sign_in": "Sign-ins",
+            "cloud_sync": "Cloud syncs",
+            "setup_completed": "First setups completed"
+        }
+    }
+}

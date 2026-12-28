@@ -25,6 +25,7 @@ export const defineGlobalComponents = (app) => {
 
     //Dashboard Components
     app.component('app-dashboard', defineAsyncComponent(() => import("@/components/dashboard/dashboard.vue")));
+    app.component('app-usage-stats', defineAsyncComponent(() => import("@/components/dashboard/usageStats.vue")));
 
     //App Components
     app.component('app-settings', defineAsyncComponent(() => import("@/components/setting/index.vue")));

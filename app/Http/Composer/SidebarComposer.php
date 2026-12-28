@@ -16,6 +16,12 @@ class SidebarComposer
                 'permission' => auth()->user()->can('manage_dashboard'),
             ],
             [
+                'icon' => asset('assets/img/icons/chart.svg'),
+                'name' => __('menu.usage_stats'),
+                'url' => route('usage-stats.view'),
+                'permission' => auth()->user()->can('view_setting'),
+            ],
+            [
                 'name' => __('menu.administrator'),
                 'icon' => asset('assets/img/icons/roles.svg'),
                 'permission' =>authorize_any(['view_roles', 'view_users']),

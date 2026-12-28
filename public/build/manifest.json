@@ -3,11 +3,11 @@
     "file": "assets/StepIndicator-6f55be92.css",
     "src": "StepIndicator.css"
   },
-  "_StepIndicator-f3fe66a9.js": {
+  "_StepIndicator-d8093b8e.js": {
     "css": [
       "assets/StepIndicator-6f55be92.css"
     ],
-    "file": "assets/StepIndicator-f3fe66a9.js",
+    "file": "assets/StepIndicator-d8093b8e.js",
     "imports": [
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/app.js"
@@ -25,8 +25,14 @@
   "_helper-7c41612f.js": {
     "file": "assets/helper-7c41612f.js"
   },
-  "_index-1b0557fb.js": {
-    "file": "assets/index-1b0557fb.js",
+  "_index-9de6b8da.js": {
+    "file": "assets/index-9de6b8da.js",
+    "imports": [
+      "resources/js/app.js"
+    ]
+  },
+  "_index-f5dad994.js": {
+    "file": "assets/index-f5dad994.js",
     "imports": [
       "resources/js/app.js",
       "_appFunction-d1cebf19.js"
@@ -38,11 +44,11 @@
       "__commonjsHelpers-725317a4.js"
     ]
   },
-  "_select2-0d0793eb.js": {
+  "_select2-934408d9.js": {
     "css": [
       "assets/select2-beec7137.css"
     ],
-    "file": "assets/select2-0d0793eb.js",
+    "file": "assets/select2-934408d9.js",
     "imports": [
       "resources/js/app.js",
       "__plugin-vue_export-helper-c27b6911.js"
@@ -54,37 +60,37 @@
       "_appFunction-d1cebf19.js"
     ]
   },
-  "_useDeleteModal-1d22e78e.js": {
-    "file": "assets/useDeleteModal-1d22e78e.js",
+  "_useDeleteModal-abd452b6.js": {
+    "file": "assets/useDeleteModal-abd452b6.js",
     "imports": [
       "resources/js/app.js"
     ]
   },
-  "_useEmitter-efa024b4.js": {
-    "file": "assets/useEmitter-efa024b4.js",
+  "_useEmitter-d40bda37.js": {
+    "file": "assets/useEmitter-d40bda37.js",
     "imports": [
       "resources/js/app.js"
     ]
   },
-  "_useOpenModal-bc42475c.js": {
-    "file": "assets/useOpenModal-bc42475c.js",
+  "_useOpenModal-96bd70a6.js": {
+    "file": "assets/useOpenModal-96bd70a6.js",
     "imports": [
       "resources/js/app.js"
     ]
   },
-  "_useSubmitForm-a321f343.js": {
-    "file": "assets/useSubmitForm-a321f343.js",
+  "_useSubmitForm-0a6ed041.js": {
+    "file": "assets/useSubmitForm-0a6ed041.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js"
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js"
     ]
   },
-  "_vue-quill.snow-4dc95eb9.js": {
+  "_vue-quill.snow-f7f0a7b2.js": {
     "css": [
       "assets/vue-quill-da05906a.css"
     ],
-    "file": "assets/vue-quill.snow-4dc95eb9.js",
+    "file": "assets/vue-quill.snow-f7f0a7b2.js",
     "imports": [
       "__commonjsHelpers-725317a4.js",
       "resources/js/app.js"
@@ -118,6 +124,7 @@
       "resources/js/views/components/auth/resetPassword.vue",
       "resources/js/views/components/auth/joinUser.vue",
       "resources/js/views/components/dashboard/dashboard.vue",
+      "resources/js/views/components/dashboard/usageStats.vue",
       "resources/js/views/components/setting/index.vue",
       "resources/js/views/components/setting/emailSetting.vue",
       "resources/js/views/components/setting/privacySupport.vue",
@@ -159,7 +166,7 @@
       "resources/js/views/components/audio-quran/reciter-audio/addSuraModal.vue",
       "resources/js/views/components/audio-quran/reciter-audio/bulkImport.vue"
     ],
-    "file": "assets/app-84cde769.js",
+    "file": "assets/app-32588407.js",
     "isEntry": true,
     "src": "resources/js/app.js"
   },
@@ -171,14 +178,14 @@
     "css": [
       "assets/addSuraModal-773b6492.css"
     ],
-    "file": "assets/addSuraModal-2b88e203.js",
+    "file": "assets/addSuraModal-a215fe2b.js",
     "imports": [
       "resources/js/app.js",
-      "_useSubmitForm-a321f343.js",
-      "_index-1b0557fb.js",
-      "_select2-0d0793eb.js",
+      "_useSubmitForm-0a6ed041.js",
+      "_index-f5dad994.js",
+      "_select2-934408d9.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_useEmitter-efa024b4.js",
+      "_useEmitter-d40bda37.js",
       "_appFunction-d1cebf19.js"
     ],
     "isDynamicEntry": true,
@@ -192,11 +199,11 @@
     "css": [
       "assets/bulkImport-a532dda6.css"
     ],
-    "file": "assets/bulkImport-a419806f.js",
+    "file": "assets/bulkImport-2df7fba9.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_select2-0d0793eb.js",
+      "_index-f5dad994.js",
+      "_select2-934408d9.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -211,20 +218,20 @@
     "css": [
       "assets/index-431dd4f2.css"
     ],
-    "file": "assets/index-3676cc54.js",
+    "file": "assets/index-18a33f72.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
       "_urlGenerator-8d62d069.js",
       "resources/js/views/components/audio-quran/reciter-audio/addSuraModal.vue",
       "_lodash-569b8a6d.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js",
-      "_useSubmitForm-a321f343.js",
-      "_select2-0d0793eb.js",
+      "_useSubmitForm-0a6ed041.js",
+      "_select2-934408d9.js",
       "__commonjsHelpers-725317a4.js"
     ],
     "isDynamicEntry": true,
@@ -238,19 +245,19 @@
     "css": [
       "assets/index-880832b3.css"
     ],
-    "file": "assets/index-8594ff5b.js",
+    "file": "assets/index-ccd184e2.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
       "_urlGenerator-8d62d069.js",
       "resources/js/views/components/audio-quran/reciter/reciterModal.vue",
       "_lodash-569b8a6d.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js",
-      "_useSubmitForm-a321f343.js",
+      "_useSubmitForm-0a6ed041.js",
       "_helper-7c41612f.js",
       "__commonjsHelpers-725317a4.js"
     ],
@@ -258,14 +265,14 @@
     "src": "resources/js/views/components/audio-quran/reciter/index.vue"
   },
   "resources/js/views/components/audio-quran/reciter/reciterModal.vue": {
-    "file": "assets/reciterModal-82e18756.js",
+    "file": "assets/reciterModal-ee3a9ac1.js",
     "imports": [
       "resources/js/app.js",
-      "_useSubmitForm-a321f343.js",
+      "_useSubmitForm-0a6ed041.js",
       "_helper-7c41612f.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
-      "_useEmitter-efa024b4.js",
+      "_useEmitter-d40bda37.js",
       "_appFunction-d1cebf19.js"
     ],
     "isDynamicEntry": true,
@@ -279,7 +286,7 @@
     "css": [
       "assets/footer-3f2f2252.css"
     ],
-    "file": "assets/footer-d3e93b35.js",
+    "file": "assets/footer-276310e5.js",
     "imports": [
       "resources/js/app.js",
       "__plugin-vue_export-helper-c27b6911.js"
@@ -295,10 +302,10 @@
     "css": [
       "assets/forgetPassword-36e96e13.css"
     ],
-    "file": "assets/forgetPassword-2979e960.js",
+    "file": "assets/forgetPassword-adf1acbc.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -306,7 +313,7 @@
     "src": "resources/js/views/components/auth/forgetPassword.vue"
   },
   "resources/js/views/components/auth/header.vue": {
-    "file": "assets/header-1f90baf6.js",
+    "file": "assets/header-01ef8232.js",
     "imports": [
       "resources/js/app.js",
       "_urlGenerator-8d62d069.js",
@@ -323,10 +330,10 @@
     "css": [
       "assets/joinUser-1478c50e.css"
     ],
-    "file": "assets/joinUser-f0b0713a.js",
+    "file": "assets/joinUser-eebbce0e.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -341,10 +348,10 @@
     "css": [
       "assets/login-797cd0d7.css"
     ],
-    "file": "assets/login-4d531775.js",
+    "file": "assets/login-51a622a5.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -359,10 +366,10 @@
     "css": [
       "assets/resetPassword-dc549472.css"
     ],
-    "file": "assets/resetPassword-1faa2c7e.js",
+    "file": "assets/resetPassword-982ccbc2.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -377,35 +384,35 @@
     "css": [
       "assets/blogModal-4752abfa.css"
     ],
-    "file": "assets/blogModal-bbf7f0df.js",
+    "file": "assets/blogModal-07f42d67.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useSubmitForm-a321f343.js",
+      "_index-f5dad994.js",
+      "_useSubmitForm-0a6ed041.js",
       "_urlGenerator-8d62d069.js",
-      "_vue-quill.snow-4dc95eb9.js",
+      "_vue-quill.snow-f7f0a7b2.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js",
-      "_useEmitter-efa024b4.js",
+      "_useEmitter-d40bda37.js",
       "__commonjsHelpers-725317a4.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/components/blog/blogModal.vue"
   },
   "resources/js/views/components/blog/index.vue": {
-    "file": "assets/index-0a7d1674.js",
+    "file": "assets/index-9024d988.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
       "resources/js/views/components/blog/blogModal.vue",
       "_urlGenerator-8d62d069.js",
       "_lodash-569b8a6d.js",
       "_appFunction-d1cebf19.js",
-      "_useSubmitForm-a321f343.js",
-      "_vue-quill.snow-4dc95eb9.js",
+      "_useSubmitForm-0a6ed041.js",
+      "_vue-quill.snow-f7f0a7b2.js",
       "__commonjsHelpers-725317a4.js",
       "__plugin-vue_export-helper-c27b6911.js"
     ],
@@ -413,16 +420,16 @@
     "src": "resources/js/views/components/blog/index.vue"
   },
   "resources/js/views/components/category/index.vue": {
-    "file": "assets/index-8dc3a412.js",
+    "file": "assets/index-b3188039.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
       "_urlGenerator-8d62d069.js",
       "_lodash-569b8a6d.js",
-      "_useSubmitForm-a321f343.js",
+      "_useSubmitForm-0a6ed041.js",
       "_appFunction-d1cebf19.js",
       "__commonjsHelpers-725317a4.js"
     ],
@@ -437,26 +444,47 @@
     "css": [
       "assets/dashboard-494b63e1.css"
     ],
-    "file": "assets/dashboard-8254eb80.js",
+    "file": "assets/dashboard-7a225537.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
+      "_index-9de6b8da.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/components/dashboard/dashboard.vue"
   },
-  "resources/js/views/components/dhikr/index.vue": {
-    "file": "assets/index-462c8dd2.js",
+  "resources/js/views/components/dashboard/usageStats.css": {
+    "file": "assets/usageStats-437c4be9.css",
+    "src": "resources/js/views/components/dashboard/usageStats.css"
+  },
+  "resources/js/views/components/dashboard/usageStats.vue": {
+    "css": [
+      "assets/usageStats-437c4be9.css"
+    ],
+    "file": "assets/usageStats-c6572ec7.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
-      "_useSubmitForm-a321f343.js",
+      "_index-9de6b8da.js",
+      "_index-f5dad994.js",
+      "_urlGenerator-8d62d069.js",
+      "__plugin-vue_export-helper-c27b6911.js",
+      "_appFunction-d1cebf19.js"
+    ],
+    "isDynamicEntry": true,
+    "src": "resources/js/views/components/dashboard/usageStats.vue"
+  },
+  "resources/js/views/components/dhikr/index.vue": {
+    "file": "assets/index-f2a22a0e.js",
+    "imports": [
+      "resources/js/app.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
+      "_useSubmitForm-0a6ed041.js",
       "_urlGenerator-8d62d069.js",
       "_lodash-569b8a6d.js",
       "_appFunction-d1cebf19.js",
@@ -473,11 +501,11 @@
     "css": [
       "assets/index-e0d17dd7.css"
     ],
-    "file": "assets/index-705b24cd.js",
+    "file": "assets/index-1def1a98.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
       "_lodash-569b8a6d.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js",
@@ -487,14 +515,14 @@
     "src": "resources/js/views/components/donation-list/index.vue"
   },
   "resources/js/views/components/dua/index.vue": {
-    "file": "assets/index-83756520.js",
+    "file": "assets/index-7d0cca52.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
-      "_useSubmitForm-a321f343.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
+      "_useSubmitForm-0a6ed041.js",
       "_urlGenerator-8d62d069.js",
       "_lodash-569b8a6d.js",
       "_appFunction-d1cebf19.js",
@@ -511,10 +539,10 @@
     "css": [
       "assets/FormInput-47142bff.css"
     ],
-    "file": "assets/FormInput-2a981ac1.js",
+    "file": "assets/FormInput-0d0cfd03.js",
     "imports": [
       "resources/js/app.js",
-      "_vue-quill.snow-4dc95eb9.js",
+      "_vue-quill.snow-f7f0a7b2.js",
       "__commonjsHelpers-725317a4.js"
     ],
     "isDynamicEntry": true,
@@ -528,12 +556,12 @@
     "css": [
       "assets/companySetup-59bda582.css"
     ],
-    "file": "assets/companySetup-00198010.js",
+    "file": "assets/companySetup-a5441c58.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
-      "_StepIndicator-f3fe66a9.js",
+      "_StepIndicator-d8093b8e.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -548,12 +576,12 @@
     "css": [
       "assets/emailSetup-2c681943.css"
     ],
-    "file": "assets/emailSetup-a27f43d4.js",
+    "file": "assets/emailSetup-bf704cbf.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
-      "_StepIndicator-f3fe66a9.js",
+      "_StepIndicator-d8093b8e.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -568,13 +596,13 @@
     "css": [
       "assets/environmentSetup-28caf24a.css"
     ],
-    "file": "assets/environmentSetup-40bdcd1c.js",
+    "file": "assets/environmentSetup-a4340831.js",
     "imports": [
       "resources/js/app.js",
       "_appFunction-d1cebf19.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
-      "_StepIndicator-f3fe66a9.js",
+      "_StepIndicator-d8093b8e.js",
       "__plugin-vue_export-helper-c27b6911.js"
     ],
     "isDynamicEntry": true,
@@ -588,12 +616,12 @@
     "css": [
       "assets/index-707d4e6a.css"
     ],
-    "file": "assets/index-164ec661.js",
+    "file": "assets/index-0df8945d.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
-      "_StepIndicator-f3fe66a9.js",
+      "_StepIndicator-d8093b8e.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -608,12 +636,12 @@
     "css": [
       "assets/purchaseKey-690498a4.css"
     ],
-    "file": "assets/purchaseKey-842b7b90.js",
+    "file": "assets/purchaseKey-92dc5240.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
-      "_StepIndicator-f3fe66a9.js",
+      "_StepIndicator-d8093b8e.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -628,12 +656,12 @@
     "css": [
       "assets/userInformation-1621a189.css"
     ],
-    "file": "assets/userInformation-4b5d17f7.js",
+    "file": "assets/userInformation-ffa90257.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
-      "_StepIndicator-f3fe66a9.js",
+      "_StepIndicator-d8093b8e.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -648,10 +676,10 @@
     "css": [
       "assets/downloadSection-6c42373f.css"
     ],
-    "file": "assets/downloadSection-638a39ea.js",
+    "file": "assets/downloadSection-b5f450e3.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -666,10 +694,10 @@
     "css": [
       "assets/featuresSection-0f2b1231.css"
     ],
-    "file": "assets/featuresSection-a19e514a.js",
+    "file": "assets/featuresSection-20c63b03.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -684,10 +712,10 @@
     "css": [
       "assets/footerSection-d99d842e.css"
     ],
-    "file": "assets/footerSection-733bce14.js",
+    "file": "assets/footerSection-1cef94c7.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -702,10 +730,10 @@
     "css": [
       "assets/heroSection-1ac80441.css"
     ],
-    "file": "assets/heroSection-d6f8e598.js",
+    "file": "assets/heroSection-fe3ccfce.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -720,10 +748,10 @@
     "css": [
       "assets/sectionsContent-b0eb903b.css"
     ],
-    "file": "assets/sectionsContent-e5c6ba08.js",
+    "file": "assets/sectionsContent-8338691a.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -738,10 +766,10 @@
     "css": [
       "assets/seoSection-7b1c2f40.css"
     ],
-    "file": "assets/seoSection-c9d6305c.js",
+    "file": "assets/seoSection-7ce4a088.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
@@ -757,10 +785,10 @@
     "css": [
       "assets/statsSection-88770f3e.css"
     ],
-    "file": "assets/statsSection-fe086f1f.js",
+    "file": "assets/statsSection-000fece5.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -775,11 +803,11 @@
     "css": [
       "assets/navbar-838d123c.css"
     ],
-    "file": "assets/navbar-da448a89.js",
+    "file": "assets/navbar-8433e624.js",
     "imports": [
       "resources/js/app.js",
       "_urlGenerator-8d62d069.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_appFunction-d1cebf19.js"
     ],
     "isDynamicEntry": true,
@@ -793,7 +821,7 @@
     "css": [
       "assets/sidebar-fda44aba.css"
     ],
-    "file": "assets/sidebar-f8c5b5ed.js",
+    "file": "assets/sidebar-6bf43bf4.js",
     "imports": [
       "resources/js/app.js",
       "_urlGenerator-8d62d069.js",
@@ -804,7 +832,7 @@
     "src": "resources/js/views/components/layout/sidebar.vue"
   },
   "resources/js/views/components/loader/buttonLoader.vue": {
-    "file": "assets/buttonLoader-42d917e6.js",
+    "file": "assets/buttonLoader-0cb60bad.js",
     "imports": [
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/app.js"
@@ -813,7 +841,7 @@
     "src": "resources/js/views/components/loader/buttonLoader.vue"
   },
   "resources/js/views/components/loader/loaderSpin.vue": {
-    "file": "assets/loaderSpin-26f61b40.js",
+    "file": "assets/loaderSpin-bb39e031.js",
     "imports": [
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/app.js"
@@ -822,18 +850,18 @@
     "src": "resources/js/views/components/loader/loaderSpin.vue"
   },
   "resources/js/views/components/modal/deleteModal.vue": {
-    "file": "assets/deleteModal-258a1149.js",
+    "file": "assets/deleteModal-f0d00131.js",
     "imports": [
       "resources/js/app.js",
-      "_useEmitter-efa024b4.js",
-      "_index-1b0557fb.js",
+      "_useEmitter-d40bda37.js",
+      "_index-f5dad994.js",
       "_appFunction-d1cebf19.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/components/modal/deleteModal.vue"
   },
   "resources/js/views/components/modal/modal.vue": {
-    "file": "assets/modal-a4f7c59f.js",
+    "file": "assets/modal-5d6ff9cf.js",
     "imports": [
       "resources/js/app.js"
     ],
@@ -841,7 +869,7 @@
     "src": "resources/js/views/components/modal/modal.vue"
   },
   "resources/js/views/components/pagination/AppPagination.vue": {
-    "file": "assets/AppPagination-189cfc5e.js",
+    "file": "assets/AppPagination-c87dd6f7.js",
     "imports": [
       "resources/js/app.js"
     ],
@@ -849,16 +877,16 @@
     "src": "resources/js/views/components/pagination/AppPagination.vue"
   },
   "resources/js/views/components/payment-method/index.vue": {
-    "file": "assets/index-ba4100e8.js",
+    "file": "assets/index-890c7811.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
       "_urlGenerator-8d62d069.js",
       "_lodash-569b8a6d.js",
-      "_useSubmitForm-a321f343.js",
+      "_useSubmitForm-0a6ed041.js",
       "_appFunction-d1cebf19.js",
       "__commonjsHelpers-725317a4.js"
     ],
@@ -866,10 +894,10 @@
     "src": "resources/js/views/components/payment-method/index.vue"
   },
   "resources/js/views/components/prayertime/create.vue": {
-    "file": "assets/create-e63a3d30.js",
+    "file": "assets/create-dc5d8c35.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -884,10 +912,10 @@
     "css": [
       "assets/import-2d9ffdf3.css"
     ],
-    "file": "assets/import-c872fade.js",
+    "file": "assets/import-d3766eda.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
@@ -903,13 +931,13 @@
     "css": [
       "assets/index-15e72be2.css"
     ],
-    "file": "assets/index-73ca5125.js",
+    "file": "assets/index-a535c32d.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
       "_urlGenerator-8d62d069.js",
-      "_useDeleteModal-1d22e78e.js",
+      "_useDeleteModal-abd452b6.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -924,10 +952,10 @@
     "css": [
       "assets/changePassword-46c0dbf7.css"
     ],
-    "file": "assets/changePassword-338c4fc1.js",
+    "file": "assets/changePassword-8f3acf02.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -942,10 +970,10 @@
     "css": [
       "assets/personalInformation-f4323320.css"
     ],
-    "file": "assets/personalInformation-10b58df5.js",
+    "file": "assets/personalInformation-7084b38f.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_urlGenerator-8d62d069.js",
       "_helper-7c41612f.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -962,15 +990,15 @@
     "css": [
       "assets/index-06d55768.css"
     ],
-    "file": "assets/index-fb6a5edf.js",
+    "file": "assets/index-ffdb3a91.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useSubmitForm-a321f343.js",
+      "_index-f5dad994.js",
+      "_useSubmitForm-0a6ed041.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
       "_urlGenerator-8d62d069.js",
       "_lodash-569b8a6d.js",
       "_appFunction-d1cebf19.js",
@@ -987,10 +1015,10 @@
     "css": [
       "assets/emailSetting-3b08d7ca.css"
     ],
-    "file": "assets/emailSetting-71b3a1e1.js",
+    "file": "assets/emailSetting-9bb5f718.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_lodash-569b8a6d.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js",
@@ -1007,10 +1035,10 @@
     "css": [
       "assets/homeLayout-413de9a3.css"
     ],
-    "file": "assets/homeLayout-a6553b70.js",
+    "file": "assets/homeLayout-88d1c007.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_lodash-569b8a6d.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js",
@@ -1027,10 +1055,10 @@
     "css": [
       "assets/index-0c2fb76a.css"
     ],
-    "file": "assets/index-acc4e940.js",
+    "file": "assets/index-b11f28d6.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_lodash-569b8a6d.js",
       "_urlGenerator-8d62d069.js",
       "__plugin-vue_export-helper-c27b6911.js",
@@ -1048,10 +1076,10 @@
     "css": [
       "assets/landingSetting-7dd61494.css"
     ],
-    "file": "assets/landingSetting-b31dc065.js",
+    "file": "assets/landingSetting-dd80c390.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js"
     ],
@@ -1066,10 +1094,10 @@
     "css": [
       "assets/privacySupport-ad09f44c.css"
     ],
-    "file": "assets/privacySupport-046b08b7.js",
+    "file": "assets/privacySupport-ad10d72d.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "_lodash-569b8a6d.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js",
@@ -1079,14 +1107,14 @@
     "src": "resources/js/views/components/setting/privacySupport.vue"
   },
   "resources/js/views/components/sifat/index.vue": {
-    "file": "assets/index-e477c5f9.js",
+    "file": "assets/index-afca85ec.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
-      "_useSubmitForm-a321f343.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
+      "_useSubmitForm-0a6ed041.js",
       "_urlGenerator-8d62d069.js",
       "_lodash-569b8a6d.js",
       "_appFunction-d1cebf19.js",
@@ -1096,14 +1124,14 @@
     "src": "resources/js/views/components/sifat/index.vue"
   },
   "resources/js/views/components/user/index.vue": {
-    "file": "assets/index-624d3717.js",
+    "file": "assets/index-3bb10379.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useSubmitForm-a321f343.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
+      "_index-f5dad994.js",
+      "_useSubmitForm-0a6ed041.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
       "_urlGenerator-8d62d069.js",
       "_lodash-569b8a6d.js",
       "_appFunction-d1cebf19.js",
@@ -1113,13 +1141,13 @@
     "src": "resources/js/views/components/user/index.vue"
   },
   "resources/js/views/components/wallpaper/category/categoryModal.vue": {
-    "file": "assets/categoryModal-a7681f37.js",
+    "file": "assets/categoryModal-8d69479e.js",
     "imports": [
       "resources/js/app.js",
-      "_useSubmitForm-a321f343.js",
-      "_index-1b0557fb.js",
+      "_useSubmitForm-0a6ed041.js",
+      "_index-f5dad994.js",
       "_appFunction-d1cebf19.js",
-      "_useEmitter-efa024b4.js"
+      "_useEmitter-d40bda37.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/components/wallpaper/category/categoryModal.vue"
@@ -1132,19 +1160,19 @@
     "css": [
       "assets/index-30cda175.css"
     ],
-    "file": "assets/index-65c8cba2.js",
+    "file": "assets/index-6e211422.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
       "_urlGenerator-8d62d069.js",
       "resources/js/views/components/wallpaper/category/categoryModal.vue",
       "_lodash-569b8a6d.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js",
-      "_useSubmitForm-a321f343.js",
+      "_useSubmitForm-0a6ed041.js",
       "__commonjsHelpers-725317a4.js"
     ],
     "isDynamicEntry": true,
@@ -1158,13 +1186,13 @@
     "css": [
       "assets/index-d27089a8.css"
     ],
-    "file": "assets/index-bc506f40.js",
+    "file": "assets/index-b5bfc615.js",
     "imports": [
       "resources/js/app.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js",
-      "_useOpenModal-bc42475c.js",
-      "_useDeleteModal-1d22e78e.js",
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js",
+      "_useOpenModal-96bd70a6.js",
+      "_useDeleteModal-abd452b6.js",
       "_urlGenerator-8d62d069.js",
       "_lodash-569b8a6d.js",
       "resources/js/views/components/wallpaper/wallpaperModal.vue",
@@ -1172,7 +1200,7 @@
       "__plugin-vue_export-helper-c27b6911.js",
       "_appFunction-d1cebf19.js",
       "__commonjsHelpers-725317a4.js",
-      "_useSubmitForm-a321f343.js"
+      "_useSubmitForm-0a6ed041.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/components/wallpaper/index.vue"
@@ -1185,15 +1213,15 @@
     "css": [
       "assets/viewWallpaperModal-e79a8ce8.css"
     ],
-    "file": "assets/viewWallpaperModal-de8387e9.js",
+    "file": "assets/viewWallpaperModal-fe442d53.js",
     "imports": [
       "_urlGenerator-8d62d069.js",
-      "_useSubmitForm-a321f343.js",
+      "_useSubmitForm-0a6ed041.js",
       "__plugin-vue_export-helper-c27b6911.js",
       "resources/js/app.js",
       "_appFunction-d1cebf19.js",
-      "_index-1b0557fb.js",
-      "_useEmitter-efa024b4.js"
+      "_index-f5dad994.js",
+      "_useEmitter-d40bda37.js"
     ],
     "isDynamicEntry": true,
     "src": "resources/js/views/components/wallpaper/viewWallpaperModal.vue"
@@ -1206,14 +1234,14 @@
     "css": [
       "assets/wallpaperModal-40421459.css"
     ],
-    "file": "assets/wallpaperModal-5f1c462f.js",
+    "file": "assets/wallpaperModal-ec950bf9.js",
     "imports": [
       "resources/js/app.js",
-      "_useSubmitForm-a321f343.js",
+      "_useSubmitForm-0a6ed041.js",
       "_urlGenerator-8d62d069.js",
-      "_index-1b0557fb.js",
+      "_index-f5dad994.js",
       "__plugin-vue_export-helper-c27b6911.js",
-      "_useEmitter-efa024b4.js",
+      "_useEmitter-d40bda37.js",
       "_appFunction-d1cebf19.js"
     ],
     "isDynamicEntry": true,

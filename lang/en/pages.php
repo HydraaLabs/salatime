@@ -22,6 +22,7 @@ return [
     'import_quran' => 'Import Quran',
     'sura_list' => 'Sura List',
     'dashboard' => 'Dashboard',
+    'usage_stats' => 'App Usage',
     'my_profile' => 'My Profile',
     'add_prayer_time' => 'Add Prayer Time',
     'prayer_times' => 'Prayer Times',
