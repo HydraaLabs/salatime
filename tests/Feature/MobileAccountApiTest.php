@@ -560,6 +560,20 @@ class MobileAccountApiTest extends TestCase
         $this->putJson('/api/mobile/preferences', ['version' => 1, 'preferences' => ['schemaVersion' => 1, 'sounds' => ['adhan' => 'moatheni_unknown_new_file']]], $headers)->assertUnprocessable();
     }
 
+    public function test_each_use_extends_the_session_and_only_inactivity_expires_it(): void
+    {
+        $token = $this->register()['token'];
+        // Regular use keeps the account signed in well past the first 30 days.
+        foreach (range(1, 4) as $ignored) {
+            $this->travel(20)->days();
+            $this->getJson('/api/mobile/preferences', $this->bearer($token))->assertOk();
+        }
+        $this->travel(31)->days();
+        $this->getJson('/api/mobile/preferences', $this->bearer($token))->assertUnauthorized();
+        // A refused request must not bring the expired session back.
+        $this->getJson('/api/mobile/preferences', $this->bearer($token))->assertUnauthorized();
+    }
+
     public function test_expired_tokens_and_foreign_verification_codes_are_not_accepted(): void
     {
         $one = $this->register('one@example.test');

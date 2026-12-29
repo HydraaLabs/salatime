@@ -22,7 +22,12 @@ class AuthenticateMobileAccount implements \Illuminate\Contracts\Auth\Middleware
         }
         $account = $token->tokenable->withAccessToken($token);
         $request->setUserResolver(fn () => $account);
-        $token->forceFill(['last_used_at' => now()])->save();
+        // Each use renews the session: only an unused one expires (token_days).
+        $use = ['last_used_at' => now()];
+        if ($token->expires_at) {
+            $use['expires_at'] = now()->addDays((int) config('mobile_auth.token_days', 30));
+        }
+        $token->forceFill($use)->save();
 
         return $next($request);
     }
