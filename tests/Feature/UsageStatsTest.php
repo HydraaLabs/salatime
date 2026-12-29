@@ -3,6 +3,7 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Bootstrap\LoadConfiguration;
@@ -54,7 +55,9 @@ class UsageStatsTest extends TestCase
         });
         Cache::flush();
         Http::preventStrayRequests();
-        Carbon::setTestNow('2026-12-28 12:00:00');
+        // Last hour of the Moroccan day (GMT): an outdated tz database says the 29th.
+        Carbon::setTestNow('2026-12-28 23:30:00');
+        CarbonImmutable::setTestNow('2026-12-28 23:30:00');
 
         openssl_pkey_export(openssl_pkey_new(['private_key_bits' => 2048]), $key);
         $this->credentials = tempnam(sys_get_temp_dir(), 'ga4');
@@ -64,6 +67,7 @@ class UsageStatsTest extends TestCase
 
     protected function tearDown(): void
     {
+        CarbonImmutable::setTestNow();
         unlink($this->credentials);
         parent::tearDown();
     }
@@ -81,7 +85,7 @@ class UsageStatsTest extends TestCase
 
     private function report(array $rows): array
     {
-        return ['metadata' => ['timeZone' => 'UTC'], 'rows' => array_map(fn ($row) => [
+        return ['metadata' => ['timeZone' => 'Africa/Casablanca'], 'rows' => array_map(fn ($row) => [
             'dimensionValues' => array_map(fn ($value) => ['value' => $value], $row[0]),
             'metricValues' => array_map(fn ($value) => ['value' => (string) $value], $row[1]),
         ], $rows)];
