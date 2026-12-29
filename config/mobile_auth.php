@@ -3,6 +3,7 @@
 return [
     'enabled' => env('MOBILE_AUTH_ENABLED', true),
     'mail_enabled' => env('MOBILE_AUTH_MAIL_ENABLED', false),
+    // Days without any use before a session expires; each use renews it.
     'token_days' => 30,
     'google' => [
         'client_ids' => array_values(array_filter(array_map('trim', explode(',', env('MOBILE_GOOGLE_CLIENT_IDS', ''))))),
