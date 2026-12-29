@@ -2,7 +2,7 @@
 
 namespace App\Services\Analytics;
 
-use Illuminate\Support\Carbon;
+use App\Services\Prayer\PrayerPageService;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Http;
 use RuntimeException;
@@ -196,8 +196,9 @@ class UsageStatsService
     /** @return list<string> the period's days as YYYYMMDD, in the property's time zone */
     private function dates(int $days, string $timezone): array
     {
-        $today = Carbon::now($timezone)->startOfDay();
+        // Hosts with an outdated tz database still place Morocco at UTC+1.
+        $today = app(PrayerPageService::class)->cityNow($timezone)->startOfDay();
 
-        return array_map(fn ($ago) => $today->copy()->subDays($ago)->format('Ymd'), range($days, 1));
+        return array_map(fn ($ago) => $today->subDays($ago)->format('Ymd'), range($days, 1));
     }
 }
