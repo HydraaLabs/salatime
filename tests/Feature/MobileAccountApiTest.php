@@ -290,6 +290,20 @@ class MobileAccountApiTest extends TestCase
         Notification::assertSentToTimes($account, AccountWelcome::class, 1);
     }
 
+    public function test_accounts_without_password_recover_their_data_with_an_email_code(): void
+    {
+        $account = MobileAccount::create(['name' => 'Social', 'email' => 'social@example.test']);
+        $this->postJson('/api/mobile/auth/login', ['email' => $account->email, 'password' => 'any-password-123'])->assertUnprocessable();
+        $this->postJson('/api/mobile/auth/forgot-password', ['email' => $account->email])->assertOk();
+        $code = Notification::sent($account, AccountCode::class)->last()->code;
+        $body = ['email' => $account->email, 'token' => '000000', 'password' => 'random-password-456', 'password_confirmation' => 'random-password-456'];
+        $this->postJson('/api/mobile/auth/reset-password', $body)->assertUnprocessable();
+        $this->assertNull($account->fresh()->password);
+        $this->postJson('/api/mobile/auth/reset-password', ['token' => $code] + $body)->assertOk();
+        $token = $this->postJson('/api/mobile/auth/login', ['email' => $account->email, 'password' => $body['password']])->assertOk()->json('data.token');
+        $this->getJson('/api/mobile/preferences', $this->bearer($token))->assertOk();
+    }
+
     public function test_codes_expire_and_five_wrong_guesses_lock_the_code(): void
     {
         $session = $this->register();

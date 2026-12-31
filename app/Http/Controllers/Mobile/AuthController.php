@@ -102,12 +102,14 @@ class AuthController extends Controller
         return response()->json(['data' => ['logged_out' => true]]);
     }
 
+    // Accounts opened with Google or Apple have no password. The app no longer has
+    // those buttons: a code sent to their address lets them recover their data.
     public function forgotPassword(Request $request)
     {
         $this->requireMail();
         $this->normalizeEmail($request);
         $data = $request->validate(['email' => 'required|email:rfc|max:254']);
-        $account = MobileAccount::where('email', $data['email'])->whereNotNull('password')->first();
+        $account = MobileAccount::where('email', $data['email'])->first();
         if ($account) {
             $this->deliverCode($account, 'reset', $request);
         }
@@ -120,7 +122,7 @@ class AuthController extends Controller
         $this->requireMail();
         $this->normalizeEmail($request);
         $data = $request->validate(['email' => 'required|email:rfc|max:254', 'token' => 'required|digits:6', 'password' => $this->passwordRule()]);
-        $account = MobileAccount::where('email', $data['email'])->whereNotNull('password')->first();
+        $account = MobileAccount::where('email', $data['email'])->first();
         if (! $account || ! $this->codes->consume($account, 'reset', (string) $data['token'])) {
             throw ValidationException::withMessages(['token' => 'This code is invalid or expired.']);
         }
