@@ -22,7 +22,7 @@ Préfixe : `/api/mobile`. Envoyer `Accept: application/json`, `Content-Type: app
 | `GET auth/me` | Authentifié, `{data:{user}}` |
 | `POST auth/logout` | Authentifié, révoque uniquement cette session |
 | `DELETE auth/account` | Authentifié, `password` si `user.has_password` |
-| `POST auth/forgot-password` | `email` → message identique que le compte existe ou non |
+| `POST auth/forgot-password` | `email` → message identique que le compte existe ou non ; un compte Google ou Apple sans mot de passe reçoit aussi un code |
 | `POST auth/reset-password` | `email,token,password,password_confirmation` → révoque toutes les sessions |
 | `POST auth/resend-verification` | Authentifié, renvoie un code si nécessaire |
 | `POST auth/verify-email` | Authentifié, `token` → `{data:{user}}` |
