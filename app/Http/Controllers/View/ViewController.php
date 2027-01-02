@@ -3,15 +3,20 @@
 namespace App\Http\Controllers\View;
 
 use App\Http\Controllers\Controller;
+use App\Http\Controllers\HijriPageController;
 use App\Models\Quran\Chapter\Chapter;
 use App\Models\Quran\Reciter\Reciter;
+use App\Services\Hijri\HijriCalendar;
 use App\Services\Prayer\PrayerPageCatalog;
 use App\Services\Setting\SettingService;
+use App\Support\GuideLinks;
+use Carbon\CarbonImmutable;
 use Illuminate\Contracts\View\Factory;
 use Illuminate\Contracts\View\View;
 use Illuminate\Foundation\Application;
 use Illuminate\Http\Request;
 use Illuminate\Http\Response;
+use Illuminate\Support\Arr;
 
 class ViewController extends Controller
 {
@@ -270,6 +275,7 @@ class ViewController extends Controller
             return redirect($landingLocales[$requestedLang]['path'], 301);
         }
         $landingLocale ??= 'en';
+        app()->setLocale($landingLocale);
         $landingSeo = $landingLocales[$landingLocale];
         $siteUrl = config('seo.site_url');
         $landingUrl = $siteUrl.($landingSeo['path'] === '/' ? '/' : $landingSeo['path']);
@@ -277,8 +283,12 @@ class ViewController extends Controller
             $l['language_tag'] => $siteUrl.($l['path'] === '/' ? '/' : $l['path']),
         ])->all();
 
-        // Saved admin SEO text wins for English, unless it is too long for a search result.
-        $tooLong = fn (?string $text, int $limit) => $text !== null && mb_strlen($text) > $limit;
+        // The AI chat and name generator are disabled in the app: never advertise
+        // them, even when saved landing settings still mention them.
+        $mentionsAi = fn (string $text) => (bool) preg_match('/\b(AI|IA)\b|artificial intelligence|intelligence artificielle/i', $text);
+
+        // Saved admin SEO text wins for English, unless it is too long for a search result or sells the AI features.
+        $tooLong = fn (?string $text, int $limit) => $text !== null && (mb_strlen($text) > $limit || $mentionsAi($text));
         if ($landingLocale === 'en' && ! $tooLong($s['seo_title'] ?? null, config('landing_locales.title_limit'))
             && ! empty($s['seo_title'])) {
             $landingSeo['title'] = $s['seo_title'];
@@ -311,9 +321,6 @@ class ViewController extends Controller
             }
         }
 
-        // The AI chat and name generator are disabled in the app: never advertise
-        // them, even when saved landing settings still mention them.
-        $mentionsAi = fn (string $text) => (bool) preg_match('/\b(AI|IA)\b|artificial intelligence|intelligence artificielle/i', $text);
         $s['features'] = array_values(array_filter($s['features'],
             fn ($feature) => ! $mentionsAi(($feature['title'] ?? '').' '.($feature['description'] ?? '').' '.($feature['bullets'] ?? ''))));
         if (! empty($s['seo_keywords'])) {
@@ -403,11 +410,24 @@ class ViewController extends Controller
             ];
         }
 
+        // Page text: English comes from the view and the admin settings, other languages from lang/*/landing.php.
+        $translations = $landingLocale === 'en' ? [] : (array) __('landing', [], $landingLocale);
+        $tr = fn (string $key, $default) => Arr::get($translations, $key) ?? $default;
+
+        $guides = GuideLinks::latest($landingLocale, 6);
+        $hijri = app(HijriCalendar::class)->fromGregorian(CarbonImmutable::now('UTC'));
+        $hijriLinks = [
+            ['url' => HijriPageController::url($landingLocale, $hijri['year'], $hijri['month']),
+                'label' => __('hijri_pages.month_heading', ['month' => __('hijri_pages.months.'.$hijri['month']), 'year' => $hijri['year']])],
+            ['url' => HijriPageController::url($landingLocale, $hijri['year']), 'label' => __('hijri_pages.year_heading', ['year' => $hijri['year']])],
+            ['url' => HijriPageController::url($landingLocale, now()->year), 'label' => __('hijri_pages.gregorian_heading', ['year' => now()->year])],
+        ];
+
         // Static page: the HTML cache may keep it for 48 hours (see CachePublicHtml).
         $ttl = (int) config('performance.html_cache_ttl');
 
         return response()
-            ->view('landing.index', compact('s', 'showAdminLogin', 'showBuy', 'popularCities', 'landingLocale', 'landingSeo', 'landingAlternates'))
+            ->view('landing.index', compact('s', 'showAdminLogin', 'showBuy', 'popularCities', 'landingLocale', 'landingSeo', 'landingAlternates', 'tr', 'guides', 'hijriLinks'))
             ->header('Cache-Control', "public, max-age=600, s-maxage=$ttl")
             ->header('Vary', 'Accept-Encoding');
     }

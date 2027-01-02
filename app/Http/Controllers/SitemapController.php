@@ -33,7 +33,7 @@ class SitemapController extends Controller
             fn ($post) => $post->slug.':'.optional($post->updated_at ?? $post->published_at)->timestamp
                 .':'.$post->translations->map(fn ($t) => $t->locale.optional($t->updated_at)->timestamp)->implode(',')
         )->implode('|');
-        $cacheKey = 'sitemap:v5:'.hash('sha256', implode('|', [
+        $cacheKey = 'sitemap:v6:'.hash('sha256', implode('|', [
             config('seo.site_url'),
             CarbonImmutable::now('UTC')->format('Y-m-d-H'),
             $blogSignature,

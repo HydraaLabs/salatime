@@ -23,7 +23,59 @@ class LocalizedLandingTest extends TestCase
                 $href = 'https://salatime.net'.$other['path'];
                 $response->assertSee('<link rel="alternate" hreflang="'.$other['language_tag'].'" href="'.$href.'">', false);
             }
-            $response->assertSee('assets/css/landing-tailwind.css', false);
+            $response->assertSee('<style id="landing-tailwind">', false);
+        }
+    }
+
+    public function test_each_home_page_is_translated_in_the_html_itself(): void
+    {
+        foreach (array_diff(array_keys(config('landing_locales.locales')), ['en']) as $locale) {
+            $text = require lang_path("$locale/landing.php");
+            $html = $this->get('/'.$locale)->assertOk()
+                ->assertSee($text['hero']['title'])
+                ->assertSee($text['hero']['description'])
+                ->assertSee($text['feature'][0]['bullets'][0])
+                ->assertSee($text['tech']['flutter_desc'])
+                ->assertSee($text['footer']['copyright'])
+                ->getContent();
+            foreach (['Your Complete', 'Everything You Need', 'Never Miss', 'Qibla Finder', 'Skip to content', 'All rights reserved'] as $english) {
+                $this->assertStringNotContainsString($english, $html, $locale);
+            }
+            // Links stay in the language of the page and avoid the "?lang=" redirect.
+            $this->assertStringNotContainsString('?lang=', $html);
+            $this->assertStringContainsString('href="'.\App\Http\Controllers\HijriPageController::url($locale).'"', $html);
+            $this->assertStringContainsString('href="'.\App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale).'"', $html);
+        }
+    }
+
+    public function test_every_language_translates_the_same_home_page_texts(): void
+    {
+        $expected = array_keys(\Illuminate\Support\Arr::dot(require lang_path('fr/landing.php')));
+        foreach (['ar', 'bn', 'hi', 'es'] as $locale) {
+            $texts = \Illuminate\Support\Arr::dot(require lang_path("$locale/landing.php"));
+            $this->assertEqualsCanonicalizing($expected, array_keys($texts), $locale);
+            $this->assertNotContains('', $texts, $locale);
+        }
+    }
+
+    public function test_saved_seo_text_never_advertises_the_removed_ai_features(): void
+    {
+        $this->mock(\App\Services\Setting\SettingService::class, fn ($mock) => $mock->shouldReceive('getCachedFormattedSettings')->andReturnUsing(
+            fn ($context) => $context === 'landing' ? [
+                'seo_title' => 'SalaTime — Complete Islamic Companion App | Quran, Prayer & AI',
+                'seo_og_description' => 'Read Quran, get prayer times, AI Islamic guidance.',
+            ] : []
+        ));
+        $this->get('/')->assertOk()
+            ->assertSee('<title>'.e(config('landing_locales.locales.en.title')).'</title>', false)
+            ->assertDontSee('AI Islamic guidance');
+    }
+
+    public function test_the_sitemap_lists_every_home_page(): void
+    {
+        $response = $this->get('/sitemap.xml')->assertOk();
+        foreach (config('landing_locales.locales') as $settings) {
+            $response->assertSee('<loc>https://salatime.net'.$settings['path'].'</loc>', false);
         }
     }
 

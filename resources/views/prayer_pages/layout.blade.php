@@ -179,13 +179,14 @@
 </head>
 <body>
     @php
-        $homeUrl = $locale === 'en' ? config('seo.site_url').'/' : config('seo.site_url').'/?lang='.$locale;
+        $homeUrl = \App\Support\SiteMenu::homeUrl($locale);
         $menuCurrent = request()->routeIs('hijri-pages.*') ? 'hijri' : (request()->routeIs('prayer-pages.*') ? 'prayer_times' : null);
     @endphp
-    @include('shared.site-header', ['clientSide' => false, 'alternates' => $alternates, 'menuCurrent' => $menuCurrent])
+    @include('shared.site-header', ['alternates' => $alternates, 'menuCurrent' => $menuCurrent])
 
     <main>
         @yield('content')
+        @include('shared.guide-links')
     </main>
 
     <footer>

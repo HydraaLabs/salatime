@@ -5,7 +5,7 @@
 
 @push('structured-data')
 @php
-    $homeUrl = $locale === 'en' ? config('seo.site_url').'/' : config('seo.site_url').'/?lang='.$locale;
+    $homeUrl = \App\Support\SiteMenu::homeUrl($locale);
     $hasCompleteTimes = collect(['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'])
         ->every(fn ($key) => preg_match('/^\d{1,2}:\d{2}$/', (string) ($today['times'][$key] ?? '')) === 1);
     $faqTodayAnswer = $hasCompleteTimes
