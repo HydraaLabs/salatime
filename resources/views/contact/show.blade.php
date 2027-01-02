@@ -143,7 +143,7 @@
 <footer class="ct-footer">
     <p>© {{ date('Y') }} SalaTime. {{ $ui['rights'] }}</p>
     <p style="margin-top:8px;">
-        <a href="{{ rtrim(config('seo.site_url'), '/').'/'.($locale === 'en' ? '' : '?lang='.$locale) }}">{{ $ui['home'] }}</a>
+        <a href="{{ \App\Support\SiteMenu::home($locale) }}">{{ $ui['home'] }}</a>
         <a href="{{ url('privacy-policy') }}">{{ $ui['privacy'] }}</a>
         <a href="{{ url('terms-and-conditions') }}">{{ $ui['terms'] }}</a>
         <a href="{{ url('support') }}">{{ $ui['support'] }}</a>

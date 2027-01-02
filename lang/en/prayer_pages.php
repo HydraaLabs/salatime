@@ -1,6 +1,7 @@
 <?php
 
 return [
+    'qibla_guide' => 'How to find the Qibla direction',
     'brand_tagline' => 'Accurate prayer times, Quran and Qibla',
     'home' => 'Home',
     'privacy' => 'Privacy',

@@ -9,6 +9,16 @@
     <script>
         (function () {
             if ('{{ active_theme()['mode'] }}' === 'dark') document.documentElement.classList.add('dark');
+            // Each language has its own page. A returning visitor who chose another language goes from "/" to it.
+            try {
+                @if($landingLocale === 'en')
+                var homes = @json(collect(config('landing_locales.locales'))->except('en')->map(fn ($l) => $l['path']));
+                var saved = localStorage.getItem('zabi_lang');
+                if (Object.prototype.hasOwnProperty.call(homes, saved)) location.replace(homes[saved] + location.search + location.hash);
+                @else
+                localStorage.setItem('zabi_lang', @json($landingLocale));
+                @endif
+            } catch (_) {}
         })();
     </script>
 
@@ -146,13 +156,25 @@
 
     <link rel="icon" href="{{ asset('favicon.ico') }}?v=20260827">
 
-    <!-- Fonts: primary Latin + Quran first; secondary script families load non-blocking -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
+    {{-- Fonts of this language only. They never block the first paint: text shows in a system font, then swaps. --}}
+    @php
+        $pageFont = ['ar' => 'Cairo', 'bn' => 'Noto Sans Bengali', 'hi' => 'Noto Sans Devanagari'][$landingLocale] ?? null;
+        $fontsUrl = 'https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700;800'
+            .($pageFont ? '&family='.str_replace(' ', '+', $pageFont).':wght@400;600;700' : '').'&display=swap';
+    @endphp
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
-    <noscript><link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Noto+Sans+Bengali:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap" rel="stylesheet"></noscript>
-    <script defer src="https://t.contentsquare.net/uxa/2fd348fa4e3b8.js"></script>
+    <link href="{{ $fontsUrl }}" rel="stylesheet" media="print" onload="this.media='all'">
+    <noscript><link href="{{ $fontsUrl }}" rel="stylesheet"></noscript>
+    {{-- Contentsquare (about 170 KB) starts once the page is loaded. --}}
+    <script>
+        window.addEventListener('load', function () {
+            setTimeout(function () {
+                var tag = document.createElement('script');
+                tag.src = 'https://t.contentsquare.net/uxa/2fd348fa4e3b8.js';
+                document.head.appendChild(tag);
+            }, 2000);
+        });
+    </script>
     <style>
         :root {
             --green-dark: {{ config('brand.primary') }};
@@ -200,7 +222,7 @@
 
         html { scroll-behavior: smooth; }
 
-        body { font-family: 'Manrope', sans-serif; }
+        body { font-family: {!! $pageFont ? "'$pageFont', " : '' !!}'Manrope', sans-serif; }
 
         html.dark body { background-color: var(--theme-page); color: #f1f5f9; }
 
@@ -401,7 +423,7 @@
         }
 
         /* ── RTL overrides ── */
-        [dir="rtl"] body { font-family: 'Cairo', sans-serif; }
+        [dir="rtl"] .hero-gradient-text { padding-bottom: .2em; } /* Arabic descenders were cut off */
         [dir="rtl"] .section-divider.ltr-left { margin-right: 0; margin-left: auto; }
         [dir="rtl"] #navbar > div { flex-direction: row-reverse; }
         [dir="rtl"] .lp-ltr-only { direction: ltr; }
@@ -860,17 +882,16 @@
 
     {{-- Active theme colors + light/dark mode (overrides the fallbacks above) --}}
     @include('partials.theme-vars')
-    {{-- Compiled Tailwind (scripts/build-landing-css.sh). It stays last in <head>, as the former CDN script injected its CSS last. --}}
-    <link rel="stylesheet" href="{{ asset('assets/css/landing-tailwind.css') }}?v={{ @filemtime(public_path('assets/css/landing-tailwind.css')) }}">
+    {{-- Compiled Tailwind (scripts/build-landing-css.sh). Inlined (5 KB compressed) so that no request blocks the first paint. It stays last in <head>, as the former CDN script injected its CSS last. --}}
+    <style id="landing-tailwind">{!! file_get_contents(public_path('assets/css/landing-tailwind.css')) !!}</style>
 </head>
 
 <body class="bg-white text-gray-900 antialiased">
 
-    <a href="#main-content" class="skip-link">Skip to content</a>
+    <a href="#main-content" class="skip-link">{{ $tr('ui.skip', 'Skip to content') }}</a>
 
     <!-- ===================== NAVBAR ===================== -->
-    @php $SITE_MENU = \App\Support\SiteMenu::all(); @endphp
-    @include('shared.site-header', ['locale' => 'en', 'clientSide' => true, 'menuCurrent' => null, 'featuresHref' => '#features'])
+    @include('shared.site-header', ['locale' => $landingLocale, 'alternates' => $landingAlternates, 'menuCurrent' => null, 'featuresHref' => '#features'])
 
     <main id="main-content">
     <!-- ===================== HERO ===================== -->
@@ -890,41 +911,39 @@
 
                 <div class="hero-kicker inline-flex items-center gap-2 px-4 py-2 rounded-full text-xs font-semibold mb-6" style="background: rgba(var(--theme-accent-rgb),0.15); color: var(--gold); border: 1px solid rgba(var(--theme-accent-rgb),0.3);">
                     <span class="w-2 h-2 rounded-full bg-green-400 animate-pulse"></span>
-                    <span data-i18n="hero.badge" data-i18n-en="{{ $s['hero_badge_text'] }}">{{ $s['hero_badge_text'] }}</span>
+                    <span>{{ $tr('hero.badge', $s['hero_badge_text']) }}</span>
                 </div>
 
                 <h1 class="hero-title-modern text-5xl lg:text-6xl font-black text-white leading-tight mb-6">
-                    <span data-i18n="hero.title" data-i18n-en="{{ $s['hero_title'] }}">{{ $s['hero_title'] }}</span>
+                    <span>{{ $tr('hero.title', $s['hero_title']) }}</span>
                     <span class="hero-gradient-text block" style="background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                        <span data-i18n="hero.subtitle" data-i18n-en="{{ $s['hero_subtitle'] }}">{{ $s['hero_subtitle'] }}</span>
+                        <span>{{ $tr('hero.subtitle', $s['hero_subtitle']) }}</span>
                     </span>
                 </h1>
 
-                <p class="hero-lede text-white/70 text-lg leading-relaxed mb-10 max-w-xl" data-i18n="hero.description" data-i18n-en="{{ $s['hero_description'] }}">
-                    {{ $s['hero_description'] }}
-                </p>
+                <p class="hero-lede text-white/70 text-lg leading-relaxed mb-10 max-w-xl">{{ $tr('hero.description', $s['hero_description']) }}</p>
 
                 <!-- CTA Buttons -->
                 <div class="hero-actions flex flex-wrap gap-4 mb-10">
                     @if($hasAppStoreLink)
-                    <a href="{{ $s['app_store_url'] }}" class="store-badge-lp sb-lg" rel="noopener" data-store-click="app_store" data-store-medium="hero"><svg class="sb-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="sb-text"><small data-i18n="download.app_store_top">Download on the</small><strong>App Store</strong></span></a>
+                    <a href="{{ $s['app_store_url'] }}" class="store-badge-lp sb-lg" rel="noopener" data-store-click="app_store" data-store-medium="hero"><svg class="sb-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="sb-text"><small>{{ $tr('download.app_store_top', 'Download on the') }}</small><strong>App Store</strong></span></a>
                     @endif
-                    <a href="{{ $s['play_store_url'] }}" class="store-badge-lp sb-lg" rel="noopener" data-store-click="google_play" data-store-medium="hero"><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="sb-text"><small data-i18n="download.play_top">Get it on</small><strong>Google Play</strong></span></a>
+                    <a href="{{ $s['play_store_url'] }}" class="store-badge-lp sb-lg" rel="noopener" data-store-click="google_play" data-store-medium="hero"><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="sb-text"><small>{{ $tr('download.play_top', 'Get it on') }}</small><strong>Google Play</strong></span></a>
                 </div>
 
                 <!-- Trust badges -->
                 <div class="hero-proof flex flex-wrap items-center gap-6 text-white/50 text-sm">
                     <div class="flex items-center gap-2">
                         <span class="text-yellow-400">★★★★★</span>
-                        <span>{{ $s['rating'] }} <span data-i18n="hero.rating_label">Rating</span></span>
+                        <span>{{ $s['rating'] }} <span>{{ $tr('hero.rating_label', 'Rating') }}</span></span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span>📥</span>
-                        <span>{{ $s['downloads_count'] }} <span data-i18n="hero.downloads_label">Downloads</span></span>
+                        <span>{{ $s['downloads_count'] }} <span>{{ $tr('hero.downloads_label', 'Downloads') }}</span></span>
                     </div>
                     <div class="flex items-center gap-2">
                         <span>🌍</span>
-                        <span>{{ $s['languages_count'] }} <span data-i18n="hero.languages_label">Languages</span></span>
+                        <span>{{ $s['languages_count'] }} <span>{{ $tr('hero.languages_label', 'Languages') }}</span></span>
                     </div>
                 </div>
             </div>
@@ -933,11 +952,11 @@
             <div class="phone-stage hidden lg:flex items-center justify-center gap-6 relative">
                 <div class="hero-orbit hero-orbit-prayer float-2" aria-hidden="true">
                     <span class="hero-orbit-icon">◷</span>
-                    <span><small data-i18n="nav.prayer">Prayer</small><strong>04:30 PM</strong></span>
+                    <span><small>{{ $tr('nav.prayer', 'Prayer') }}</small><strong>04:30 PM</strong></span>
                 </div>
                 <div class="hero-orbit hero-orbit-qibla float-3" aria-hidden="true">
                     <span class="hero-orbit-icon">⌁</span>
-                    <span><small data-i18n="footer.qibla">Qibla Finder</small><strong>125° SE</strong></span>
+                    <span><small>{{ $tr('footer.qibla', 'Qibla Finder') }}</small><strong>125° SE</strong></span>
                 </div>
                 <!-- Main phone -->
                 <div class="phone-mockup phone-primary float-1">
@@ -964,7 +983,7 @@
                         </div>
                         <!-- Prayer times mini card -->
                         <div class="mt-6 w-full rounded-xl p-3" style="background: rgba(255,255,255,0.08);">
-                            <div class="text-white/60 text-xs mb-2">Next Prayer</div>
+                            <div class="text-white/60 text-xs mb-2">{{ $tr('ui.next_prayer', 'Next Prayer') }}</div>
                             <div class="flex justify-between items-center">
                                 <span class="text-white font-semibold text-sm">Asr</span>
                                 <span style="color: var(--gold);" class="font-bold text-sm">04:30 PM</span>
@@ -976,7 +995,7 @@
                 <!-- Second phone (offset) -->
                 <div class="phone-mockup phone-secondary float-2" style="width: 200px; height: 400px; margin-top: 60px;">
                     <div class="phone-screen">
-                        <div class="text-white/70 text-xs mb-4 text-center">Prayer Times</div>
+                        <div class="text-white/70 text-xs mb-4 text-center">{{ $tr('footer.prayer_times', 'Prayer Times') }}</div>
                         <!-- Clock mockup -->
                         <div class="w-20 h-20 rounded-full flex items-center justify-center relative mx-auto mb-4" style="background: linear-gradient(135deg, rgba(var(--theme-accent-rgb),0.18), rgba(var(--theme-accent-rgb),0.05)); border: 2px solid rgba(var(--theme-accent-rgb),0.3);">
                             <span class="text-3xl">🕌</span>
@@ -1010,19 +1029,19 @@
             <div class="stats-shell grid grid-cols-2 lg:grid-cols-4 gap-2 text-center">
                 <div class="stat-item reveal">
                     <div class="stat-counter">114</div>
-                    <p class="text-gray-500 mt-1 font-medium" data-i18n="stats.surahs">Surahs of Quran</p>
+                    <p class="text-gray-500 mt-1 font-medium">{{ $tr('stats.surahs', 'Surahs of Quran') }}</p>
                 </div>
                 <div class="stat-item reveal" style="transition-delay: 0.1s;">
                     <div class="stat-counter">{{ $s['languages_count'] }}</div>
-                    <p class="text-gray-500 mt-1 font-medium" data-i18n="stats.languages">Languages</p>
+                    <p class="text-gray-500 mt-1 font-medium">{{ $tr('stats.languages', 'Languages') }}</p>
                 </div>
                 <div class="stat-item reveal" style="transition-delay: 0.2s;">
                     <div class="stat-counter">{{ $s['rating'] }}</div>
-                    <p class="text-gray-500 mt-1 font-medium" data-i18n="stats.rating">App Rating</p>
+                    <p class="text-gray-500 mt-1 font-medium">{{ $tr('stats.rating', 'App Rating') }}</p>
                 </div>
                 <div class="stat-item reveal" style="transition-delay: 0.3s;">
                     <div class="stat-counter">{{ $s['downloads_count'] }}</div>
-                    <p class="text-gray-500 mt-1 font-medium" data-i18n="stats.downloads">Downloads</p>
+                    <p class="text-gray-500 mt-1 font-medium">{{ $tr('stats.downloads', 'Downloads') }}</p>
                 </div>
             </div>
         </div>
@@ -1033,10 +1052,8 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16 reveal">
                 <div class="section-divider"></div>
-                <h2 class="text-4xl font-black text-gray-900 mb-4" data-i18n="features.title" data-i18n-en="{{ $s['features_title'] }}">{{ $s['features_title'] }}</h2>
-                <p class="text-gray-500 text-lg max-w-2xl mx-auto" data-i18n="features.desc" data-i18n-en="{{ $s['features_description'] }}">
-                    {{ $s['features_description'] }}
-                </p>
+                <h2 class="text-4xl font-black text-gray-900 mb-4">{{ $tr('features.title', $s['features_title']) }}</h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto">{{ $tr('features.desc', $s['features_description']) }}</p>
             </div>
 
             @php
@@ -1064,10 +1081,10 @@
                     @if($isDark($i))
                         <div class="feature-card-featured rounded-3xl p-8 card-hover reveal" style="background: linear-gradient(135deg, var(--green-dark), var(--green-mid)); transition-delay: {{ $delays[$i] ?? '0s' }};">
                             <div class="feature-icon" style="background: rgba(var(--theme-accent-rgb),0.2);">{!! $featureIcons[$i] ?? e($card['icon']) !!}</div>
-                            <h3 class="text-xl font-bold text-white mb-3" data-i18n="feature.{{ $i }}.title" data-i18n-en="{{ $card['title'] }}">{{ $card['title'] }}</h3>
-                            <p class="text-white/70 text-sm leading-relaxed mb-4" data-i18n="feature.{{ $i }}.desc" data-i18n-en="{{ $card['description'] }}">{{ $card['description'] }}</p>
-                            <ul class="space-y-2 text-sm text-white/80" data-feature-bullets="{{ $i }}" data-en-bullets="{{ trim($card['bullets']) }}">
-                                @foreach(array_filter(explode("\n", $card['bullets'])) as $bullet)
+                            <h3 class="text-xl font-bold text-white mb-3">{{ $tr('feature.'.$i.'.title', $card['title']) }}</h3>
+                            <p class="text-white/70 text-sm leading-relaxed mb-4">{{ $tr('feature.'.$i.'.desc', $card['description']) }}</p>
+                            <ul class="space-y-2 text-sm text-white/80">
+                                @foreach($tr('feature.'.$i.'.bullets', array_filter(explode("\n", $card['bullets']))) as $bullet)
                                     <li class="flex items-center gap-2"><span style="color: var(--gold);">✓</span> {{ trim($bullet) }}</li>
                                 @endforeach
                             </ul>
@@ -1075,10 +1092,10 @@
                     @else
                         <div class="bg-white rounded-3xl p-8 card-hover reveal" style="border: 1px solid var(--lp-border); transition-delay: {{ $delays[$i] ?? '0s' }};">
                             <div class="feature-icon" style="background: linear-gradient(135deg, #edf8f2, #e2f0e8);">{!! $featureIcons[$i] ?? e($card['icon']) !!}</div>
-                            <h3 class="text-xl font-bold text-gray-900 mb-3" data-i18n="feature.{{ $i }}.title" data-i18n-en="{{ $card['title'] }}">{{ $card['title'] }}</h3>
-                            <p class="text-gray-500 text-sm leading-relaxed mb-4" data-i18n="feature.{{ $i }}.desc" data-i18n-en="{{ $card['description'] }}">{{ $card['description'] }}</p>
-                            <ul class="space-y-2 text-sm text-gray-600" data-feature-bullets="{{ $i }}" data-en-bullets="{{ trim($card['bullets']) }}">
-                                @foreach(array_filter(explode("\n", $card['bullets'])) as $bullet)
+                            <h3 class="text-xl font-bold text-gray-900 mb-3">{{ $tr('feature.'.$i.'.title', $card['title']) }}</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed mb-4">{{ $tr('feature.'.$i.'.desc', $card['description']) }}</p>
+                            <ul class="space-y-2 text-sm text-gray-600">
+                                @foreach($tr('feature.'.$i.'.bullets', array_filter(explode("\n", $card['bullets']))) as $bullet)
                                     <li class="flex items-center gap-2"><span style="color: var(--lp-accent);">✓</span> {{ trim($bullet) }}</li>
                                 @endforeach
                             </ul>
@@ -1103,9 +1120,7 @@
                         <div class="font-arabic text-center text-white/90 text-2xl leading-loose mb-6" dir="rtl">
                             وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ
                         </div>
-                        <p class="text-white/60 text-center text-sm mb-8" data-i18n="quran.verse_trans">
-                            "And We have certainly made the Quran easy for remembrance, so is there any who will remember?" — Al-Qamar 54:17
-                        </p>
+                        <p class="text-white/60 text-center text-sm mb-8">{{ $tr('quran.verse_trans', '"And We have certainly made the Quran easy for remembrance, so is there any who will remember?" — Al-Qamar 54:17') }}</p>
 
                         <!-- Feature pills -->
                         <div class="flex flex-wrap gap-2 justify-center">
@@ -1122,7 +1137,7 @@
                         <!-- Progress bar mockup -->
                         <div class="space-y-3">
                             <div class="flex justify-between text-xs text-white/50">
-                                <span>Reading Progress</span>
+                                <span>{{ $tr('ui.reading_progress', 'Reading Progress') }}</span>
                                 <span>Juz 12 / 30</span>
                             </div>
                             <div class="h-2 rounded-full bg-white/10">
@@ -1136,33 +1151,31 @@
                 <div class="reveal order-1 lg:order-2" style="transition-delay: 0.2s;">
                     <div class="section-divider" style="margin-left: 0;"></div>
                     <h2 class="text-4xl font-black text-gray-900 mb-6">
-                        <span data-i18n="quran.title" data-i18n-en="{{ $s['quran_title'] }}">{{ $s['quran_title'] }}</span><br>
-                        <span style="color: var(--lp-accent);" data-i18n="quran.highlight" data-i18n-en="{{ $s['quran_title_highlight'] }}">{{ $s['quran_title_highlight'] }}</span>
+                        <span>{{ $tr('quran.title', $s['quran_title']) }}</span><br>
+                        <span style="color: var(--lp-accent);">{{ $tr('quran.highlight', $s['quran_title_highlight']) }}</span>
                     </h2>
-                    <p class="text-gray-500 text-lg leading-relaxed mb-8" data-i18n="quran.description" data-i18n-en="{{ $s['quran_description'] }}">
-                        {{ $s['quran_description'] }}
-                    </p>
+                    <p class="text-gray-500 text-lg leading-relaxed mb-8">{{ $tr('quran.description', $s['quran_description']) }}</p>
 
                     <div class="space-y-4">
                         <div class="flex items-start gap-4">
                             <div class="lp-tile w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg" style="background: linear-gradient(135deg, #d4edda, #a8e6cf);">📗</div>
                             <div>
-                                <h4 class="font-semibold text-gray-900 mb-1" data-i18n="quran.surah_title">Complete 114 Surahs</h4>
-                                <p class="text-gray-500 text-sm" data-i18n="quran.surah_desc">All 6,236 ayahs with multiple recitation styles and verse-by-verse audio.</p>
+                                <h4 class="font-semibold text-gray-900 mb-1">{{ $tr('quran.surah_title', 'Complete 114 Surahs') }}</h4>
+                                <p class="text-gray-500 text-sm">{{ $tr('quran.surah_desc', 'All 6,236 ayahs with multiple recitation styles and verse-by-verse audio.') }}</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
                             <div class="lp-tile w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg" style="background: linear-gradient(135deg, #fef3c7, #fde68a);">🔊</div>
                             <div>
-                                <h4 class="font-semibold text-gray-900 mb-1" data-i18n="quran.audio_title">Audio Quran</h4>
-                                <p class="text-gray-500 text-sm" data-i18n="quran.audio_desc">Listen to world-renowned reciters with offline support and background play.</p>
+                                <h4 class="font-semibold text-gray-900 mb-1">{{ $tr('quran.audio_title', 'Audio Quran') }}</h4>
+                                <p class="text-gray-500 text-sm">{{ $tr('quran.audio_desc', 'Listen to world-renowned reciters with offline support and background play.') }}</p>
                             </div>
                         </div>
                         <div class="flex items-start gap-4">
                             <div class="lp-tile w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0 text-lg" style="background: linear-gradient(135deg, #dbeafe, #bfdbfe);">🔖</div>
                             <div>
-                                <h4 class="font-semibold text-gray-900 mb-1" data-i18n="quran.bookmark_title">Bookmarks & History</h4>
-                                <p class="text-gray-500 text-sm" data-i18n="quran.bookmark_desc">Save your place, bookmark favorite verses, and continue where you left off.</p>
+                                <h4 class="font-semibold text-gray-900 mb-1">{{ $tr('quran.bookmark_title', 'Bookmarks & History') }}</h4>
+                                <p class="text-gray-500 text-sm">{{ $tr('quran.bookmark_desc', 'Save your place, bookmark favorite verses, and continue where you left off.') }}</p>
                             </div>
                         </div>
                     </div>
@@ -1177,11 +1190,9 @@
             <div class="text-center mb-8 lg:mb-12 reveal">
                 <div class="section-divider"></div>
                 <h2 class="text-3xl lg:text-4xl font-black text-gray-900 mb-3">
-                    <span data-i18n="quran_audio.title">Read &amp; Listen </span><span style="color: var(--lp-accent);" data-i18n="quran_audio.highlight">Together</span>
+                    <span>{{ $tr('quran_audio.title', 'Read & Listen ') }}</span><span style="color: var(--lp-accent);">{{ $tr('quran_audio.highlight', 'Together') }}</span>
                 </h2>
-                <p class="text-gray-500 text-base lg:text-lg max-w-2xl mx-auto" data-i18n="quran_audio.desc">
-                    Follow along with Arabic text while listening to world-renowned reciters — verse by verse.
-                </p>
+                <p class="text-gray-500 text-base lg:text-lg max-w-2xl mx-auto">{{ $tr('quran_audio.desc', 'Follow along with Arabic text while listening to world-renowned reciters — verse by verse.') }}</p>
             </div>
 
             <div class="rounded-2xl lg:rounded-3xl overflow-hidden shadow-2xl reveal" style="border: 1px solid var(--lp-border);">
@@ -1195,7 +1206,7 @@
                                 class="w-full appearance-none rounded-xl px-3 py-2.5 text-sm font-medium outline-none pr-8"
                                 style="background: rgba(255,255,255,0.12); color: white; border: 1px solid rgba(255,255,255,0.2);"
                                 onchange="qaLoadSurah(this.value)">
-                                <option value="" disabled selected style="background:var(--green-dark);">Select a Surah…</option>
+                                <option value="" disabled selected style="background:var(--green-dark);">{{ $tr('ui.select_surah', 'Select a Surah…') }}</option>
                             </select>
                             <svg class="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/60 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </div>
@@ -1204,7 +1215,7 @@
                                 class="w-full appearance-none rounded-xl px-3 py-2.5 text-sm font-medium outline-none pr-8"
                                 style="background: rgba(255,255,255,0.12); color: white; border: 1px solid rgba(255,255,255,0.2);"
                                 onchange="qaLoadAudio()">
-                                <option value="" disabled selected style="background:var(--green-dark);">Select a Reciter…</option>
+                                <option value="" disabled selected style="background:var(--green-dark);">{{ $tr('ui.select_reciter', 'Select a Reciter…') }}</option>
                             </select>
                             <svg class="absolute right-2.5 top-1/2 -translate-y-1/2 w-3.5 h-3.5 text-white/60 pointer-events-none" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
                         </div>
@@ -1213,7 +1224,7 @@
                     <div id="qa-translator-tabs"
                         class="flex gap-1.5 overflow-x-auto mb-2"
                         style="-webkit-overflow-scrolling: touch; scrollbar-width: none;">
-                        <span class="text-white/30 text-xs py-1.5 flex-shrink-0">Loading translators…</span>
+                        <span class="text-white/30 text-xs py-1.5 flex-shrink-0">{{ $tr('ui.loading_translators', 'Loading translators…') }}</span>
                     </div>
 
                     <!-- Row 3: action buttons -->
@@ -1222,14 +1233,14 @@
                             class="flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all"
                             style="background: rgba(var(--theme-accent-rgb),0.2); color: var(--gold); border: 1px solid rgba(var(--theme-accent-rgb),0.3);">
                             <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/></svg>
-                            Translation
+                            {{ $tr('ui.translation', 'Translation') }}
                         </button>
                         <!-- Mobile-only: toggle verse index panel -->
                         <button id="qa-idx-toggle" onclick="qaToggleIndex()"
                             class="lg:hidden flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold transition-all"
                             style="background: rgba(255,255,255,0.1); color: rgba(255,255,255,0.8); border: 1px solid rgba(255,255,255,0.2);">
                             <svg class="w-3.5 h-3.5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
-                            Verse List
+                            {{ $tr('ui.verse_list', 'Verse List') }}
                         </button>
                     </div>
                 </div>
@@ -1243,14 +1254,14 @@
                         style="max-height: 260px; border-color: var(--lp-border); background: var(--lp-input-bg);">
                         <div id="qa-surah-header" class="px-4 py-3 border-b sticky top-0 z-10" style="border-color: var(--lp-border); background: var(--lp-surface);">
                             <div id="qa-surah-arabic" class="font-arabic text-xl text-gray-900 text-right mb-0.5 leading-relaxed" dir="rtl">—</div>
-                            <div id="qa-surah-english" class="text-gray-400 text-xs">Select a surah to begin</div>
+                            <div id="qa-surah-english" class="text-gray-400 text-xs">{{ $tr('ui.select_to_begin', 'Select a surah to begin') }}</div>
                             <div class="flex items-center gap-2 mt-1.5">
                                 <span id="qa-surah-place" class="text-xs px-2 py-0.5 rounded-full" style="background:#d4edda; color:var(--green-mid);"></span>
                                 <span id="qa-surah-count" class="text-xs text-gray-400"></span>
                             </div>
                         </div>
                         <div id="qa-verse-index" class="divide-y" style="divide-color: #f5f5f5;">
-                            <div class="p-6 text-center text-gray-300 text-sm">Verses will appear here</div>
+                            <div class="p-6 text-center text-gray-300 text-sm">{{ $tr('ui.verses_here', 'Verses will appear here') }}</div>
                         </div>
                     </div>
 
@@ -1266,11 +1277,11 @@
                             style="min-height: 200px; max-height: 300px; background: var(--lp-surface);">
                             <div id="qa-placeholder" class="flex flex-col items-center justify-center py-10 text-center">
                                 <div class="font-arabic text-4xl mb-3" style="color: var(--gold);">﷽</div>
-                                <p class="text-gray-400 text-sm max-w-xs">Choose a Surah and a Reciter to start reading and listening.</p>
+                                <p class="text-gray-400 text-sm max-w-xs">{{ $tr('ui.choose', 'Choose a Surah and a Reciter to start reading and listening.') }}</p>
                             </div>
                             <div id="qa-loading" class="hidden flex-col items-center justify-center py-10">
                                 <svg class="w-7 h-7 animate-spin mb-3" style="color:var(--lp-accent);" fill="none" viewBox="0 0 24 24"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-                                <p class="text-gray-400 text-sm">Loading verses…</p>
+                                <p class="text-gray-400 text-sm">{{ $tr('ui.loading_verses', 'Loading verses…') }}</p>
                             </div>
                         </div>
 
@@ -1289,7 +1300,7 @@
                                 </div>
                                 <div class="flex justify-between items-center text-xs text-gray-400 mt-1">
                                     <span id="qa-current-time">0:00</span>
-                                    <span id="qa-no-audio" class="italic text-center px-2">Select reciter for audio</span>
+                                    <span id="qa-no-audio" class="italic text-center px-2">{{ $tr('ui.select_audio', 'Select reciter for audio') }}</span>
                                     <span id="qa-duration">0:00</span>
                                 </div>
                             </div>
@@ -1338,9 +1349,7 @@
                 </div>
             </div>
 
-            <p class="text-center text-gray-400 text-sm mt-5" data-i18n="quran.offline_note" data-i18n-en="{{ $s['quran_offline_note'] }}">
-                {{ $s['quran_offline_note'] }}
-            </p>
+            <p class="text-center text-gray-400 text-sm mt-5">{{ $tr('quran.offline_note', $s['quran_offline_note']) }}</p>
         </div>
     </section>
 
@@ -1353,33 +1362,31 @@
                 <div class="reveal">
                     <div class="section-divider" style="margin-left: 0;"></div>
                     <h2 class="text-4xl font-black text-gray-900 mb-6">
-                        <span data-i18n="prayer.title" data-i18n-en="{{ $s['prayer_title'] }}">{{ $s['prayer_title'] }}</span><br>
-                        <span style="color: var(--lp-accent);" data-i18n="prayer.highlight" data-i18n-en="{{ $s['prayer_title_highlight'] }}">{{ $s['prayer_title_highlight'] }}</span>
+                        <span>{{ $tr('prayer.title', $s['prayer_title']) }}</span><br>
+                        <span style="color: var(--lp-accent);">{{ $tr('prayer.highlight', $s['prayer_title_highlight']) }}</span>
                     </h2>
-                    <p class="text-gray-500 text-lg leading-relaxed mb-8" data-i18n="prayer.description" data-i18n-en="{{ $s['prayer_description'] }}">
-                        {{ $s['prayer_description'] }}
-                    </p>
+                    <p class="text-gray-500 text-lg leading-relaxed mb-8">{{ $tr('prayer.description', $s['prayer_description']) }}</p>
 
                     <div class="grid grid-cols-2 gap-4">
                         <div class="bg-white rounded-2xl p-4 card-hover" style="border: 1px solid var(--lp-border);">
                             <div class="text-2xl mb-2">🧭</div>
-                            <h4 class="font-semibold text-gray-900 text-sm mb-1" data-i18n="prayer.qibla_title">Qibla Finder</h4>
-                            <p class="text-gray-500 text-xs" data-i18n="prayer.qibla_desc">Accurate compass with improved precision</p>
+                            <h4 class="font-semibold text-gray-900 text-sm mb-1">{{ $tr('prayer.qibla_title', 'Qibla Finder') }}</h4>
+                            <p class="text-gray-500 text-xs">{{ $tr('prayer.qibla_desc', 'Accurate compass with improved precision') }}</p>
                         </div>
                         <div class="bg-white rounded-2xl p-4 card-hover" style="border: 1px solid var(--lp-border);">
                             <div class="text-2xl mb-2">🔔</div>
-                            <h4 class="font-semibold text-gray-900 text-sm mb-1" data-i18n="prayer.adhan_title">Adhan Alerts</h4>
-                            <p class="text-gray-500 text-xs" data-i18n="prayer.adhan_desc">Multiple beautiful reciters to choose from</p>
+                            <h4 class="font-semibold text-gray-900 text-sm mb-1">{{ $tr('prayer.adhan_title', 'Adhan Alerts') }}</h4>
+                            <p class="text-gray-500 text-xs">{{ $tr('prayer.adhan_desc', 'Multiple beautiful reciters to choose from') }}</p>
                         </div>
                         <div class="bg-white rounded-2xl p-4 card-hover" style="border: 1px solid var(--lp-border);">
                             <div class="text-2xl mb-2">🌙</div>
-                            <h4 class="font-semibold text-gray-900 text-sm mb-1" data-i18n="prayer.ramadan_title">Ramadan Mode</h4>
-                            <p class="text-gray-500 text-xs" data-i18n="prayer.ramadan_desc">Iftar & Sehri times for your city</p>
+                            <h4 class="font-semibold text-gray-900 text-sm mb-1">{{ $tr('prayer.ramadan_title', 'Ramadan Mode') }}</h4>
+                            <p class="text-gray-500 text-xs">{{ $tr('prayer.ramadan_desc', 'Iftar & Sehri times for your city') }}</p>
                         </div>
                         <div class="bg-white rounded-2xl p-4 card-hover" style="border: 1px solid var(--lp-border);">
                             <div class="text-2xl mb-2">⚙️</div>
-                            <h4 class="font-semibold text-gray-900 text-sm mb-1" data-i18n="prayer.custom_title">Customizable</h4>
-                            <p class="text-gray-500 text-xs" data-i18n="prayer.custom_desc">Manual adjustments & AM/PM format</p>
+                            <h4 class="font-semibold text-gray-900 text-sm mb-1">{{ $tr('prayer.custom_title', 'Customizable') }}</h4>
+                            <p class="text-gray-500 text-xs">{{ $tr('prayer.custom_desc', 'Manual adjustments & AM/PM format') }}</p>
                         </div>
                     </div>
                 </div>
@@ -1389,8 +1396,8 @@
                     <div id="prayer-card" class="bg-white rounded-3xl p-6 shadow-xl max-w-sm mx-auto" style="border: 1px solid var(--lp-border);">
                         <div class="flex items-center justify-between mb-4">
                             <div>
-                                <p class="text-gray-400 text-xs" data-i18n="prayer.card_label">Today's Prayer Times</p>
-                                <p id="prayer-city" class="font-bold text-gray-900" data-i18n="prayer.near_you_title">Prayer times near you</p>
+                                <p class="text-gray-400 text-xs">{{ $tr('prayer.card_label', 'Today\'s Prayer Times') }}</p>
+                                <p id="prayer-city" class="font-bold text-gray-900">{{ $tr('prayer.near_you_title', 'Prayer times near you') }}</p>
                                 <p id="prayer-method" class="text-gray-400 text-xs hidden"></p>
                             </div>
                             <div class="w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" style="background: linear-gradient(135deg, var(--green-dark), var(--green-mid));">
@@ -1401,12 +1408,12 @@
                                 class="w-full mb-4 py-2.5 px-4 rounded-xl text-sm font-semibold text-white transition-all flex items-center justify-center gap-2 hover:opacity-95"
                                 style="background: linear-gradient(135deg, var(--green-dark), var(--green-mid));">
                             <span aria-hidden="true">📍</span>
-                            <span data-i18n="prayer.use_location">Use my location</span>
+                            <span>{{ $tr('prayer.use_location', 'Use my location') }}</span>
                         </button>
                         <div id="prayer-rows"></div>
                         <div class="mt-4 pt-4 border-t border-gray-100 flex flex-wrap items-center justify-between gap-2 text-xs">
-                            <a id="prayer-city-link" href="{{ route('prayer-pages.en.world') }}" class="font-semibold text-emerald-700 hover:underline hidden" data-i18n="prayer.full_calendar">View full monthly calendar →</a>
-                            <a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="font-semibold text-emerald-700 hover:underline">Prayer times around the world</a>
+                            <a id="prayer-city-link" href="{{ route("prayer-pages.$landingLocale.world") }}" class="font-semibold text-emerald-700 hover:underline hidden">{{ $tr('prayer.full_calendar', 'View full monthly calendar →') }}</a>
+                            <a href="{{ route("prayer-pages.$landingLocale.world") }}" class="font-semibold text-emerald-700 hover:underline">{{ __('prayer_pages.world_heading', [], $landingLocale) }}</a>
                         </div>
                     </div>
                 </div>
@@ -1415,16 +1422,15 @@
             @if(!empty($popularCities))
             <div class="mt-14 pt-10 border-t border-gray-200 reveal">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
-                    <h3 class="text-lg font-bold text-gray-900" data-i18n="prayer.popular_cities">Today's prayer times by city</h3>
-                    <a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="text-sm font-semibold text-emerald-700 hover:underline">Prayer times around the world</a>
+                    <h3 class="text-lg font-bold text-gray-900">{{ $tr('prayer.popular_cities', 'Today\'s prayer times by city') }}</h3>
+                    <a href="{{ route("prayer-pages.$landingLocale.world") }}" class="text-sm font-semibold text-emerald-700 hover:underline">{{ __('prayer_pages.world_heading', [], $landingLocale) }}</a>
                 </div>
                 <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-3">
-                    @foreach($popularCities as $idx => $city)
-                    <a href="{{ $city['urls']['en'] }}"
-                       data-popular-city="{{ $idx }}"
+                    @foreach($popularCities as $city)
+                    <a href="{{ $city['urls'][$landingLocale] }}"
                        class="bg-white rounded-2xl px-4 py-3 text-sm font-semibold text-gray-900 hover:text-emerald-700 transition-all card-hover flex items-center justify-between gap-2"
                        style="border: 1px solid var(--lp-border);">
-                        <span data-popular-city-name>{{ $city['names']['en'] }}</span>
+                        <span>{{ $city['names'][$landingLocale] ?? $city['names']['en'] }}</span>
                         <span class="text-emerald-700" aria-hidden="true">→</span>
                     </a>
                     @endforeach
@@ -1438,10 +1444,8 @@
         <div class="max-w-7xl mx-auto px-6">
             <div class="text-center mb-16 reveal">
                 <div class="section-divider"></div>
-                <h2 class="text-4xl font-black text-gray-900 mb-4" data-i18n="dhikr.title" data-i18n-en="{{ $s['dhikr_title'] }}">{{ $s['dhikr_title'] }}</h2>
-                <p class="text-gray-500 text-lg max-w-2xl mx-auto" data-i18n="dhikr.description" data-i18n-en="{{ $s['dhikr_description'] }}">
-                    {{ $s['dhikr_description'] }}
-                </p>
+                <h2 class="text-4xl font-black text-gray-900 mb-4">{{ $tr('dhikr.title', $s['dhikr_title']) }}</h2>
+                <p class="text-gray-500 text-lg max-w-2xl mx-auto">{{ $tr('dhikr.description', $s['dhikr_description']) }}</p>
             </div>
 
             <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -1452,8 +1456,8 @@
                 ] as $item)
                 <div class="rounded-2xl p-6 card-hover reveal" style="background: {{ $item[3] }}20; border: 1px solid {{ $item[3] }}40;">
                     <div class="text-4xl mb-4">{{ $item[0] }}</div>
-                    <h3 class="font-bold text-gray-900 mb-2" data-i18n="{{ $item[5] }}">{{ $item[1] }}</h3>
-                    <p class="text-gray-500 text-sm leading-relaxed" data-i18n="{{ $item[6] }}">{{ $item[2] }}</p>
+                    <h3 class="font-bold text-gray-900 mb-2">{{ $tr($item[5], $item[1]) }}</h3>
+                    <p class="text-gray-500 text-sm leading-relaxed">{{ $tr($item[6], $item[2]) }}</p>
                 </div>
                 @endforeach
             </div>
@@ -1464,16 +1468,50 @@
     <section id="tech-specs" class="py-20 bg-gray-50 lp-theme">
         <div class="max-w-6xl mx-auto px-6">
             <div class="text-center mb-12 reveal">
-                <h2 class="text-3xl font-black text-gray-900 mb-3" data-i18n="tech.title" data-i18n-en="{{ $s['tech_title'] }}">{{ $s['tech_title'] }}</h2>
-                <p class="text-gray-500" data-i18n="tech.subtitle" data-i18n-en="{{ $s['tech_subtitle'] }}">{{ $s['tech_subtitle'] }}</p>
+                <h2 class="text-3xl font-black text-gray-900 mb-3">{{ $tr('tech.title', $s['tech_title']) }}</h2>
+                <p class="text-gray-500">{{ $tr('tech.subtitle', $s['tech_subtitle']) }}</p>
             </div>
             <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-                @foreach($s['tech_specs'] as $i => $spec)
+                @php
+                    // A card changed in the admin has no translation: it keeps its own text.
+                    $specKeys = ['Flutter Framework' => 'flutter', 'Cross-Platform' => 'cross', 'Free Updates' => 'updates', 'Privacy First' => 'privacy'];
+                    $specKey = fn ($spec, $suffix = '') => 'tech.'.($specKeys[$spec['title'] ?? ''] ?? 'custom').$suffix;
+                @endphp
+                @foreach($s['tech_specs'] as $spec)
                 <div class="bg-white rounded-2xl p-6 text-center card-hover reveal" style="border: 1px solid var(--lp-border);">
                     <div class="text-3xl mb-3">{{ $spec['icon'] ?? '' }}</div>
-                    <h3 class="font-bold text-gray-900 mb-2 text-sm" data-i18n="tech.spec.{{ $i }}.title" data-i18n-en="{{ $spec['title'] ?? '' }}">{{ $spec['title'] ?? '' }}</h3>
-                    <p class="text-gray-500 text-xs leading-relaxed" data-i18n="tech.spec.{{ $i }}.desc" data-i18n-en="{{ $spec['description'] ?? '' }}">{{ $spec['description'] ?? '' }}</p>
+                    <h3 class="font-bold text-gray-900 mb-2 text-sm">{{ $tr($specKey($spec), $spec['title'] ?? '') }}</h3>
+                    <p class="text-gray-500 text-xs leading-relaxed">{{ $tr($specKey($spec, '_desc'), $spec['description'] ?? '') }}</p>
                 </div>
+                @endforeach
+            </div>
+        </div>
+    </section>
+
+    <!-- ===================== GUIDES & HIJRI CALENDAR ===================== -->
+    <section id="guides" class="py-24 bg-white lp-theme">
+        <div class="max-w-7xl mx-auto px-6">
+            @if($guides)
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <h2 class="text-3xl font-black text-gray-900">{{ config("blog.ui.$landingLocale.hero_title") }}</h2>
+                <a href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($landingLocale) }}" class="text-sm font-semibold text-emerald-700 hover:underline">{{ config("blog.ui.$landingLocale.blog") }}</a>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-12">
+                @foreach($guides as $guide)
+                <a href="{{ $guide['url'] }}" class="bg-white rounded-2xl p-6 card-hover" style="border: 1px solid var(--lp-border);">
+                    <span class="text-xs font-semibold text-emerald-700">{{ $guide['category'] }}</span>
+                    <h3 class="font-bold text-gray-900 mt-1">{{ $guide['title'] }}</h3>
+                </a>
+                @endforeach
+            </div>
+            @endif
+            <div class="flex flex-wrap items-center justify-between gap-4 mb-5">
+                <h2 class="text-3xl font-black text-gray-900">{{ __('hijri_pages.hub') }}</h2>
+                <a href="{{ \App\Http\Controllers\HijriPageController::url($landingLocale) }}" class="text-sm font-semibold text-emerald-700 hover:underline">{{ __('hijri_pages.today_label') }}</a>
+            </div>
+            <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                @foreach($hijriLinks as $link)
+                <a href="{{ $link['url'] }}" class="bg-white rounded-2xl p-6 card-hover font-bold text-gray-900" style="border: 1px solid var(--lp-border);">{{ $link['label'] }}</a>
                 @endforeach
             </div>
         </div>
@@ -1490,20 +1528,18 @@
                     الْحَمْدُ لِلَّهِ رَبِّ الْعَالَمِينَ
                 </div>
                 <h2 class="text-4xl lg:text-5xl font-black text-white mb-6">
-                    <span data-i18n="download.title" data-i18n-en="{{ $s['download_title'] }}">{{ $s['download_title'] }}</span><br>
+                    <span>{{ $tr('download.title', $s['download_title']) }}</span><br>
                     <span style="background: linear-gradient(135deg, var(--gold), var(--gold-light)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">
-                        <span data-i18n="download.highlight" data-i18n-en="{{ $s['download_title_highlight'] }}">{{ $s['download_title_highlight'] }}</span>
+                        <span>{{ $tr('download.highlight', $s['download_title_highlight']) }}</span>
                     </span>
                 </h2>
-                <p class="text-white/70 text-lg mb-10 max-w-2xl mx-auto" data-i18n="download.description" data-i18n-en="{{ $s['download_description'] }}">
-                    {{ $s['download_description'] }}
-                </p>
+                <p class="text-white/70 text-lg mb-10 max-w-2xl mx-auto">{{ $tr('download.description', $s['download_description']) }}</p>
 
                 <div class="flex flex-wrap justify-center gap-4 mb-12">
                     @if($hasAppStoreLink)
-                    <a href="{{ $s['app_store_url'] }}" class="store-badge-lp sb-xl" rel="noopener" data-store-click="app_store" data-store-medium="download"><svg class="sb-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="sb-text"><small data-i18n="download.app_store_top">Download on the</small><strong>App Store</strong></span></a>
+                    <a href="{{ $s['app_store_url'] }}" class="store-badge-lp sb-xl" rel="noopener" data-store-click="app_store" data-store-medium="download"><svg class="sb-icon" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg><span class="sb-text"><small>{{ $tr('download.app_store_top', 'Download on the') }}</small><strong>App Store</strong></span></a>
                     @endif
-                    <a href="{{ $s['play_store_url'] }}" class="store-badge-lp sb-xl" rel="noopener" data-store-click="google_play" data-store-medium="download"><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="sb-text"><small data-i18n="download.play_top">Get it on</small><strong>Google Play</strong></span></a>
+                    <a href="{{ $s['play_store_url'] }}" class="store-badge-lp sb-xl" rel="noopener" data-store-click="google_play" data-store-medium="download"><svg class="sb-icon" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M22.018 13.298l-3.919 2.218-3.515-3.493 3.543-3.521 3.891 2.202a1.49 1.49 0 0 1 0 2.594zM1.337.924a1.486 1.486 0 0 0-.112.568v21.017c0 .217.045.419.124.6l11.155-11.087L1.337.924zm12.207 10.065l3.258-3.238L3.45.195a1.466 1.466 0 0 0-.946-.179l11.04 10.973zm0 2.067l-11 10.933c.298.036.612-.016.906-.183l13.324-7.54-3.23-3.21z"/></svg><span class="sb-text"><small>{{ $tr('download.play_top', 'Get it on') }}</small><strong>Google Play</strong></span></a>
                 </div>
             </div>
         </div>
@@ -1516,16 +1552,14 @@
             <div class="grid md:grid-cols-4 gap-10 mb-12">
                 <!-- Brand -->
                 <div class="md:col-span-2">
-                    <a href="{{ url('/') }}" class="inline-flex items-center mb-5" aria-label="{{ $s['app_name'] }} home">
+                    <a href="{{ $canonical }}" class="inline-flex items-center mb-5" aria-label="{{ $s['app_name'] }} home">
                         @if(!empty($s['web_logo']))
                             <img src="{{ asset($s['web_logo']) }}?v=20260827" alt="{{ $s['app_name'] }}" width="190" height="48" loading="lazy" decoding="async" class="footer-logo h-12 w-auto max-w-[190px] object-contain" />
                         @else
-                            <img src="{{ asset('assets/img/logo.png') }}?v=20260827" alt="{{ $s['app_name'] }}" width="190" height="48" loading="lazy" decoding="async" class="footer-logo h-12 w-auto max-w-[190px] object-contain" />
+                            <img src="{{ asset('assets/img/logo-570.webp') }}" alt="{{ $s['app_name'] }}" width="190" height="48" loading="lazy" decoding="async" class="footer-logo h-12 w-auto max-w-[190px] object-contain" />
                         @endif
                     </a>
-                    <p class="text-gray-400 text-sm leading-relaxed mb-4 max-w-xs" data-i18n="footer.description" data-i18n-en="{{ $s['footer_description'] }}">
-                        {{ $s['footer_description'] }}
-                    </p>
+                    <p class="text-gray-400 text-sm leading-relaxed mb-4 max-w-xs">{{ $tr('footer.description', $s['footer_description']) }}</p>
                     <div class="font-arabic text-gray-600 text-lg">
                         بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ
                     </div>
@@ -1534,51 +1568,39 @@
 
                 <!-- Features -->
                 <div>
-                    <h4 class="font-semibold text-white mb-4" data-i18n="footer.features">Features</h4>
+                    <h4 class="font-semibold text-white mb-4">{{ $tr('footer.features', 'Features') }}</h4>
                     <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="#quran" class="hover:text-white transition-colors" data-i18n="footer.holy_quran">Holy Quran</a></li>
-                        <li><a href="#prayer" class="hover:text-white transition-colors" data-i18n="footer.prayer_times">Prayer Times</a></li>
-                        <li><a data-prayer-directory href="{{ route('prayer-pages.en.world') }}" class="hover:text-white transition-colors">Prayer Times by City</a></li>
-                        <li><a data-hijri-calendar href="{{ route('hijri-pages.en.index') }}" class="hover:text-white transition-colors">Hijri calendar</a></li>
-                        <li><a href="#features" class="hover:text-white transition-colors" data-i18n="footer.qibla">Qibla Finder</a></li>
-                        <li><a href="#features" class="hover:text-white transition-colors" data-i18n="footer.zakat">Zakat Calculator</a></li>
-                        <li><a href="#features" class="hover:text-white transition-colors" data-i18n="footer.mosque">Mosque Finder</a></li>
+                        <li><a href="#quran" class="hover:text-white transition-colors">{{ $tr('footer.holy_quran', 'Holy Quran') }}</a></li>
+                        <li><a href="#prayer" class="hover:text-white transition-colors">{{ $tr('footer.prayer_times', 'Prayer Times') }}</a></li>
+                        <li><a href="{{ route("prayer-pages.$landingLocale.world") }}" class="hover:text-white transition-colors">{{ __('prayer_pages.world_heading', [], $landingLocale) }}</a></li>
+                        <li><a href="{{ \App\Http\Controllers\HijriPageController::url($landingLocale) }}" class="hover:text-white transition-colors">{{ __('hijri_pages.hub', [], $landingLocale) }}</a></li>
+                        <li><a href="#features" class="hover:text-white transition-colors">{{ $tr('footer.qibla', 'Qibla Finder') }}</a></li>
+                        <li><a href="#features" class="hover:text-white transition-colors">{{ $tr('footer.zakat', 'Zakat Calculator') }}</a></li>
+                        <li><a href="#features" class="hover:text-white transition-colors">{{ $tr('footer.mosque', 'Mosque Finder') }}</a></li>
                     </ul>
                 </div>
 
                 <!-- Links -->
                 <div>
-                    <h4 class="font-semibold text-white mb-4" data-i18n="footer.links">Links</h4>
+                    <h4 class="font-semibold text-white mb-4">{{ $tr('footer.links', 'Links') }}</h4>
                     <ul class="space-y-2 text-sm text-gray-400">
-                        <li><a href="{{ url('privacy-policy') }}" class="hover:text-white transition-colors" data-i18n="footer.privacy">Privacy Policy</a></li>
-                        <li><a href="{{ url('support') }}" class="hover:text-white transition-colors" data-i18n="footer.support">Support</a></li>
-                        <li><a data-contact-page href="{{ \App\Http\Controllers\ContactController::url('en') }}" class="hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="{{ url('privacy-policy') }}" class="hover:text-white transition-colors">{{ $tr('footer.privacy', 'Privacy Policy') }}</a></li>
+                        <li><a href="{{ url('support') }}" class="hover:text-white transition-colors">{{ $tr('footer.support', 'Support') }}</a></li>
+                        <li><a href="{{ \App\Http\Controllers\ContactController::url($landingLocale) }}" class="hover:text-white transition-colors">{{ __('contact.nav', [], $landingLocale) }}</a></li>
                     </ul>
                 </div>
             </div>
 
             <div class="border-t border-gray-800 pt-8 flex flex-col sm:flex-row items-center justify-between gap-4">
                 <p class="text-gray-500 text-sm">
-                    © {{ date('Y') }} {{ $s['app_name'] }} — <span data-i18n="footer.copyright">Islamic App. All rights reserved.</span>
+                    © {{ date('Y') }} {{ $s['app_name'] }} — <span>{{ $tr('footer.copyright', 'Islamic App. All rights reserved.') }}</span>
                 </p>
-                <p class="text-gray-600 text-sm" data-i18n="footer.built">Built with Flutter • Laravel • Love ❤️</p>
+                <p class="text-gray-600 text-sm">{{ $tr('footer.built', 'Built with Flutter • Laravel • Love ❤️') }}</p>
             </div>
         </div>
     </footer>
 
     @include('shared.language-picker-script')
-    <script>
-        @php($PRAYER_DIRECTORY = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $code) => [$code => ['url' => route("prayer-pages.$code.world"), 'label' => __('prayer_pages.world_heading', [], $code)]]))
-        const PRAYER_DIRECTORY = @json($PRAYER_DIRECTORY);
-        @php($HIJRI_CALENDAR = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $code) => [$code => ['url' => route("hijri-pages.$code.index"), 'label' => __('hijri_pages.hub', [], $code)]]))
-        const HIJRI_CALENDAR = @json($HIJRI_CALENDAR);
-        @php($CONTACT_PAGE = collect(config('contact.slugs'))->mapWithKeys(fn ($slug, $code) => [$code => ['url' => \App\Http\Controllers\ContactController::url($code), 'label' => __('contact.nav', [], $code)]]))
-        const CONTACT_PAGE = @json($CONTACT_PAGE);
-        const SITE_MENU = @json($SITE_MENU);
-        @php($SITE_HEADER = collect(config('prayer_pages.locales'))->mapWithKeys(fn ($settings, $code) => [$code => ['tagline' => __('prayer_pages.brand_tagline', [], $code), 'apple' => config("blog.ui.$code.store_apple_kicker"), 'play' => config("blog.ui.$code.store_play_kicker")]]))
-        const SITE_HEADER = @json($SITE_HEADER);
-        const POPULAR_CITIES = @json($popularCities ?? []);
-    </script>
     <!-- ===================== SCRIPTS ===================== -->
     <script>
         // ── Navbar scroll ────────────────────────────────────────
@@ -1611,400 +1633,6 @@
             });
         });
 
-        // ════════════════════════════════════════════════════════
-        // I18N — Translations
-        // ════════════════════════════════════════════════════════
-        const TRANSLATIONS = {
-            en: {
-                'nav.features':'Features','nav.quran':'Quran','nav.prayer':'Prayer','nav.download':'Download','nav.admin':'Admin Login','nav.buy_btn':'Buy Now','nav.download_btn':'Download Free',
-                'hero.app_store':'App Store','hero.play_store':'Google Play','hero.rating_label':'Rating','hero.downloads_label':'Downloads','hero.languages_label':'Languages',
-                'stats.surahs':'Surahs of Quran','stats.languages':'Languages','stats.rating':'App Rating','stats.downloads':'Downloads',
-                'quran.verse_trans':'"And We have certainly made the Quran easy for remembrance, so is there any who will remember?" — Al-Qamar 54:17',
-                'quran.surah_title':'Complete 114 Surahs','quran.surah_desc':'All 6,236 ayahs with multiple recitation styles and verse-by-verse audio.',
-                'quran.audio_title':'Audio Quran','quran.audio_desc':'Listen to world-renowned reciters with offline support and background play.',
-                'quran.bookmark_title':'Bookmarks & History','quran.bookmark_desc':'Save your place, bookmark favorite verses, and continue where you left off.',
-                'prayer.qibla_title':'Qibla Finder','prayer.qibla_desc':'Accurate compass with improved precision',
-                'prayer.adhan_title':'Adhan Alerts','prayer.adhan_desc':'Multiple beautiful reciters to choose from',
-                'prayer.ramadan_title':'Ramadan Mode','prayer.ramadan_desc':'Iftar & Sehri times for your city',
-                'prayer.custom_title':'Customizable','prayer.custom_desc':'Manual adjustments & AM/PM format',
-                'prayer.card_label':"Today's Prayer Times",'prayer.near_you_title':'Prayer times near you','prayer.use_location':'Use my location','prayer.full_calendar':'View full monthly calendar →','prayer.popular_cities':"Today's prayer times by city",
-                'dhikr.tasbih':'Tasbih Counter','dhikr.tasbih_desc':'Digital dhikr counter with customizable phrases and haptic feedback.',
-                'dhikr.dua':'Dua Collection','dhikr.dua_desc':'Comprehensive duas for morning, evening, travel, eating, and special occasions.',
-                'dhikr.names':'99 Names of Allah','dhikr.names_desc':'All Asma ul Husna with meanings, transliteration, and virtues.',
-                
-                'tech.title':'Built for Performance','tech.subtitle':'Modern, fast, and cross-platform',
-                'tech.flutter':'Flutter Framework','tech.flutter_desc':'Built with Flutter & Dart 3.1.5 for smooth 60fps performance',
-                'tech.cross':'Cross-Platform','tech.cross_desc':'One codebase, native performance on both iOS and Android',
-                'tech.updates':'Free Updates','tech.updates_desc':'Regular feature updates and bug fixes at no extra cost',
-                'tech.privacy':'Privacy First','tech.privacy_desc':'Your data stays private with minimal permissions required',
-                'download.app_store_top':'Download on the','download.app_store':'App Store','download.play_top':'Get it on','download.play':'Google Play',
-                'download.codecanyon':'Want to resell or customize?','download.codecanyon_link':'Get the source code on CodeCanyon →',
-                'footer.features':'Features','footer.links':'Links','footer.holy_quran':'Holy Quran','footer.prayer_times':'Prayer Times','footer.qibla':'Qibla Finder','footer.zakat':'Zakat Calculator','footer.mosque':'Mosque Finder',
-                'footer.privacy':'Privacy Policy','footer.terms':'Terms & Conditions','footer.support':'Support','footer.admin':'Admin Panel',
-                'footer.copyright':'Islamic App. All rights reserved.','footer.built':'Built with Flutter • Laravel • Love ❤️',
-                // Default dynamic content (DB values override these in English via data-i18n-en)
-                'hero.badge':'Available on iOS & Android','hero.title':'Your Complete','hero.subtitle':'Islamic Companion',
-                'hero.description':'SalaTime brings you accurate daily prayer times, the full Quran, hadith, dua, Qibla compass, nearby mosques, Zakat calculator and 10 languages — free on Android and iOS.',
-                'features.title':'Everything You Need','features.desc':'A complete Islamic lifestyle companion packed with features that help you stay connected to your faith every day.',
-                'quran.title':'Full Quran Reading','quran.highlight':'Experience','quran.description':'Read, listen, and understand the Holy Quran with multi-language translations, phonetic transliteration, and beautiful Arabic typography.',
-                'prayer.title':'Never Miss','prayer.highlight':'A Prayer','prayer.description':'Get accurate prayer times for your location with beautiful Adhan notifications. Find the Qibla direction with an improved compass.',
-                'dhikr.title':'Dhikr, Dua & Remembrance','dhikr.description':'Stay connected to Allah with our comprehensive collection of duas and dhikr for every occasion.',
-                'download.title':'Start Your Islamic','download.highlight':'Journey Today','download.description':'Join hundreds of thousands of Muslims worldwide who use SalaTime for their daily Islamic needs. Download for free today.',
-                'footer.description':'Your complete Islamic companion app. Bringing the beauty of Islam to your fingertips with modern technology.',
-                'nav.donate':'Donate',
-                'donate.title':'Support Our Mission','donate.desc':'Your generosity keeps SalaTime free for millions of Muslims worldwide. Every contribution helps us maintain, improve, and expand Islamic knowledge.',
-                'donate.verse_trans':'"The example of those who spend in the way of Allah is like a grain that sprouts seven ears" — Al-Baqarah 2:261',
-                'donate.why1_title':'Free App Forever','donate.why1_desc':'Keeps the app free for millions of Muslims globally.',
-                'donate.why2_title':'Global Infrastructure','donate.why2_desc':'Funds servers, CDN, and 24/7 uptime for all users.',
-                'donate.why3_title':'New Features','donate.why3_desc':'Enables development of new Islamic tools and content.',
-                'donate.why4_title':'Privacy & Security','donate.why4_desc':'Maintains privacy-first infrastructure with no ads.',
-                'donate.accepted':'Accepted via',
-                'donate.amount_label':'Select Amount','donate.custom_placeholder':'Custom amount (USD)',
-                'donate.category_label':'Donation Category','donate.category_placeholder':'Select a cause...',
-                'donate.email_label':'Your Email',
-                'donate.payment_label':'Payment Method',
-                'donate.btn':'Donate Now',
-                'donate.name_label':'Your Name','donate.privacy_note':'🔒 Secure & encrypted. We never store card details.',
-                'feature.0.title':'Quran & Islamic Content','feature.0.desc':'Complete Al-Quran reading experience with multi-language translations, audio recitation, transliteration, and ayah sharing.',
-                'feature.1.title':'Prayer & Worship','feature.1.desc':'Accurate prayer times, customizable schedules, Adhan notifications with multiple reciters, and Qibla finder with compass.',
-                'feature.2.title':'Mosque & Location','feature.2.desc':'Find nearby mosques using GPS, get navigation assistance, and manage location permissions easily.',
-                'feature.3.title':'Islamic Finance & Charity','feature.3.desc':'Calculate your Zakat accurately with customizable Nisab settings and support charitable causes through the donation module.',
-                'feature.4.title':'Personalization','feature.4.desc':'Make the app yours with dark mode, RTL support, dynamic wallpapers, custom dhikr, dua, and 40+ language options.',
-                'feature.0.bullets':"4 Language Translations\nAudio Quran Support\nTransliteration Feature\nHadith & Dua Collections\nAllah's 99 Names",
-                'feature.1.bullets':'Accurate Prayer Times\nAdhan Notifications\nQibla Finder & Compass\nRamadan Schedule\nMultiple Adhan Reciters',
-                'feature.2.bullets':'Nearby Mosque Finder\nGPS Navigation\nReal-time Location\nCity-based Prayer Times',
-                'feature.3.bullets':'Zakat Calculator\nCustomizable Nisab\nDonation Module\nMultiple Currencies',
-                'feature.4.bullets':'Dark Mode Support\nRTL Language Support\nDynamic Wallpapers\nCustom Dhikr & Dua',
-                'nav.listen':'Listen',
-                'donate.form_title':'Make a Donation','donate.form_subtitle':'Every contribution makes a difference',
-                'quran_audio.title':'Read & Listen ','quran_audio.highlight':'Together','quran_audio.desc':'Follow along with Arabic text while listening to world-renowned reciters — verse by verse.',
-                },
-            ar: {
-                'nav.features':'الميزات','nav.quran':'القرآن','nav.prayer':'الصلاة','nav.download':'تحميل','nav.admin':'تسجيل دخول الإدارة','nav.buy_btn':'اشتري الآن','nav.download_btn':'تحميل مجاناً',
-                'hero.app_store':'آب ستور','hero.play_store':'جوجل بلاي','hero.rating_label':'التقييم','hero.downloads_label':'التحميلات','hero.languages_label':'لغة',
-                'stats.surahs':'سورة قرآنية','stats.languages':'لغة','stats.rating':'تقييم التطبيق','stats.downloads':'تحميل',
-                'quran.verse_trans':'"وَلَقَدْ يَسَّرْنَا الْقُرْآنَ لِلذِّكْرِ فَهَلْ مِن مُّدَّكِرٍ" — سورة القمر ٥٤:١٧',
-                'quran.surah_title':'١١٤ سورة كاملة','quran.surah_desc':'جميع ٦٢٣٦ آية مع أساليب تلاوة متعددة وصوت آية بآية.',
-                'quran.audio_title':'القرآن الصوتي','quran.audio_desc':'استمع إلى قراء عالميين مع دعم التشغيل دون اتصال.',
-                'quran.bookmark_title':'الإشارات المرجعية','quran.bookmark_desc':'احفظ موضعك وضع إشارات على آياتك المفضلة.',
-                'prayer.qibla_title':'اتجاه القبلة','prayer.qibla_desc':'بوصلة دقيقة بدقة محسّنة',
-                'prayer.adhan_title':'تنبيهات الأذان','prayer.adhan_desc':'مقرئون جميلون متعددون للاختيار',
-                'prayer.ramadan_title':'وضع رمضان','prayer.ramadan_desc':'أوقات الإفطار والسحور لمدينتك',
-                'prayer.custom_title':'قابل للتخصيص','prayer.custom_desc':'تعديلات يدوية وتنسيق ١٢/٢٤ ساعة',
-                'prayer.card_label':'مواقيت الصلاة اليوم','prayer.near_you_title':'مواقيت الصلاة بالقرب منك','prayer.use_location':'استخدام موقعي','prayer.full_calendar':'عرض الجدول الشهري الكامل ←','prayer.popular_cities':'مواقيت الصلاة اليوم حسب المدينة',
-                'dhikr.tasbih':'عداد التسبيح','dhikr.tasbih_desc':'عداد ذكر رقمي مع صيغ قابلة للتخصيص وتغذية راجعة.',
-                'dhikr.dua':'مجموعة الأدعية','dhikr.dua_desc':'أدعية شاملة للصباح والمساء والسفر والطعام والمناسبات.',
-                'dhikr.names':'أسماء الله الحسنى','dhikr.names_desc':'جميع الأسماء الحسنى مع معانيها وفضائلها.',
-                
-                'tech.title':'مبني للأداء','tech.subtitle':'حديث وسريع ومتعدد المنصات',
-                'tech.flutter':'إطار فلاتر','tech.flutter_desc':'مبني بـ Flutter و Dart 3.1.5 لأداء سلس بـ 60 إطار/ث',
-                'tech.cross':'متعدد المنصات','tech.cross_desc':'قاعدة كود واحدة وأداء أصلي على iOS و Android',
-                'tech.updates':'تحديثات مجانية','tech.updates_desc':'تحديثات منتظمة للميزات وإصلاح الأخطاء',
-                'tech.privacy':'الخصوصية أولاً','tech.privacy_desc':'بياناتك تبقى خاصة مع الحد الأدنى من الأذونات',
-                'download.app_store_top':'حمّل من','download.app_store':'آب ستور','download.play_top':'احصل عليه من','download.play':'جوجل بلاي',
-                'download.codecanyon':'تريد إعادة البيع أو التخصيص؟','download.codecanyon_link':'احصل على كود المصدر من CodeCanyon ←',
-                'footer.features':'الميزات','footer.links':'روابط','footer.holy_quran':'القرآن الكريم','footer.prayer_times':'مواقيت الصلاة','footer.qibla':'اتجاه القبلة','footer.zakat':'حاسبة الزكاة','footer.mosque':'البحث عن مسجد',
-                'footer.privacy':'سياسة الخصوصية','footer.terms':'الشروط والأحكام','footer.support':'الدعم','footer.admin':'لوحة الإدارة',
-                'footer.copyright':'تطبيق إسلامي. جميع الحقوق محفوظة.','footer.built':'مبني بـ Flutter • Laravel • محبة ❤️',
-                'hero.badge':'متاح على iOS و Android','hero.title':'رفيقك الإسلامي','hero.subtitle':'الشامل',
-                'hero.description':'يقدّم لك SalaTime مواقيت صلاة دقيقة يوميًا، والقرآن الكريم كاملًا، والأحاديث والأدعية، وبوصلة القبلة، والمساجد القريبة، وحاسبة الزكاة، و10 لغات — مجانًا على أندرويد وiOS.',
-                'features.title':'كل ما تحتاجه','features.desc':'رفيق شامل للحياة الإسلامية مليء بالميزات التي تساعدك على البقاء متصلاً بدينك كل يوم.',
-                'quran.title':'قراءة القرآن الكريم','quran.highlight':'الكاملة','quran.description':'اقرأ واستمع وافهم القرآن الكريم مع ترجمات متعددة اللغات والتلاوة الصوتية والخط العربي الجميل.',
-                'prayer.title':'لا تفوت','prayer.highlight':'صلاة','prayer.description':'احصل على مواقيت الصلاة الدقيقة مع إشعارات أذان جميلة. اعثر على اتجاه القبلة بالبوصلة المحسّنة.',
-                'dhikr.title':'الذكر، الدعاء والتذكر','dhikr.description':'ابقَ متصلاً بالله تعالى بمجموعتنا الشاملة من الأدعية والأذكار لكل مناسبة.',
-                'download.title':'ابدأ رحلتك الإسلامية','download.highlight':'اليوم','download.description':'انضم إلى مئات الآلاف من المسلمين حول العالم. حمّله مجاناً اليوم.',
-                'footer.description':'رفيقك الإسلامي الشامل. نجلب لك جمال الإسلام بين يديك بالتكنولوجيا الحديثة.',
-                'nav.donate':'تبرع',
-                'donate.title':'ادعم مهمتنا','donate.desc':'كرمك يبقي SalaTime مجانياً لملايين المسلمين حول العالم. كل مساهمة تساعدنا على الصيانة والتطوير.',
-                'donate.verse_trans':'"مَّثَلُ الَّذِينَ يُنفِقُونَ أَمْوَالَهُمْ فِي سَبِيلِ اللَّهِ كَمَثَلِ حَبَّةٍ أَنبَتَتْ سَبْعَ سَنَابِلَ" — البقرة 2:261',
-                'donate.why1_title':'التطبيق مجاناً دائماً','donate.why1_desc':'يبقي التطبيق مجانياً لملايين المسلمين.',
-                'donate.why2_title':'البنية التحتية العالمية','donate.why2_desc':'يموّل الخوادم والشبكة والتوفر المستمر.',
-                'donate.why3_title':'ميزات جديدة','donate.why3_desc':'يتيح تطوير أدوات وأدوات إسلامية جديدة.',
-                'donate.why4_title':'الخصوصية والأمان','donate.why4_desc':'يحافظ على الخصوصية دون إعلانات.',
-                'donate.accepted':'مقبول عبر',
-                'donate.amount_label':'اختر المبلغ','donate.custom_placeholder':'مبلغ مخصص (دولار)',
-                'donate.category_label':'فئة التبرع','donate.category_placeholder':'اختر قضية...',
-                'donate.email_label':'بريدك الإلكتروني',
-                'donate.payment_label':'طريقة الدفع',
-                'donate.btn':'تبرع الآن',
-                'donate.name_label':'اسمك','donate.privacy_note':'🔒 آمن ومشفر. نحن لا نخزن تفاصيل البطاقة.',
-                'feature.0.title':'القرآن والمحتوى الإسلامي','feature.0.desc':'تجربة قراءة كاملة للقرآن الكريم مع ترجمات متعددة اللغات والتلاوة الصوتية.',
-                'feature.1.title':'الصلاة والعبادة','feature.1.desc':'مواقيت صلاة دقيقة وجداول قابلة للتخصيص وإشعارات الأذان وإيجاد اتجاه القبلة.',
-                'feature.2.title':'المسجد والموقع','feature.2.desc':'اعثر على المساجد القريبة باستخدام GPS واحصل على المساعدة في التنقل.',
-                'feature.3.title':'المالية الإسلامية والخير','feature.3.desc':'احسب زكاتك بدقة مع إعدادات النصاب القابلة للتخصيص.',
-                'feature.4.title':'التخصيص','feature.4.desc':'اجعل التطبيق مناسباً لك مع الوضع الليلي ودعم RTL وخلفيات ديناميكية.',
-                'feature.0.bullets':'ترجمات بـ٤ لغات\nدعم القرآن الصوتي\nميزة التحويل الصوتي\nمجموعات الحديث والأدعية\nأسماء الله الحسنى التسعة والتسعون',
-                'feature.1.bullets':'أوقات صلاة دقيقة\nإشعارات الأذان\nإيجاد القبلة والبوصلة\nجدول رمضان\nمقرئون متعددون',
-                'feature.2.bullets':'البحث عن المساجد القريبة\nالملاحة GPS\nالموقع في الوقت الفعلي\nأوقات الصلاة حسب المدينة',
-                'feature.3.bullets':'حاسبة الزكاة\nإعدادات النصاب القابلة للتخصيص\nوحدة التبرع\nعملات متعددة',
-                'feature.4.bullets':'دعم الوضع الليلي\nدعم اللغة من اليمين لليسار\nخلفيات ديناميكية\nتخصيص الذكر والأدعية',
-                'nav.listen':'استمع',
-                'donate.form_title':'قدّم تبرعاً','donate.form_subtitle':'كل مساهمة تُحدث فرقاً',
-                'quran_audio.title':'اقرأ واستمع ','quran_audio.highlight':'معاً','quran_audio.desc':'تابع النص العربي بينما تستمع إلى قراء عالميين — آية بآية.',
-                },
-            bn: {
-                'nav.features':'বৈশিষ্ট্যসমূহ','nav.quran':'কুরআন','nav.prayer':'নামাজ','nav.download':'ডাউনলোড','nav.admin':'অ্যাডমিন লগইন','nav.buy_btn':'এখনই কিনুন','nav.download_btn':'বিনামূল্যে ডাউনলোড',
-                'hero.app_store':'অ্যাপ স্টোর','hero.play_store':'গুগল প্লে','hero.rating_label':'রেটিং','hero.downloads_label':'ডাউনলোড','hero.languages_label':'ভাষা',
-                'stats.surahs':'কুরআনের সূরা','stats.languages':'ভাষাসমূহ','stats.rating':'অ্যাপ রেটিং','stats.downloads':'ডাউনলোড',
-                'quran.verse_trans':'"আমি কুরআনকে স্মরণের জন্য সহজ করে দিয়েছি, অতএব কোনো স্মরণকারী আছে কি?" — সূরা আল-কামার ৫৪:১৭',
-                'quran.surah_title':'সম্পূর্ণ ১১৪টি সূরা','quran.surah_desc':'একাধিক তেলাওয়াত স্টাইল সহ সকল ৬,২৩৬টি আয়াত।',
-                'quran.audio_title':'অডিও কুরআন','quran.audio_desc':'বিশ্বখ্যাত কারীদের কণ্ঠে শুনুন অফলাইন সাপোর্ট সহ।',
-                'quran.bookmark_title':'বুকমার্ক ও ইতিহাস','quran.bookmark_desc':'আপনার জায়গা সেভ করুন, প্রিয় আয়াত বুকমার্ক করুন।',
-                'prayer.qibla_title':'কিবলা নির্দেশক','prayer.qibla_desc':'উন্নত নির্ভুলতার সঠিক কম্পাস',
-                'prayer.adhan_title':'আজানের সতর্কতা','prayer.adhan_desc':'বেছে নেওয়ার জন্য একাধিক সুন্দর কারী',
-                'prayer.ramadan_title':'রমজান মোড','prayer.ramadan_desc':'আপনার শহরের ইফতার ও সেহরির সময়',
-                'prayer.custom_title':'কাস্টমাইজযোগ্য','prayer.custom_desc':'ম্যানুয়াল সমন্বয় এবং AM/PM ফরম্যাট',
-                'prayer.card_label':'আজকের নামাজের সময়','prayer.near_you_title':'আপনার কাছাকাছি নামাজের সময়','prayer.use_location':'আমার অবস্থান ব্যবহার করুন','prayer.full_calendar':'সম্পূর্ণ মাসিক ক্যালেন্ডার দেখুন →','prayer.popular_cities':'শহর অনুযায়ী আজকের নামাজের সময়',
-                'dhikr.tasbih':'তাসবিহ কাউন্টার','dhikr.tasbih_desc':'কাস্টমাইজযোগ্য বাক্যাংশ সহ ডিজিটাল জিকির কাউন্টার।',
-                'dhikr.dua':'দোয়ার সংগ্রহ','dhikr.dua_desc':'সকাল, সন্ধ্যা, সফর, খাওয়া ও বিশেষ উপলক্ষের দোয়া।',
-                'dhikr.names':'আল্লাহর ৯৯ নাম','dhikr.names_desc':'অর্থ, উচ্চারণ ও ফজিলত সহ সকল আসমাউল হুসনা।',
-                
-                'tech.title':'পারফরম্যান্সের জন্য তৈরি','tech.subtitle':'আধুনিক, দ্রুত এবং ক্রস-প্ল্যাটফর্ম',
-                'tech.flutter':'ফ্লাটার ফ্রেমওয়ার্ক','tech.flutter_desc':'মসৃণ 60fps পারফরম্যান্সের জন্য Flutter ও Dart 3.1.5',
-                'tech.cross':'ক্রস-প্ল্যাটফর্ম','tech.cross_desc':'একটি কোডবেস, iOS ও Android-এ নেটিভ পারফরম্যান্স',
-                'tech.updates':'বিনামূল্যে আপডেট','tech.updates_desc':'নিয়মিত ফিচার আপডেট ও বাগ ফিক্স',
-                'tech.privacy':'গোপনীয়তা প্রথম','tech.privacy_desc':'ন্যূনতম অনুমতি সহ আপনার ডেটা ব্যক্তিগত থাকে',
-                'download.app_store_top':'ডাউনলোড করুন','download.app_store':'অ্যাপ স্টোর','download.play_top':'পাওয়া যাচ্ছে','download.play':'গুগল প্লে',
-                'download.codecanyon':'পুনরায় বিক্রি বা কাস্টমাইজ করতে চান?','download.codecanyon_link':'CodeCanyon থেকে সোর্স কোড পান →',
-                'footer.features':'বৈশিষ্ট্যসমূহ','footer.links':'লিংকসমূহ','footer.holy_quran':'পবিত্র কুরআন','footer.prayer_times':'নামাজের সময়','footer.qibla':'কিবলা নির্দেশক','footer.zakat':'যাকাত ক্যালকুলেটর','footer.mosque':'মসজিদ খোঁজুন',
-                'footer.privacy':'গোপনীয়তা নীতি','footer.terms':'শর্তাবলী','footer.support':'সহায়তা','footer.admin':'অ্যাডমিন প্যানেল',
-                'footer.copyright':'ইসলামিক অ্যাপ। সর্বস্বত্ব সংরক্ষিত।','footer.built':'Flutter • Laravel • ভালোবাসা দিয়ে তৈরি ❤️',
-                'hero.badge':'iOS ও Android-এ পাওয়া যাচ্ছে','hero.title':'আপনার সম্পূর্ণ','hero.subtitle':'ইসলামিক সঙ্গী',
-                'hero.description':'SalaTime আপনাকে দেয় সঠিক দৈনিক নামাজের সময়, সম্পূর্ণ কুরআন, হাদিস, দোয়া, কিবলা কম্পাস, কাছের মসজিদ, যাকাত ক্যালকুলেটর এবং ১০টি ভাষা — অ্যান্ড্রয়েড ও iOS-এ ফ্রি।',
-                'features.title':'আপনার যা দরকার সব','features.desc':'একটি সম্পূর্ণ ইসলামিক জীবনধারার সঙ্গী যা আপনাকে প্রতিদিন আপনার দ্বীনের সাথে সংযুক্ত রাখে।',
-                'quran.title':'সম্পূর্ণ কুরআন পাঠের','quran.highlight':'অভিজ্ঞতা','quran.description':'বহুভাষিক অনুবাদ ও অডিও তেলাওয়াত সহ পবিত্র কুরআন পড়ুন, শুনুন ও বুঝুন।',
-                'prayer.title':'কোনো নামাজ','prayer.highlight':'মিস করবেন না','prayer.description':'সুন্দর আজানের নোটিফিকেশন সহ নামাজের সঠিক সময় পান। উন্নত কম্পাস দিয়ে কিবলার দিক খুঁজুন।',
-                'dhikr.title':'জিকির, দোয়া ও স্মরণ','dhikr.description':'প্রতিটি উপলক্ষের দোয়া ও জিকিরের বিস্তৃত সংগ্রহ নিয়ে আল্লাহর সাথে সংযুক্ত থাকুন।',
-                'download.title':'আপনার ইসলামিক যাত্রা','download.highlight':'আজই শুরু করুন','download.description':'বিশ্বজুড়ে লক্ষ লক্ষ মুসলিমের সাথে যোগ দিন। আজই বিনামূল্যে ডাউনলোড করুন।',
-                'footer.description':'আপনার সম্পূর্ণ ইসলামিক সঙ্গী অ্যাপ। আধুনিক প্রযুক্তি দিয়ে ইসলামের সৌন্দর্য আপনার কাছে নিয়ে আসছি।',
-                'nav.donate':'দান করুন',
-                'donate.title':'আমাদের মিশন সমর্থন করুন','donate.desc':'আপনার উদারতা বিশ্বজুড়ে লক্ষ লক্ষ মুসলিমের জন্য SalaTime-কে বিনামূল্যে রাখে।',
-                'donate.verse_trans':'"যারা আল্লাহর পথে তাদের সম্পদ ব্যয় করে তাদের উদাহরণ একটি শস্যদানার মতো যা থেকে সাতটি শীষ জন্মায়" — আল-বাকারা ২:২৬১',
-                'donate.why1_title':'সর্বদা বিনামূল্যে অ্যাপ','donate.why1_desc':'বিশ্বব্যাপী লক্ষ লক্ষ মুসলিমের জন্য অ্যাপটি বিনামূল্যে রাখে।',
-                'donate.why2_title':'বৈশ্বিক অবকাঠামো','donate.why2_desc':'সার্ভার, CDN এবং ২৪/৭ আপটাইম অর্থায়ন করে।',
-                'donate.why3_title':'নতুন বৈশিষ্ট্য','donate.why3_desc':'নতুন ইসলামিক সরঞ্জাম তৈরি সক্ষম করে।',
-                'donate.why4_title':'গোপনীয়তা ও নিরাপত্তা','donate.why4_desc':'বিজ্ঞাপন ছাড়াই গোপনীয়তা অবকাঠামো বজায় রাখে।',
-                'donate.accepted':'গৃহীত মাধ্যমে',
-                'donate.amount_label':'পরিমাণ নির্বাচন করুন','donate.custom_placeholder':'কাস্টম পরিমাণ (USD)',
-                'donate.category_label':'দান বিভাগ','donate.category_placeholder':'একটি কারণ নির্বাচন করুন...',
-                'donate.email_label':'আপনার ইমেইল',
-                'donate.payment_label':'পেমেন্ট পদ্ধতি',
-                'donate.btn':'এখনই দান করুন',
-                'donate.name_label':'আপনার নাম','donate.privacy_note':'🔒 সুরক্ষিত ও এনক্রিপ্টেড। আমরা কার্ডের বিবরণ সংরক্ষণ করি না।',
-                'feature.0.title':'কুরআন ও ইসলামিক কন্টেন্ট','feature.0.desc':'বহুভাষিক অনুবাদ ও অডিও তেলাওয়াত সহ সম্পূর্ণ কুরআন পাঠের অভিজ্ঞতা।',
-                'feature.1.title':'নামাজ ও ইবাদত','feature.1.desc':'সঠিক নামাজের সময়, আজান নোটিফিকেশন এবং কিবলা নির্দেশক কম্পাস।',
-                'feature.2.title':'মসজিদ ও অবস্থান','feature.2.desc':'GPS ব্যবহার করে কাছের মসজিদ খুঁজুন এবং নেভিগেশন সহায়তা পান।',
-                'feature.3.title':'ইসলামিক অর্থনীতি ও দান','feature.3.desc':'কাস্টমাইজযোগ্য নিসাব সেটিং সহ সঠিকভাবে যাকাত গণনা করুন।',
-                'feature.4.title':'ব্যক্তিগতকরণ','feature.4.desc':'ডার্ক মোড, RTL সাপোর্ট, ডায়নামিক ওয়ালপেপার এবং ৪০+ ভাষার বিকল্প।',
-                'feature.0.bullets':'৪টি ভাষা অনুবাদ\nঅডিও কুরআন সাপোর্ট\nট্রান্সলিটারেশন ফিচার\nহাদিস ও দোয়া সংগ্রহ\nআল্লাহর ৯৯ নাম',
-                'feature.1.bullets':'সঠিক নামাজের সময়\nআজানের নোটিফিকেশন\nকিবলা ফাইন্ডার ও কম্পাস\nরমজান সময়সূচি\nএকাধিক কারী',
-                'feature.2.bullets':'কাছের মসজিদ খোঁজক\nGPS নেভিগেশন\nরিয়েল-টাইম অবস্থান\nশহরভিত্তিক নামাজের সময়',
-                'feature.3.bullets':'যাকাত ক্যালকুলেটর\nকাস্টমাইজযোগ্য নিসাব\nদান মডিউল\nএকাধিক মুদ্রা',
-                'feature.4.bullets':'ডার্ক মোড সাপোর্ট\nRTL ভাষা সাপোর্ট\nডায়নামিক ওয়ালপেপার\nকাস্টম জিকির ও দোয়া',
-                'nav.listen':'শুনুন',
-                'donate.form_title':'একটি দান করুন','donate.form_subtitle':'প্রতিটি অবদান একটি পার্থক্য তৈরি করে',
-                'quran_audio.title':'পড়ুন ও শুনুন ','quran_audio.highlight':'একসাথে','quran_audio.desc':'বিশ্বখ্যাত কারীদের কণ্ঠ শুনতে শুনতে আরবি পাঠ অনুসরণ করুন — আয়াত বাই আয়াত।',
-                },
-            hi: {
-                'nav.features':'विशेषताएं','nav.quran':'कुरान','nav.prayer':'नमाज़','nav.download':'डाउनलोड','nav.admin':'एडमिन लॉगिन','nav.buy_btn':'अभी खरीदें','nav.download_btn':'मुफ्त डाउनलोड',
-                'hero.app_store':'ऐप स्टोर','hero.play_store':'गूगल प्ले','hero.rating_label':'रेटिंग','hero.downloads_label':'डाउनलोड','hero.languages_label':'भाषाएं',
-                'stats.surahs':'कुरान की सूरतें','stats.languages':'भाषाएं','stats.rating':'ऐप रेटिंग','stats.downloads':'डाउनलोड',
-                'quran.verse_trans':'"हमने कुरान को याद करने के लिए आसान बना दिया है, तो क्या कोई याद करने वाला है?" — सूरह अल-कमर 54:17',
-                'quran.surah_title':'पूरी 114 सूरतें','quran.surah_desc':'कई तिलावत शैलियों के साथ सभी 6,236 आयतें।',
-                'quran.audio_title':'ऑडियो कुरान','quran.audio_desc':'ऑफलाइन सपोर्ट के साथ विश्वप्रसिद्ध कारियों को सुनें।',
-                'quran.bookmark_title':'बुकमार्क और इतिहास','quran.bookmark_desc':'अपनी जगह सेव करें, पसंदीदा आयतें बुकमार्क करें।',
-                'prayer.qibla_title':'क़िबला दिशा','prayer.qibla_desc':'बेहतर सटीकता के साथ सटीक कम्पास',
-                'prayer.adhan_title':'अज़ान अलर्ट','prayer.adhan_desc':'चुनने के लिए कई सुंदर कारी',
-                'prayer.ramadan_title':'रमज़ान मोड','prayer.ramadan_desc':'आपके शहर के इफ्तार और सहरी का समय',
-                'prayer.custom_title':'अनुकूलनीय','prayer.custom_desc':'मैनुअल समायोजन और AM/PM प्रारूप',
-                'prayer.card_label':'आज का नमाज़ का समय','prayer.near_you_title':'आपके पास नमाज़ का समय','prayer.use_location':'मेरा स्थान उपयोग करें','prayer.full_calendar':'पूरा मासिक कैलेंडर देखें →','prayer.popular_cities':'शहर के अनुसार आज की नमाज़ का समय',
-                'dhikr.tasbih':'तस्बीह काउंटर','dhikr.tasbih_desc':'कस्टमाइज़ेबल वाक्यांशों के साथ डिजिटल ज़िक्र काउंटर।',
-                'dhikr.dua':'दुआ संग्रह','dhikr.dua_desc':'सुबह, शाम, यात्रा, खाने और विशेष अवसरों की दुआएं।',
-                'dhikr.names':'अल्लाह के 99 नाम','dhikr.names_desc':'अर्थ, उच्चारण और फ़ज़ीलत के साथ सभी अस्माउल हुस्ना।',
-                
-                'tech.title':'प्रदर्शन के लिए बनाया गया','tech.subtitle':'आधुनिक, तेज़ और क्रॉस-प्लेटफ़ॉर्म',
-                'tech.flutter':'फ्लटर फ्रेमवर्क','tech.flutter_desc':'स्मूद 60fps प्रदर्शन के लिए Flutter और Dart 3.1.5',
-                'tech.cross':'क्रॉस-प्लेटफ़ॉर्म','tech.cross_desc':'एक कोडबेस, iOS और Android पर नेटिव प्रदर्शन',
-                'tech.updates':'मुफ्त अपडेट','tech.updates_desc':'नियमित फ़ीचर अपडेट और बग फ़िक्स',
-                'tech.privacy':'गोपनीयता पहले','tech.privacy_desc':'न्यूनतम अनुमतियों के साथ आपका डेटा निजी रहता है',
-                'download.app_store_top':'डाउनलोड करें','download.app_store':'ऐप स्टोर','download.play_top':'प्राप्त करें','download.play':'गूगल प्ले',
-                'download.codecanyon':'पुनः बेचना या कस्टमाइज़ करना चाहते हैं?','download.codecanyon_link':'CodeCanyon पर सोर्स कोड पाएं →',
-                'footer.features':'विशेषताएं','footer.links':'लिंक','footer.holy_quran':'पवित्र कुरान','footer.prayer_times':'नमाज़ का समय','footer.qibla':'क़िबला दिशा','footer.zakat':'ज़कात कैलकुलेटर','footer.mosque':'मस्जिद खोजें',
-                'footer.privacy':'गोपनीयता नीति','footer.terms':'नियम और शर्तें','footer.support':'सहायता','footer.admin':'एडमिन पैनल',
-                'footer.copyright':'इस्लामिक ऐप। सर्वाधिकार सुरक्षित।','footer.built':'Flutter • Laravel • प्यार से बनाया ❤️',
-                'hero.badge':'iOS और Android पर उपलब्ध','hero.title':'आपका संपूर्ण','hero.subtitle':'इस्लामिक साथी',
-                'hero.description':'SalaTime आपको देता है रोज़ाना नमाज़ का सही समय, पूरा क़ुरआन, हदीस, दुआएं, क़िबला कम्पास, पास की मस्जिदें, ज़कात कैलकुलेटर और 10 भाषाएं — Android और iOS पर मुफ़्त।',
-                'features.title':'वो सब कुछ जो आपको चाहिए','features.desc':'एक संपूर्ण इस्लामिक जीवनशैली साथी जो आपको हर दिन अपने दीन से जोड़े रखता है।',
-                'quran.title':'पूर्ण कुरान पठन','quran.highlight':'अनुभव','quran.description':'बहुभाषी अनुवाद और ऑडियो तिलावत के साथ पवित्र कुरान पढ़ें, सुनें और समझें।',
-                'prayer.title':'कोई नमाज़','prayer.highlight':'न चूकें','prayer.description':'सुंदर अज़ान सूचनाओं के साथ सटीक नमाज़ का समय पाएं। बेहतर कम्पास से क़िबला दिशा खोजें।',
-                'dhikr.title':'ज़िक्र, दुआ और याद','dhikr.description':'हर अवसर के लिए दुआओं और ज़िक्र के व्यापक संग्रह के साथ अल्लाह से जुड़े रहें।',
-                'download.title':'अपनी इस्लामिक यात्रा','download.highlight':'आज शुरू करें','download.description':'दुनिया भर के लाखों मुसलमानों के साथ जुड़ें। आज मुफ्त में डाउनलोड करें।',
-                'footer.description':'आपका संपूर्ण इस्लामिक साथी ऐप। आधुनिक तकनीक के साथ इस्लाम की सुंदरता आपकी उंगलियों तक।',
-                'nav.donate':'दान करें',
-                'donate.title':'हमारे मिशन का समर्थन करें','donate.desc':'आपकी उदारता दुनिया भर के लाखों मुसलमानों के लिए SalaTime को मुफ्त रखती है।',
-                'donate.verse_trans':'"जो लोग अल्लाह के रास्ते में अपना माल खर्च करते हैं उनकी मिसाल उस दाने जैसी है जिससे सात बालियाँ निकलें" — अल-बकरह 2:261',
-                'donate.why1_title':'हमेशा मुफ्त ऐप','donate.why1_desc':'दुनिया भर के लाखों मुसलमानों के लिए ऐप को मुफ्त रखता है।',
-                'donate.why2_title':'वैश्विक अवसंरचना','donate.why2_desc':'सर्वर, CDN और 24/7 अपटाइम को फंड करता है।',
-                'donate.why3_title':'नई सुविधाएं','donate.why3_desc':'नए इस्लामिक उपकरणों के विकास को सक्षम करता है।',
-                'donate.why4_title':'गोपनीयता और सुरक्षा','donate.why4_desc':'बिना विज्ञापन के गोपनीयता-प्रथम बुनियादी ढांचा।',
-                'donate.accepted':'द्वारा स्वीकृत',
-                'donate.amount_label':'राशि चुनें','donate.custom_placeholder':'कस्टम राशि (USD)',
-                'donate.category_label':'दान श्रेणी','donate.category_placeholder':'एक कारण चुनें...',
-                'donate.email_label':'आपका ईमेल',
-                'donate.payment_label':'भुगतान विधि',
-                'donate.btn':'अभी दान करें',
-                'donate.name_label':'आपका नाम','donate.privacy_note':'🔒 सुरक्षित और एन्क्रिप्टेड। हम कार्ड विवरण संग्रहीत नहीं करते।',
-                'feature.0.title':'कुरान और इस्लामिक सामग्री','feature.0.desc':'बहुभाषी अनुवाद और ऑडियो तिलावत के साथ पूरा अल-कुरान पढ़ने का अनुभव।',
-                'feature.1.title':'नमाज़ और इबादत','feature.1.desc':'सटीक नमाज़ का समय, अज़ान नोटिफिकेशन और क़िबला फाइंडर।',
-                'feature.2.title':'मस्जिद और स्थान','feature.2.desc':'GPS से नज़दीकी मस्जिद खोजें और नेविगेशन सहायता पाएं।',
-                'feature.3.title':'इस्लामिक वित्त और दान','feature.3.desc':'कस्टमाइज़ेबल निसाब सेटिंग के साथ सटीक ज़कात की गणना करें।',
-                'feature.4.title':'व्यक्तिगतकरण','feature.4.desc':'डार्क मोड, RTL सपोर्ट, डायनामिक वॉलपेपर और 40+ भाषाओं के विकल्प।',
-                'feature.0.bullets':'4 भाषा अनुवाद\nऑडियो कुरान सपोर्ट\nट्रांसलिटरेशन फीचर\nहदीस और दुआ संग्रह\nअल्लाह के 99 नाम',
-                'feature.1.bullets':'सटीक नमाज़ का समय\nअज़ान नोटिफिकेशन\nक़िबला फाइंडर और कम्पास\nरमज़ान शेड्यूल\nएकाधिक कारी',
-                'feature.2.bullets':'नज़दीकी मस्जिद खोजक\nGPS नेविगेशन\nरियल-टाइम लोकेशन\nशहर-आधारित नमाज़ का समय',
-                'feature.3.bullets':'ज़कात कैलकुलेटर\nकस्टमाइज़ेबल निसाब\nदान मॉड्यूल\nएकाधिक मुद्राएं',
-                'feature.4.bullets':'डार्क मोड सपोर्ट\nRTL भाषा सपोर्ट\nडायनामिक वॉलपेपर\nकस्टम ज़िक्र और दुआ',
-                'nav.listen':'सुनें',
-                'donate.form_title':'दान करें','donate.form_subtitle':'हर योगदान एक फर्क डालता है',
-                'quran_audio.title':'पढ़ें और सुनें ','quran_audio.highlight':'एक साथ','quran_audio.desc':'विश्वप्रसिद्ध कारियों को सुनते हुए अरबी पाठ का अनुसरण करें — आयत दर आयत।',
-                },
-            es: {
-                'nav.features':'Características','nav.quran':'Corán','nav.prayer':'Oración','nav.download':'Descargar','nav.admin':'Login Admin','nav.buy_btn':'Comprar Ahora','nav.download_btn':'Descargar Gratis',
-                'hero.app_store':'App Store','hero.play_store':'Google Play','hero.rating_label':'Calificación','hero.downloads_label':'Descargas','hero.languages_label':'Idiomas',
-                'stats.surahs':'Suras del Corán','stats.languages':'Idiomas','stats.rating':'Calificación','stats.downloads':'Descargas',
-                'quran.verse_trans':'"Hemos facilitado el Corán para ser recordado, ¿habrá quien lo recuerde?" — Al-Qamar 54:17',
-                'quran.surah_title':'114 Suras Completas','quran.surah_desc':'Las 6,236 aleyas con múltiples estilos de recitación y audio versículo por versículo.',
-                'quran.audio_title':'Corán en Audio','quran.audio_desc':'Escucha recitadores de renombre mundial con soporte sin conexión.',
-                'quran.bookmark_title':'Marcadores e Historial','quran.bookmark_desc':'Guarda tu lugar, marca tus aleyas favoritas y continúa donde lo dejaste.',
-                'prayer.qibla_title':'Buscador de Qibla','prayer.qibla_desc':'Brújula precisa con mayor precisión mejorada',
-                'prayer.adhan_title':'Alertas de Adhan','prayer.adhan_desc':'Múltiples recitadores hermosos para elegir',
-                'prayer.ramadan_title':'Modo Ramadán','prayer.ramadan_desc':'Horarios de Iftar y Suhur para tu ciudad',
-                'prayer.custom_title':'Personalizable','prayer.custom_desc':'Ajustes manuales y formato AM/PM',
-                'prayer.card_label':'Horarios de Oración de Hoy','prayer.near_you_title':'Horarios de oración cerca de ti','prayer.use_location':'Usar mi ubicación','prayer.full_calendar':'Ver calendario mensual completo →','prayer.popular_cities':'Horarios de oración de hoy por ciudad',
-                'dhikr.tasbih':'Contador de Tasbih','dhikr.tasbih_desc':'Contador digital de dhikr con frases personalizables y retroalimentación háptica.',
-                'dhikr.dua':'Colección de Du\'as','dhikr.dua_desc':'Du\'as completas para mañana, tarde, viaje, comida y ocasiones especiales.',
-                'dhikr.names':'99 Nombres de Allah','dhikr.names_desc':'Todos los Asma ul Husna con significados, transliteración y virtudes.',
-                
-                'tech.title':'Construido para el Rendimiento','tech.subtitle':'Moderno, rápido y multiplataforma',
-                'tech.flutter':'Framework Flutter','tech.flutter_desc':'Construido con Flutter y Dart 3.1.5 para un rendimiento fluido de 60fps',
-                'tech.cross':'Multiplataforma','tech.cross_desc':'Un código base, rendimiento nativo en iOS y Android',
-                'tech.updates':'Actualizaciones Gratuitas','tech.updates_desc':'Actualizaciones regulares de funciones y corrección de errores',
-                'tech.privacy':'Privacidad Primero','tech.privacy_desc':'Tus datos permanecen privados con permisos mínimos requeridos',
-                'download.app_store_top':'Descargar en','download.app_store':'App Store','download.play_top':'Disponible en','download.play':'Google Play',
-                'download.codecanyon':'¿Quieres revender o personalizar?','download.codecanyon_link':'Obtén el código fuente en CodeCanyon →',
-                'footer.features':'Características','footer.links':'Enlaces','footer.holy_quran':'Santo Corán','footer.prayer_times':'Horarios de Oración','footer.qibla':'Buscador de Qibla','footer.zakat':'Calculadora de Zakat','footer.mosque':'Buscador de Mezquitas',
-                'footer.privacy':'Política de Privacidad','footer.terms':'Términos y Condiciones','footer.support':'Soporte','footer.admin':'Panel de Admin',
-                'footer.copyright':'Aplicación Islámica. Todos los derechos reservados.','footer.built':'Construido con Flutter • Laravel • Amor ❤️',
-                'hero.badge':'Disponible en iOS y Android','hero.title':'Tu Compañero Islámico','hero.subtitle':'Completo',
-                'hero.description':'SalaTime te ofrece horarios de oración precisos, el Corán completo, hadices, duas, brújula Qibla, mezquitas cercanas, calculadora de Zakat y 10 idiomas — gratis en Android e iOS.',
-                'features.title':'Todo lo que Necesitas','features.desc':'Un compañero completo de estilo de vida islámico lleno de características que te ayudan a mantenerte conectado con tu fe cada día.',
-                'quran.title':'Experiencia Completa de','quran.highlight':'Lectura del Corán','quran.description':'Lee, escucha y comprende el Sagrado Corán con traducciones multilingües, recitación de audio y hermosa tipografía árabe.',
-                'prayer.title':'Nunca te Pierdas','prayer.highlight':'una Oración','prayer.description':'Obtén horarios de oración precisos con hermosas notificaciones de Adhan. Encuentra la dirección de la Qibla con una brújula mejorada.',
-                'dhikr.title':'Dhikr, Du\'a y Recuerdo','dhikr.description':'Mantente conectado con Allah con nuestra colección integral de du\'as y dhikr para cada ocasión.',
-                'download.title':'Comienza tu Viaje','download.highlight':'Islámico Hoy','download.description':'Únete a cientos de miles de musulmanes en todo el mundo. Descárgalo gratis hoy.',
-                'footer.description':'Tu aplicación compañera islámica completa. Llevando la belleza del Islam a tus manos con tecnología moderna.',
-                'nav.donate':'Donar',
-                'donate.title':'Apoya Nuestra Misión','donate.desc':'Tu generosidad mantiene SalaTime gratuito para millones de musulmanes en todo el mundo.',
-                'donate.verse_trans':'"El ejemplo de quienes gastan en el camino de Allah es como una semilla que produce siete espigas" — Al-Baqarah 2:261',
-                'donate.why1_title':'App Siempre Gratuita','donate.why1_desc':'Mantiene la app gratuita para millones de musulmanes.',
-                'donate.why2_title':'Infraestructura Global','donate.why2_desc':'Financia servidores, CDN y disponibilidad 24/7.',
-                'donate.why3_title':'Nuevas Funciones','donate.why3_desc':'Permite el desarrollo de nuevas herramientas islámicas.',
-                'donate.why4_title':'Privacidad y Seguridad','donate.why4_desc':'Infraestructura sin anuncios con privacidad primero.',
-                'donate.accepted':'Aceptado vía',
-                'donate.amount_label':'Seleccionar Monto','donate.custom_placeholder':'Monto personalizado (USD)',
-                'donate.category_label':'Categoría de Donación','donate.category_placeholder':'Selecciona una causa...',
-                'donate.email_label':'Tu Correo Electrónico',
-                'donate.payment_label':'Método de Pago',
-                'donate.btn':'Donar Ahora',
-                'donate.name_label':'Tu Nombre','donate.privacy_note':'🔒 Seguro y cifrado. Nunca almacenamos datos de tarjetas.',
-                'feature.0.title':'Corán y Contenido Islámico','feature.0.desc':'Experiencia completa de lectura del Corán con traducciones multilingües y recitación de audio.',
-                'feature.1.title':'Oración y Adoración','feature.1.desc':'Horarios de oración precisos, notificaciones de Adhan y buscador de Qibla con brújula.',
-                'feature.2.title':'Mezquita y Ubicación','feature.2.desc':'Encuentra mezquitas cercanas con GPS y obtén asistencia de navegación.',
-                'feature.3.title':'Finanzas Islámicas y Caridad','feature.3.desc':'Calcula tu Zakat con precisión con configuraciones personalizables de Nisab.',
-                'feature.4.title':'Personalización','feature.4.desc':'Modo oscuro, soporte RTL, fondos dinámicos y más de 40 opciones de idioma.',
-                'feature.0.bullets':'4 Traducciones de Idiomas\nSoporte Audio Corán\nFunción de Transliteración\nColecciones de Hadith y Duʼa\n99 Nombres de Allah',
-                'feature.1.bullets':'Horarios de Oración Precisos\nNotificaciones de Adhan\nBuscador de Qibla y Brújula\nCalendario de Ramadán\nMúltiples Reciters',
-                'feature.2.bullets':'Buscador de Mezquitas Cercanas\nNavegación GPS\nUbicación en Tiempo Real\nHorarios por Ciudad',
-                'feature.3.bullets':'Calculadora de Zakat\nNisab Personalizable\nMódulo de Donación\nMúltiples Monedas',
-                'feature.4.bullets':'Soporte Modo Oscuro\nSoporte RTL\nFondos Dinámicos\nDhikr y Duʼa Personalizados',
-                'nav.listen':'Escuchar',
-                'donate.form_title':'Haz una Donación','donate.form_subtitle':'Cada contribución marca la diferencia',
-                'quran_audio.title':'Lee y Escucha ','quran_audio.highlight':'Juntos','quran_audio.desc':'Sigue el texto árabe mientras escuchas a reciters de renombre mundial — versículo a versículo.',
-                },
-            fr: {
-                'nav.features':'Fonctionnalités','nav.quran':'Coran','nav.prayer':'Prière','nav.download':'Télécharger','nav.admin':'Connexion Admin','nav.buy_btn':'Acheter Maintenant','nav.download_btn':'Télécharger Gratuitement',
-                'hero.app_store':'App Store','hero.play_store':'Google Play','hero.rating_label':'Note','hero.downloads_label':'Téléchargements','hero.languages_label':'Langues',
-                'stats.surahs':'Sourates du Coran','stats.languages':'Langues','stats.rating':'Note de l\'App','stats.downloads':'Téléchargements',
-                'quran.verse_trans':'"Nous avons facilité le Coran pour la méditation, y a-t-il quelqu\'un pour méditer ?" — Al-Qamar 54:17',
-                'quran.surah_title':'114 Sourates Complètes','quran.surah_desc':'Tous les 6 236 versets avec plusieurs styles de récitation et audio verset par verset.',
-                'quran.audio_title':'Coran Audio','quran.audio_desc':'Écoutez des récitateurs de renommée mondiale avec support hors ligne.',
-                'quran.bookmark_title':'Signets et Historique','quran.bookmark_desc':'Sauvegardez votre place, mettez en signet vos versets préférés.',
-                'prayer.qibla_title':'Trouver la Qibla','prayer.qibla_desc':'Boussole précise avec précision améliorée',
-                'prayer.adhan_title':'Alertes Adhan','prayer.adhan_desc':'Plusieurs beaux récitateurs au choix',
-                'prayer.ramadan_title':'Mode Ramadan','prayer.ramadan_desc':'Horaires Iftar et Suhur pour votre ville',
-                'prayer.custom_title':'Personnalisable','prayer.custom_desc':'Ajustements manuels et format AM/PM',
-                'prayer.card_label':'Horaires de Prière d\'Aujourd\'hui','prayer.near_you_title':'Horaires de prière près de vous','prayer.use_location':'Utiliser ma position','prayer.full_calendar':'Voir le calendrier mensuel complet →','prayer.popular_cities':'Horaires de prière du jour par ville',
-                'dhikr.tasbih':'Compteur Tasbih','dhikr.tasbih_desc':'Compteur dhikr numérique avec phrases personnalisables et retour haptique.',
-                'dhikr.dua':'Collection de Douas','dhikr.dua_desc':'Douas complètes pour le matin, soir, voyage, repas et occasions spéciales.',
-                'dhikr.names':'99 Noms d\'Allah','dhikr.names_desc':'Tous les Asma ul Husna avec significations, translittération et vertus.',
-                
-                'tech.title':'Conçu pour la Performance','tech.subtitle':'Moderne, rapide et multiplateforme',
-                'tech.flutter':'Framework Flutter','tech.flutter_desc':'Construit avec Flutter et Dart 3.1.5 pour une performance fluide à 60fps',
-                'tech.cross':'Multiplateforme','tech.cross_desc':'Une base de code, performance native sur iOS et Android',
-                'tech.updates':'Mises à Jour Gratuites','tech.updates_desc':'Mises à jour régulières et corrections de bugs sans frais supplémentaires',
-                'tech.privacy':'Vie Privée d\'Abord','tech.privacy_desc':'Vos données restent privées avec des permissions minimales requises',
-                'download.app_store_top':'Télécharger sur','download.app_store':'App Store','download.play_top':'Disponible sur','download.play':'Google Play',
-                'download.codecanyon':'Vous voulez revendre ou personnaliser ?','download.codecanyon_link':'Obtenez le code source sur CodeCanyon →',
-                'footer.features':'Fonctionnalités','footer.links':'Liens','footer.holy_quran':'Saint Coran','footer.prayer_times':'Horaires de Prière','footer.qibla':'Trouver la Qibla','footer.zakat':'Calculateur Zakat','footer.mosque':'Trouver une Mosquée',
-                'footer.privacy':'Politique de Confidentialité','footer.terms':'Conditions d\'Utilisation','footer.support':'Support','footer.admin':'Panneau Admin',
-                'footer.copyright':'Application Islamique. Tous droits réservés.','footer.built':'Construit avec Flutter • Laravel • Amour ❤️',
-                'hero.badge':'Disponible sur iOS et Android','hero.title':'Votre Compagnon Islamique','hero.subtitle':'Complet',
-                'hero.description':'SalaTime vous apporte des horaires de prière précis, le Coran complet, les hadiths, les douas, la boussole Qibla, les mosquées proches, le calculateur de Zakat et 10 langues — gratuit sur Android et iOS.',
-                'features.title':'Tout ce dont Vous Avez Besoin','features.desc':'Un compagnon de style de vie islamique complet rempli de fonctionnalités qui vous aident à rester connecté à votre foi chaque jour.',
-                'quran.title':'Expérience de Lecture','quran.highlight':'Complète du Coran','quran.description':'Lisez, écoutez et comprenez le Saint Coran avec des traductions multilingues, une récitation audio et une belle typographie arabe.',
-                'prayer.title':'Ne Manquez Jamais','prayer.highlight':'une Prière','prayer.description':'Obtenez des horaires de prière précis avec de belles notifications Adhan. Trouvez la direction Qibla avec une boussole améliorée.',
-                'dhikr.title':'Dhikr, Doua et Souvenir','dhikr.description':'Restez connecté à Allah avec notre collection complète de douas et dhikr pour chaque occasion.',
-                'download.title':'Commencez Votre Voyage','download.highlight':'Islamique Aujourd\'hui','download.description':'Rejoignez des centaines de milliers de musulmans à travers le monde. Téléchargez gratuitement aujourd\'hui.',
-                'footer.description':'Votre application compagnon islamique complète. Apportant la beauté de l\'Islam à vos mains avec la technologie moderne.',
-                'nav.donate':'Faire un Don',
-                'donate.title':'Soutenez Notre Mission','donate.desc':'Votre générosité garde SalaTime gratuit pour des millions de musulmans dans le monde entier.',
-                'donate.verse_trans':'"L\'exemple de ceux qui dépensent leurs biens dans le sentier d\'Allah est celui d\'un grain qui produit sept épis" — Al-Baqarah 2:261',
-                'donate.why1_title':'App Toujours Gratuite','donate.why1_desc':'Garde l\'application gratuite pour des millions de musulmans.',
-                'donate.why2_title':'Infrastructure Mondiale','donate.why2_desc':'Finance les serveurs, CDN et disponibilité 24/7.',
-                'donate.why3_title':'Nouvelles Fonctionnalités','donate.why3_desc':'Permet le développement de nouveaux outils islamiques.',
-                'donate.why4_title':'Confidentialité et Sécurité','donate.why4_desc':'Infrastructure sans publicité axée sur la confidentialité.',
-                'donate.accepted':'Accepté via',
-                'donate.amount_label':'Sélectionner le Montant','donate.custom_placeholder':'Montant personnalisé (USD)',
-                'donate.category_label':'Catégorie de Don','donate.category_placeholder':'Choisir une cause...',
-                'donate.email_label':'Votre Email',
-                'donate.payment_label':'Méthode de Paiement',
-                'donate.btn':'Faire un Don Maintenant',
-                'donate.name_label':'Votre Nom','donate.privacy_note':'🔒 Sécurisé et chiffré. Nous ne stockons jamais les détails de carte.',
-                'feature.0.title':'Coran et Contenu Islamique','feature.0.desc':'Expérience complète de lecture du Coran avec traductions multilingues et récitation audio.',
-                'feature.1.title':'Prière et Adoration','feature.1.desc':'Horaires de prière précis, notifications Adhan et buscador Qibla avec boussole.',
-                'feature.2.title':'Mosquée et Localisation','feature.2.desc':'Trouvez les mosquées proches avec GPS et obtenez une assistance de navigation.',
-                'feature.3.title':'Finance Islamique et Charité','feature.3.desc':'Calculez votre Zakat précisément avec des paramètres Nisab personnalisables.',
-                'feature.4.title':'Personnalisation','feature.4.desc':'Mode sombre, support RTL, fonds d\'écran dynamiques et plus de 40 options de langue.',
-                'feature.0.bullets':'4 Traductions de Langues\nSupport Audio Coran\nFonction Translittération\nCollections Hadith et Doua\n99 Noms d\'Allah',
-                'feature.1.bullets':'Horaires de Prière Précis\nNotifications Adhan\nQibla et Boussole\nCalendrier Ramadan\nMultiples Récitateurs',
-                'feature.2.bullets':'Trouver Mosquées Proches\nNavigation GPS\nLocalisation en Temps Réel\nHoraires par Ville',
-                'feature.3.bullets':'Calculateur Zakat\nNisab Personnalisable\nModule de Don\nMultiples Devises',
-                'feature.4.bullets':'Support Mode Sombre\nSupport RTL\nFonds d\'Écran Dynamiques\nDhikr et Doua Personnalisés',
-                'nav.listen':'Écouter',
-                'donate.form_title':'Faire un Don','donate.form_subtitle':'Chaque contribution fait une différence',
-                'quran_audio.title':'Lisez et Écoutez ','quran_audio.highlight':'Ensemble','quran_audio.desc':'Suivez le texte arabe en écoutant des récitants de renommée mondiale — verset par verset.',
-                },
-        };
-
-        // ── Prayer names per language ────────────────────────────
-        // Reuse the same labels as the server-rendered public footers.
-        @php($SOURCE_LINK_TRANSLATIONS = collect(['en', 'fr', 'ar', 'es', 'bn', 'hi'])->mapWithKeys(fn ($code) => [$code => __('source_links', [], $code)]))
-        const SOURCE_LINK_TRANSLATIONS = @json($SOURCE_LINK_TRANSLATIONS);
-        Object.entries(SOURCE_LINK_TRANSLATIONS).forEach(([code, labels]) => {
-            TRANSLATIONS[code]['footer.source_site'] = labels.site;
-            TRANSLATIONS[code]['footer.source_app'] = labels.app;
-        });
-
         const PRAYER_NAMES = {
             en: { Fajr:'Fajr', Sunrise:'Sunrise', Dhuhr:'Dhuhr', Asr:'Asr', Maghrib:'Maghrib', Isha:'Isha', Next:'Next', detecting:'Detecting location…', sample:'Sample Times' },
             ar: { Fajr:'الفجر', Sunrise:'الشروق', Dhuhr:'الظهر', Asr:'العصر', Maghrib:'المغرب', Isha:'العشاء', Next:'التالي', detecting:'جارٍ تحديد الموقع…', sample:'أوقات نموذجية' },
@@ -2014,112 +1642,7 @@
             fr: { Fajr:'Fajr', Sunrise:'Lever du Soleil', Dhuhr:'Dhuhr', Asr:'Asr', Maghrib:'Maghrib', Isha:'Isha', Next:'Suivante', detecting:'Détection localisation…', sample:'Horaires Exemples' },
         };
 
-        // ── Language meta ────────────────────────────────────────
-        const LANG_META = {
-            en: { dir:'ltr', font:"'Manrope', sans-serif",             label:'EN' },
-            ar: { dir:'rtl', font:"'Cairo', 'Amiri', sans-serif",      label:'AR' },
-            bn: { dir:'ltr', font:"'Noto Sans Bengali', sans-serif",   label:'BN' },
-            hi: { dir:'ltr', font:"'Noto Sans Devanagari', sans-serif",label:'HI' },
-            es: { dir:'ltr', font:"'Manrope', sans-serif",             label:'ES' },
-            fr: { dir:'ltr', font:"'Manrope', sans-serif",             label:'FR' },
-        };
-
-        let currentLang = 'en';
-        let cachedPrayers = null;
-
-        // ── Apply translations ───────────────────────────────────
-        function setLanguage(lang) {
-            if (!TRANSLATIONS[lang]) return;
-            currentLang = lang;
-            const meta = LANG_META[lang];
-            const t    = TRANSLATIONS[lang];
-
-            // Direction + font
-            document.documentElement.setAttribute('lang', lang);
-            document.documentElement.setAttribute('dir', meta.dir);
-            document.body.style.fontFamily = meta.font;
-
-            window.updateLanguagePickers(lang);
-            document.querySelectorAll('[data-prayer-directory]').forEach(link => {
-                link.href = PRAYER_DIRECTORY[lang].url;
-                link.textContent = PRAYER_DIRECTORY[lang].label;
-            });
-            const header = SITE_HEADER[lang] || SITE_HEADER.en;
-            document.querySelectorAll('[data-sh-tagline]').forEach(el => { el.textContent = header.tagline; });
-            document.querySelectorAll('.sh .app-store-links').forEach(group => {
-                const kickers = group.querySelectorAll('.store-badge-text small');
-                if (kickers[0]) kickers[0].textContent = header.apple;
-                if (kickers[1]) kickers[1].textContent = header.play;
-            });
-            document.querySelectorAll('[data-site-menu]').forEach(link => {
-                const item = (SITE_MENU[lang] || SITE_MENU.en)[link.dataset.siteMenu];
-                if (!item) return;
-                if (link.dataset.siteMenu !== 'features') link.href = item.url;
-                link.textContent = item.label;
-            });
-            document.querySelectorAll('[data-hijri-calendar]').forEach(link => {
-                link.href = HIJRI_CALENDAR[lang].url;
-                link.textContent = HIJRI_CALENDAR[lang].label;
-            });
-            document.querySelectorAll('[data-contact-page]').forEach(link => {
-                const page = CONTACT_PAGE[lang] || CONTACT_PAGE.en;
-                link.href = page.url;
-                link.textContent = page.label;
-            });
-            document.querySelectorAll('[data-popular-city]').forEach(link => {
-                const city = POPULAR_CITIES[parseInt(link.dataset.popularCity, 10)];
-                if (!city) return;
-                link.href = (city.urls && city.urls[lang]) || city.urls.en;
-                const nameEl = link.querySelector('[data-popular-city-name]');
-                if (nameEl) nameEl.textContent = (city.names && city.names[lang]) || city.names.en;
-            });
-
-            // Translate all data-i18n elements
-            document.querySelectorAll('[data-i18n]').forEach(el => {
-                const key = el.dataset.i18n;
-                if (lang === 'en') {
-                    // Prefer PHP-rendered value stored in data-i18n-en
-                    const en = el.dataset.i18nEn;
-                    el.textContent = (en !== undefined && en !== '') ? en : (t[key] || el.textContent);
-                } else {
-                    if (t[key]) el.textContent = t[key];
-                }
-            });
-
-            // Translate feature card bullet points
-            document.querySelectorAll('[data-feature-bullets]').forEach(ul => {
-                const idx = parseInt(ul.dataset.featureBullets);
-                const key = 'feature.' + idx + '.bullets';
-                let bullets;
-                if (lang === 'en') {
-                    const enStr = ul.dataset.enBullets;
-                    if (enStr) {
-                        bullets = enStr.split('\n').map(b => b.trim()).filter(Boolean);
-                    } else if (t[key]) {
-                        bullets = t[key].split('\n').map(b => b.trim()).filter(Boolean);
-                    }
-                } else if (t[key]) {
-                    bullets = t[key].split('\n').map(b => b.trim()).filter(Boolean);
-                }
-                if (bullets && bullets.length) {
-                    const checkColor = ul.className.indexOf('text-white') !== -1 ? '#d4a843' : '{{ config('brand.secondary') }}';
-                    ul.innerHTML = bullets.map(function(b) {
-                        return '<li class="flex items-center gap-2"><span style="color: ' + checkColor + ';">✓</span> ' + escapeHtml(b) + '</li>';
-                    }).join('');
-                }
-            });
-
-            // Re-render prayer rows with translated names
-            if (cachedPrayers) renderPrayerRows(cachedPrayers);
-            if (detectedNearestCity && detectedNearestCity.urls) {
-                const cityLink = document.getElementById('prayer-city-link');
-                if (cityLink) {
-                    cityLink.href = detectedNearestCity.urls[lang] || detectedNearestCity.urls.en;
-                }
-            }
-
-            localStorage.setItem('zabi_lang', lang);
-        }
+        const currentLang = @json($landingLocale);
 
         // ── Prayer times ─────────────────────────────────────────
         const FALLBACK_PRAYERS = [
@@ -2156,7 +1679,6 @@
                 .then(data => {
                     if (data.status && Array.isArray(data.prayers)) {
                         const cityEl = document.getElementById('prayer-city');
-                        cityEl.removeAttribute('data-i18n');
                         cityEl.textContent = data.city;
                         const methodEl = document.getElementById('prayer-method');
                         if (methodEl && data.method_label) {
@@ -2182,7 +1704,7 @@
         function showFallback() {
             const pn = PRAYER_NAMES[currentLang] || PRAYER_NAMES.en;
             const cityEl = document.getElementById('prayer-city');
-            if (cityEl && !cityEl.hasAttribute('data-i18n')) {
+            if (cityEl) {
                 cityEl.textContent = pn.sample;
             }
             cachedPrayers = FALLBACK_PRAYERS;
@@ -2198,7 +1720,6 @@
             }
             if (btn) btn.disabled = true;
             const cityEl = document.getElementById('prayer-city');
-            cityEl.removeAttribute('data-i18n');
             cityEl.textContent = pn.detecting;
             navigator.geolocation.getCurrentPosition(
                 pos => loadPrayerTimes(pos.coords.latitude, pos.coords.longitude),
@@ -2213,15 +1734,6 @@
         // Render initial sample preview without prompting geolocation on page load.
         cachedPrayers = FALLBACK_PRAYERS;
         renderPrayerRows(FALLBACK_PRAYERS);
-
-        // ── Init language from localStorage ─────────────────────
-        (function () {
-            const requested = new URLSearchParams(location.search).get('lang');
-            const pageLang = @json($landingLocale);
-            // A localized home page (/fr, /ar...) always opens in its own language.
-            const saved = requested || (pageLang !== 'en' ? pageLang : null) || localStorage.getItem('zabi_lang') || 'en';
-            setLanguage(TRANSLATIONS[saved] ? saved : 'en');
-        })();
 
         // ── Theme toggle ─────────────────────────────────────────
         function updateThemeIcons(isDark) {
@@ -2496,7 +2008,7 @@
                     if (!data.data?.chapter_info?.length) {
                         const msg = document.createElement('div');
                         msg.className = 'qa-verse-card py-10 text-center text-gray-400 text-sm';
-                        msg.textContent = 'No translation data available for this surah.';
+                        msg.textContent = {{ Illuminate\Support\Js::from($tr('ui.no_translation', 'No translation data available for this surah.')) }};
                         versesContainer.appendChild(msg);
                         return;
                     }
@@ -2551,7 +2063,7 @@
                     loading.style.display = 'none';
                     const msg = document.createElement('div');
                     msg.className = 'qa-verse-card py-10 text-center text-gray-400 text-sm';
-                    msg.textContent = 'Could not load verses. Please check your connection.';
+                    msg.textContent = {{ Illuminate\Support\Js::from($tr('ui.load_error', 'Could not load verses. Please check your connection.')) }};
                     versesContainer.appendChild(msg);
                 });
         }
@@ -2933,12 +2445,11 @@
 
     @if($showBuy)
     <a href="{{ $s['codecanyon_url'] }}" target="_blank"
-       data-i18n="nav.buy_btn"
        style="position:fixed;bottom:28px;right:28px;z-index:9999;display:flex;align-items:center;gap:8px;padding:12px 20px;border-radius:50px;background:linear-gradient(135deg,#81B441,#5d8f2a);color:#fff;font-family:'Inter',sans-serif;font-size:14px;font-weight:600;text-decoration:none;box-shadow:0 4px 20px rgba(0,0,0,0.35);transition:transform 0.2s,box-shadow 0.2s;"
        onmouseover="this.style.transform='scale(1.06)';this.style.boxShadow='0 6px 28px rgba(0,0,0,0.45)';"
        onmouseout="this.style.transform='scale(1)';this.style.boxShadow='0 4px 20px rgba(0,0,0,0.35)';">
         <img src="{{ asset('assets/img/icons/buy_now.png') }}" alt="" width="20" height="20" style="display:inline-block;flex-shrink:0;">
-        Buy Now
+        {{ $tr('nav.buy_btn', 'Buy Now') }}
     </a>
     @endif
 

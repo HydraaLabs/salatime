@@ -1,9 +1,8 @@
 {{-- Site header shared by the home page, the blog, the prayer times and the Hijri pages.
-     Expects $locale; optional $clientSide (home page: language switched in the browser),
+     Expects $locale; optional
      $alternates (language tag => url, for the language picker), $menuCurrent (SiteMenu key). --}}
 @php
-    $shClientSide = $clientSide ?? false;
-    $shHome = rtrim(config('seo.site_url'), '/').'/'.($locale === 'en' ? '' : '?lang='.$locale);
+    $shHome = \App\Support\SiteMenu::home($locale);
     $shItems = \App\Support\SiteMenu::items($locale);
     $shCurrent = $menuCurrent ?? null;
     $shMenuLabel = config("blog.ui.$locale.nav_menu", 'Menu');
@@ -62,7 +61,7 @@
 <header class="sh">
     <div class="sh-in">
         <a class="sh-brand" href="{{ $shHome }}" aria-label="SalaTime">
-            <img src="{{ asset('assets/img/logo.png') }}?v=20260827" alt="SalaTime" width="170" height="46" decoding="async">
+            <img src="{{ asset('assets/img/logo-570.webp') }}" alt="SalaTime" width="170" height="46" decoding="async">
             <span class="sh-tagline" data-sh-tagline>{{ __('prayer_pages.brand_tagline', [], $locale) }}</span>
         </a>
         <nav class="sh-links" aria-label="{{ $shMenuLabel }}">
@@ -71,7 +70,7 @@
             @endforeach
         </nav>
         <div class="sh-actions">
-            @include('shared.language-picker', ['clientSide' => $shClientSide, 'alternates' => $alternates ?? []])
+            @include('shared.language-picker', ['alternates' => $alternates ?? []])
             @include('prayer_pages.store-links', ['medium' => 'header'])
             <details class="sh-burger">
                 <summary aria-label="{{ $shMenuLabel }}"><svg fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg></summary>

@@ -5,7 +5,7 @@
 
 @push('structured-data')
 @php
-    $homeUrl = $locale === 'en' ? config('seo.site_url').'/' : config('seo.site_url').'/?lang='.$locale;
+    $homeUrl = \App\Support\SiteMenu::home($locale);
     $hasCompleteTimes = collect(['Fajr', 'Sunrise', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'])
         ->every(fn ($key) => preg_match('/^\d{1,2}:\d{2}$/', (string) ($today['times'][$key] ?? '')) === 1);
     $faqTodayAnswer = $hasCompleteTimes
@@ -81,7 +81,7 @@
             [
                 '@type' => 'BreadcrumbList',
                 'itemListElement' => [
-                    ['@type' => 'ListItem', 'position' => 1, 'name' => __('prayer_pages.home'), 'item' => config('seo.site_url').'/'],
+                    ['@type' => 'ListItem', 'position' => 1, 'name' => __('prayer_pages.home'), 'item' => $homeUrl],
                     ['@type' => 'ListItem', 'position' => 2, 'name' => __('prayer_pages.world_heading'), 'item' => $worldUrl],
                     ['@type' => 'ListItem', 'position' => 3, 'name' => $countryName, 'item' => $countryUrl],
                     ['@type' => 'ListItem', 'position' => 4, 'name' => $cityName, 'item' => $canonical],
@@ -208,6 +208,12 @@
             <article class="surface info-card">
                 <h2>{{ __('prayer_pages.insights_heading', ['city' => $cityName]) }}</h2>
                 <p>{{ __('prayer_pages.qibla_text', $qiblaParams) }}</p>
+                <p><a style="text-decoration:underline" href="{{ \App\Http\Controllers\Quran\Blog\BlogPublicController::url($locale, 'how-to-find-qibla-direction') }}">{{ __('prayer_pages.qibla_guide') }}</a></p>
+                @if($hijriMonth['year'] >= config('hijri_pages.first_year') && $hijriMonth['year'] <= config('hijri_pages.last_year'))
+                    <p><a style="text-decoration:underline" href="{{ \App\Http\Controllers\HijriPageController::url($locale, $hijriMonth['year'], $hijriMonth['month']) }}">
+                        {{ __('hijri_pages.current_month', ['month' => __('hijri_pages.months.'.$hijriMonth['month']), 'year' => $hijriMonth['year']]) }}
+                    </a></p>
+                @endif
                 @if($insights['fasting'])<p>{{ __('prayer_pages.fasting_text', ['city' => $cityName] + $insights['fasting']) }}</p>@endif
                 @if($insights['month'])<p>{{ __('prayer_pages.month_text', ['city' => $cityName,
                     'month' => $today['date']->locale($locale)->isoFormat('MMMM'),
